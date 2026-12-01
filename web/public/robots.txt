@@ -1,0 +1,11 @@
+# Robots.txt for ectltd.com.au
+User-agent: *
+Allow: /
+
+# Sitemap
+Sitemap: https://ectltd.com.au/sitemap.xml
+
+# Disallow API routes and admin paths
+Disallow: /api/
+Disallow: /studio/
+

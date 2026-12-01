@@ -1,0 +1,8 @@
+node_modules/
+.next/
+dist/
+.sanity/
+*.log
+
+# Local working notes — never committed
+_notes/

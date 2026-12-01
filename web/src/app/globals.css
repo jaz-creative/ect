@@ -1,0 +1,695 @@
+@import "tailwindcss";
+
+/* Safelist for dynamic classes from Sanity CMS */
+/* Grid column templates */
+@source inline("lg:grid-cols-[1fr] lg:grid-cols-[1fr_1fr] lg:grid-cols-[1fr_1fr_1fr] lg:grid-cols-[1fr_1fr_1fr_1fr] lg:grid-cols-[1fr_3fr] lg:grid-cols-[3fr_1fr] lg:grid-cols-[1fr_2fr] lg:grid-cols-[2fr_1fr]");
+
+/* Grid columns with responsive prefixes */
+@source inline("{,md:,lg:}grid-cols-{1,2,3,4,5,6}");
+
+/* Grid col-start with responsive prefixes */
+@source inline("{,md:,lg:}col-start-{1,2,3,4,5,6,7,8,9,10,11,12}");
+
+/* Grid row-start with responsive prefixes */
+@source inline("{,md:,lg:}row-start-{1,2,3,4,5,6,7,8,9,10,11,12}");
+
+/* Grid col-span with responsive prefixes */
+@source inline("{,md:,lg:}col-span-{1,2,3,4,5,6}");
+
+/* Grid row-span with responsive prefixes */
+@source inline("{,lg:}row-span-{1,2,3,4,5,6,7,8,9,10,11,12}");
+
+/* Additional grid utilities */
+@source inline("col-span-full row-auto grid-auto-rows-auto auto-rows-auto self-start");
+
+/* Gap utilities */
+@source inline("gap-{0,2,4,6,8,10,12,16}");
+
+/* Padding utilities */
+@source inline("{,lg:}p-{0,4,8,12,16}");
+@source inline("{,lg:}py-{4,12}");
+
+/* Flex alignment */
+@source inline("justify-{start,center,end,between,left,right} items-{start,center,end,stretch}");
+
+/* Border radius */
+@source inline("rounded-{none,sm,md,lg,full}");
+
+/* Shadows */
+@source inline("shadow-{none,sm,md,lg}");
+
+/* Animations */
+@source inline("animate-{none,fadeIn,slideUp,slideInLeft,slideInRight,scaleIn}");
+
+/* Flex and object utilities */
+@source inline("flex object-{cover,contain,fill,none,scale-down,center,top,right-top,right,right-bottom,bottom,left-bottom,left,left-top}");
+
+/* Typography */
+@source inline("text-{h1,h2,h3,h4,h5,h6,body,small,large,button,caption,nav,input,label}");
+
+/* Brand background colors */
+@source inline("bg-{brand-primary,brand-primary-dark,brand-primary-light,brand-accent,brand-accent-alt,brand-grey,brand-sand,brand-stone,brand-text,white,black,transparent}");
+
+/* Brand text colors */
+@source inline("text-{brand-primary,brand-primary-dark,brand-primary-light,brand-accent,brand-accent-alt,brand-grey,brand-sand,brand-stone,brand-text,white,black}");
+
+/* Border colors */
+@source inline("border-{brand-primary,brand-primary-dark,brand-primary-light,brand-accent,brand-accent-alt,brand-grey,brand-sand,brand-stone,white}");
+
+@theme {
+  /* ------------------------------------------------------------------ */
+  /* ECT brand palette — source of truth: Figma variables. */
+  /*                                                                    */
+  /* Names are ROLE-based, not colour-based, and match the Freestyle    */
+  /* token keys in studio/schemas/freestyle/tokens.js. Rebranding this  */
+  /* template for another client means changing the hex values here and */
+  /* in that file — nothing else.                                      */
+  /* ------------------------------------------------------------------ */
+  --color-brand-primary: #295569;
+  /* ECT Navy */
+  --color-brand-primary-dark: #0e2232;
+  /* Navy Deep */
+  --color-brand-primary-light: #d8eff8;
+  /* Sky */
+  --color-brand-accent: #2fa4da;
+  /* Flash */
+  --color-brand-accent-alt: #17766a;
+  /* PFAS Teal */
+  --color-brand-grey: #556a78;
+  /* Muted */
+  --color-brand-sand: #f6f8f9;
+  /* Paper */
+  --color-brand-stone: #d3dde3;
+  /* Stone — the data-band grey, a step darker than Light Sand */
+  --color-brand-text: #10283a;
+  /* Body copy on light surfaces */
+
+  /* Site content column. The Figma lays every band out on a 1200px column
+     inside a 2000px frame: the tiles sit at x 400/800/1200/1600, the intro
+     card is exactly 1200 wide, and the 4-up icon row is 4 x 300. Tailwind's
+     built-in 7xl is 1280, which is what the PLC template shipped with and is
+     80px too wide: enough to change how copy wraps inside a third-width tile.
+     Use `max-w-site` for the content column, never the built-in 7xl. */
+  --container-site: 77.5rem;
+
+  /* Font families - these create font-heading, font-body, font-sans utilities.
+     ECT is a single-family brand: Poppins throughout. */
+  --font-heading: var(--font-archivo), system-ui, sans-serif;
+  --font-body: var(--font-plex), system-ui, sans-serif;
+  --font-sans: var(--font-plex), system-ui, sans-serif;
+}
+
+@layer base {
+  :root {
+    /* Font families */
+    --font-heading: var(--font-archivo), system-ui, sans-serif;
+    --font-body: var(--font-plex), system-ui, sans-serif;
+
+    /* ECT — shadcn/Radix component tokens, in HSL so the
+       components can tint them. Same palette as the @theme block above. */
+    --background: 0 0% 100%;
+    --foreground: 206 57% 15%;
+    /* Navy Deep #0e2232 */
+    --card: 0 0% 100%;
+    --card-foreground: 206 57% 15%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 206 57% 15%;
+    --primary: 199 44% 29%;
+    /* ECT Navy #295569 */
+    --primary-foreground: 0 0% 100%;
+    --secondary: 206 57% 15%;
+    /* Navy Deep #0e2232 */
+    --secondary-foreground: 0 0% 100%;
+    --muted: 200 20% 97%;
+    /* Light Sand #f6f8f9 */
+    --muted-foreground: 206 57% 15%;
+    --accent: 199 70% 52%;
+    /* Flash #2fa4da */
+    --accent-foreground: 0 0% 100%;
+    /* Flash is mid-tone, white text passes on it at large sizes */
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 202 22% 86%;
+    /* Light Blue #d8eff8 */
+    --input: 202 22% 86%;
+    --ring: 199 44% 29%;
+    /* ECT Navy #295569 */
+    --radius: 0.5rem;
+
+    /* ECT brand hexes, for the places that need a raw colour rather
+       than a Tailwind utility (gradients, third-party widget overrides). */
+    --brand-primary: #295569;
+    --brand-primary-dark: #0e2232;
+    --brand-primary-light: #d8eff8;
+    --brand-accent: #2fa4da;
+    --brand-accent-alt: #17766a;
+    --brand-grey: #556a78;
+    --brand-sand: #f6f8f9;
+  }
+
+  /* The site has no dark-mode toggle; this block only exists so any shadcn
+     component that assumes it stays on-brand rather than falling back to
+     the library defaults. Navy Deep is the dark surface. */
+  .dark {
+    --background: 206 57% 15%;
+    /* Navy Deep #0e2232 */
+    --foreground: 0 0% 100%;
+    --card: 206 57% 15%;
+    --card-foreground: 0 0% 100%;
+    --popover: 206 57% 15%;
+    --popover-foreground: 0 0% 100%;
+    --primary: 199 44% 29%;
+    /* ECT Navy #295569 */
+    --primary-foreground: 0 0% 100%;
+    --secondary: 199 44% 29%;
+    --secondary-foreground: 0 0% 100%;
+    --muted: 197 60% 26%;
+    --muted-foreground: 202 22% 86%;
+    --accent: 199 70% 52%;
+    /* Flash #2fa4da */
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 200 20% 97%;
+    --border: 197 60% 30%;
+    --input: 197 60% 30%;
+    --ring: 199 70% 52%;
+  }
+}
+
+@layer base {
+  * {
+    border-color: hsl(var(--border));
+  }
+
+  body {
+    background-color: hsl(var(--background));
+    color: hsl(var(--foreground));
+    font-family: var(--font-body);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-heading);
+  }
+
+  /* Global cursor pointer for interactive elements */
+  a,
+  button,
+  [role="button"],
+  [type="button"],
+  [type="submit"],
+  [type="reset"],
+  select,
+  summary,
+  [tabindex]:not([tabindex="-1"]) {
+    cursor: pointer;
+  }
+
+  /* Disabled elements */
+  [disabled],
+  [aria-disabled="true"] {
+    cursor: not-allowed;
+  }
+}
+
+/* Responsive vertical padding using CSS variables from Sanity */
+.responsive-padding {
+  padding-top: var(--mobile-padding-top, 40px);
+  padding-bottom: var(--mobile-padding-bottom, 40px);
+}
+
+@media (min-width: 1024px) {
+  .responsive-padding {
+    padding-top: var(--desktop-padding-top, 80px);
+    padding-bottom: var(--desktop-padding-bottom, 80px);
+  }
+}
+
+@media (max-width: 768px) {
+  .escape-content-padding {
+    padding-top: var(--mobile-padding-top);
+    padding-bottom: var(--mobile-padding-bottom);
+  }
+}
+
+@media (min-width: 769px) {
+  .escape-content-padding {
+    padding-top: var(--desktop-padding-top);
+    padding-bottom: var(--desktop-padding-bottom);
+  }
+}
+
+@layer utilities {
+  sub {
+    @apply bottom-0
+  }
+}
+
+/* Typography classes — desktop sizes and weights are the Figma text styles
+   (Poppins SemiBold: H1 40, H2 30, H3 24, H4 18). Figma pins H2–H4 to a
+   fixed 25px line-height, which is an auto-height artifact rather than an
+   intent — at 30px that would clip descenders — so these use proportional
+   leading that reads the same at the design's own size. */
+/* H1: Poppins SemiBold, 40px */
+.text-h1 {
+  font-family: var(--font-heading);
+  font-size: 1.875rem;
+  /* 30px mobile */
+  font-weight: 600;
+  font-style: normal;
+  line-height: 1.1;
+}
+
+@media (min-width: 1024px) {
+  .text-h1 {
+    font-size: 2.5rem;
+    /* 40px desktop */
+  }
+}
+
+/* H2: Poppins SemiBold, 30px */
+.text-h2 {
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  /* 24px mobile */
+  font-weight: 600;
+  font-style: normal;
+  line-height: 1.15;
+}
+
+@media (min-width: 1024px) {
+  .text-h2 {
+    font-size: 1.875rem;
+    /* 30px desktop */
+  }
+}
+
+/* H3: Poppins SemiBold, 24px */
+.text-h3 {
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  /* 20px mobile */
+  font-weight: 600;
+  font-style: normal;
+  line-height: 1.2;
+}
+
+@media (min-width: 1024px) {
+  .text-h3 {
+    font-size: 1.5rem;
+    /* 24px desktop */
+  }
+}
+
+/* H4: Poppins SemiBold, 18px */
+.text-h4 {
+  font-family: var(--font-heading);
+  font-size: 1.0625rem;
+  /* 17px mobile */
+  font-weight: 600;
+  font-style: normal;
+  line-height: 1.35;
+}
+
+@media (min-width: 1024px) {
+  .text-h4 {
+    font-size: 1.125rem;
+    /* 18px desktop */
+  }
+}
+
+.text-h5 {
+  font-family: var(--font-heading);
+  font-size: 0.875rem;
+  /* 14px mobile */
+  font-weight: 600;
+  font-style: normal;
+  line-height: 1.4;
+}
+
+@media (min-width: 1024px) {
+  .text-h5 {
+    font-size: 1rem;
+    /* 16px desktop */
+  }
+}
+
+.text-h6 {
+  font-family: var(--font-heading);
+  font-size: 0.75rem;
+  /* 12px mobile */
+  font-weight: 600;
+  font-style: normal;
+  line-height: 1.45;
+}
+
+@media (min-width: 1024px) {
+  .text-h6 {
+    font-size: 0.875rem;
+    /* 14px desktop */
+  }
+}
+
+/* Body: Poppins 18px / 25px line-height, per the Figma body style.
+   In the utilities layer so a size set by a Freestyle block can override it.
+   Unlayered, it beat every Tailwind utility whatever the specificity, which
+   is why the "Large" and "Lead" text sizes never reached a paragraph. */
+@layer utilities {
+  .text-body {
+    font-size: 1rem;
+    /* 16px mobile */
+    line-height: 1.5;
+  }
+
+  @media (min-width: 1024px) {
+    .text-body {
+      font-size: 1.125rem;
+      /* 18px desktop */
+      line-height: 1.4;
+      /* ≈25px, matching Figma */
+    }
+  }
+}
+
+.text-small {
+  font-size: 0.8125rem;
+  /* 13px mobile */
+  line-height: 1.5;
+}
+
+@media (min-width: 1024px) {
+  .text-small {
+    font-size: 0.875rem;
+    /* 14px desktop */
+  }
+}
+
+.text-large {
+  font-size: 1.0625rem;
+  /* 17px mobile */
+  line-height: 1.55;
+}
+
+@media (min-width: 1024px) {
+  .text-large {
+    font-size: 1.125rem;
+    /* 18px desktop */
+  }
+}
+
+.text-button {
+  font-size: 0.875rem;
+  /* 14px mobile */
+  line-height: 1.4;
+}
+
+@media (min-width: 1024px) {
+  .text-button {
+    font-size: 1rem;
+    /* 16px desktop */
+  }
+}
+
+.text-caption {
+  font-size: 0.75rem;
+  /* 12px mobile */
+  line-height: 1.4;
+}
+
+@media (min-width: 1024px) {
+  .text-caption {
+    font-size: 0.8125rem;
+    /* 13px desktop */
+  }
+}
+
+.text-nav {
+  font-size: 0.875rem;
+  /* 14px mobile */
+  line-height: 1.4;
+}
+
+@media (min-width: 1024px) {
+  .text-nav {
+    font-size: 0.9375rem;
+    /* 15px desktop */
+  }
+}
+
+.text-input {
+  font-size: 0.9375rem;
+  /* 15px mobile */
+  line-height: 1.5;
+}
+
+@media (min-width: 1024px) {
+  .text-input {
+    font-size: 1rem;
+    /* 16px desktop */
+  }
+}
+
+.text-label {
+  font-size: 0.75rem;
+  /* 12px mobile */
+  line-height: 1.4;
+}
+
+@media (min-width: 1024px) {
+  .text-label {
+    font-size: 0.8125rem;
+    /* 13px desktop */
+  }
+}
+
+@media (min-width: 1024px) {
+  .escape-container {
+    @apply grid;
+    grid-template-columns: minmax(1rem, 1fr) minmax(0, 700px) minmax(0, 500px) minmax(1rem,
+        1fr);
+  }
+
+  .escape-container-project-hero {
+    @apply grid;
+    grid-template-columns: minmax(1rem, 1fr) minmax(0, 600px) minmax(0, 600px) minmax(1rem,
+        1fr);
+  }
+
+  .escape-container-sanity {
+    @apply grid;
+    grid-template-columns: minmax(1rem, 1fr) minmax(0, 600px) minmax(0, 600px) minmax(1rem,
+        1fr);
+  }
+
+  .section-escape-container {
+    @apply w-full max-w-none px-0;
+    overflow-x: hidden;
+  }
+
+  .escape-nav-container {
+    @apply grid;
+    grid-template-columns: minmax(1rem, 1fr) minmax(0, 398px) minmax(0, 930px) minmax(1rem, 1fr);
+  }
+
+  /* Header-specific responsive utilities */
+  .header-content-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  @media (min-width: 1024px) {
+    .header-content-grid {
+      grid-template-columns: 1fr auto;
+      gap: 2rem;
+    }
+  }
+
+  .header-logo-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  @media (min-width: 1024px) {
+    .header-logo-container {
+      justify-content: flex-start;
+    }
+  }
+
+  .header-nav-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  @media (min-width: 1024px) {
+    .header-nav-container {
+      justify-content: flex-end;
+    }
+  }
+}
+
+.home-featured-cards>.responsive-padding {
+  @apply px-0 lg:py-12 py-4 relative;
+}
+
+
+
+/* @media (min-width: 1024px) {
+  .home-featured-cards>.responsive-padding::before {
+    content: url('data: image/svg+xml, %3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22934%22%20height%3D%22331%22%20viewBox%3D%220%200%20934%20331%22%20fill%3D%22none%22%3E%3Cg%20style%3D%22mix-blend-mode%3Amultiply%22%20opacity%3D%220.9%22%3E%3Cpath%20d%3D%22M169.478%20331H0L314.934%20147.237L570.12%200L934%200V331L500.335%20331H169.478Z%22%20fill%3D%22url(%23paint0_linear_43_667)%22%2F%3E%3C%2Fg%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22paint0_linear_43_667%22%20x1%3D%22467%22%20y1%3D%220%22%20x2%3D%22467%22%20y2%3D%22331%22%20gradientUnits%3D%22userSpaceOnUse%22%3E%3Cstop%20stop-color%3D%22%2387D3E1%22%20stop-opacity%3D%220%22%2F%3E%3Cstop%20offset%3D%220.524038%22%20stop-color%3D%22%2387D3E1%22%20stop-opacity%3D%220.3%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%2387D3E1%22%20stop-opacity%3D%220%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3C%2Fsvg%3E');
+    position: absolute;
+    top: 0;
+    right: -15%;
+    width: '934px';
+    height: '331px';
+    z-index: -1;
+  }
+} */
+/* 
+.home-featured-cards>.responsive-padding::after {
+  content: url('data: image/svg+xml, %3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22835%22%20height%3D%22519%22%20viewBox%3D%220%200%20835%20519%22%20fill%3D%22none%22%3E%3Cg%20style%3D%22mix-blend-mode%3Amultiply%22%20opacity%3D%220.9%22%3E%3Cpath%20d%3D%22M265.468%20519H0L493.306%20230.864L893.025%200L1463%200V519L783.715%20519H265.468Z%22%20fill%3D%22url(%23paint0_linear_43_666)%22%2F%3E%3C%2Fg%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22paint0_linear_43_666%22%20x1%3D%22731.5%22%20y1%3D%220%22%20x2%3D%22731.5%22%20y2%3D%22519%22%20gradientUnits%3D%22userSpaceOnUse%22%3E%3Cstop%20stop-color%3D%22%2387D3E1%22%20stop-opacity%3D%220%22%2F%3E%3Cstop%20offset%3D%220.524038%22%20stop-color%3D%22%2387D3E1%22%20stop-opacity%3D%220.3%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%2387D3E1%22%20stop-opacity%3D%220%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3C%2Fsvg%3E');
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: '934px';
+  height: '331px';
+  z-index: -1;
+} */
+
+.grecaptcha-badge {
+  visibility: hidden !important;
+  opacity: 0 !important;
+}
+
+ol ol {
+  list-style-type: lower-alpha !important;
+}
+
+
+/* ECT's buttons are flat pills, not gradients — the PLC template's
+   orange gradient is replaced by solid ECT Navy darkening to Dark Blue. */
+.bg-button-default {
+  background: var(--brand-primary);
+  transition: background 0.3s ease;
+}
+
+.bg-button-default:hover {
+  background: var(--brand-primary-dark);
+  transition: background 0.3s ease;
+}
+
+.bg-button-default:active {
+  background: var(--brand-primary-dark);
+  transition: background 0.3s ease;
+}
+
+.bg-button-default:disabled {
+  background: var(--brand-primary);
+  opacity: 0.5;
+  transition: background 0.3s ease;
+}
+
+.home-investor-centre .responsive-padding {
+  @apply relative overflow-hidden;
+}
+
+.layout-subscriptionBlock {
+  @apply relative overflow-hidden;
+}
+
+.home-temp-section {
+  padding: 40px 0;
+}
+
+@media (min-width: 1024px) {
+  .home-temp-section {
+    padding: 100px 0;
+  }
+}
+
+.pdf-document-list {
+  width: 100%;
+}
+
+.remove-btn-margin button {
+  @apply -mt-6
+}
+
+.center-btn .flex.flex-wrap:has(> button) {
+  @apply justify-center;
+}
+
+/* NOTE: the previous provider's hosted-widget overrides (.investi-*) lived here.
+   They styled markup injected by a third-party script and are dead now that
+   the investor centre renders its own markup from the WebLink data layer
+   (src/lib/marketData.js). Style those components directly instead. */
+
+/* Utility class to skip last row styling in PortableContent tables */
+.no-last-row-styling table tbody tr:last-child {
+  background-color: transparent !important;
+}
+
+.no-last-row-styling table tbody tr:last-child td {
+  font-weight: normal !important;
+}
+/* Team bio band (Sections/Team/TeamGrid.jsx). The band unfolds downwards by
+   animating its single grid row from 0fr to 1fr, which needs no measured
+   height; switching between people in the same row only cross-fades the
+   copy, because the band itself stays mounted. */
+@keyframes team-bio-unfold {
+  from {
+    grid-template-rows: 0fr;
+  }
+  to {
+    grid-template-rows: 1fr;
+  }
+}
+@keyframes team-bio-fade {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.team-bio-reveal {
+  grid-template-rows: 1fr;
+  animation: team-bio-unfold 380ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.team-bio-content {
+  animation: team-bio-fade 260ms ease-out;
+}
+@media (prefers-reduced-motion: reduce) {
+  .team-bio-reveal,
+  .team-bio-content {
+    animation: none;
+  }
+}
+
+/* "Hidden until linked to" Freestyle sections: shown only while the URL hash
+   names them, so opening one closes any other. Smooth scroll is scoped to
+   pages that have one, and the scroll margin clears the sticky header. */
+.fs-reveal:not(:target) {
+  display: none;
+}
+.fs-reveal {
+  scroll-margin-top: 6rem;
+}
+html:has(.fs-reveal) {
+  scroll-behavior: smooth;
+}
+@media (prefers-reduced-motion: reduce) {
+  html:has(.fs-reveal) {
+    scroll-behavior: auto;
+  }
+}

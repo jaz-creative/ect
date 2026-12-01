@@ -1,0 +1,79 @@
+import {BiText} from 'react-icons/bi'
+import {
+  blockBase,
+  blockFieldsets,
+  blockGroups,
+  buttonStyleField,
+  eyebrowField,
+  eyebrowStyleFields,
+  headingSpacingField,
+  headingScaleFields,
+} from '../blockBase'
+import {BODY_COLUMN_OPTIONS, MEASURE_OPTIONS, TEXT_SIZE_OPTIONS} from '../tokens'
+
+export default {
+  name: 'fsRichText',
+  title: 'Text',
+  type: 'object',
+  icon: BiText,
+  groups: blockGroups,
+  fieldsets: blockFieldsets,
+  fields: [
+    eyebrowField,
+    {
+      name: 'heading',
+      title: 'Heading',
+      type: 'string',
+      group: 'content',
+      description: 'Wrap words in *asterisks* to colour just those words — accent colour is in the Style tab.',
+    },
+    {name: 'body', title: 'Body', type: 'content', group: 'content'},
+    {
+      name: 'buttons',
+      title: 'Buttons',
+      type: 'array',
+      of: [{type: 'button'}],
+      group: 'content',
+    },
+    {
+      name: 'textSize',
+      title: 'Body text size',
+      type: 'string',
+      group: 'style',
+      options: {list: TEXT_SIZE_OPTIONS, layout: 'radio', direction: 'horizontal'},
+      initialValue: 'base',
+    },
+    {
+      name: 'bodyColumns',
+      title: 'Body columns',
+      description:
+        'Flows the body copy into two columns on desktop. The heading always spans the full width.',
+      type: 'string',
+      group: 'style',
+      options: {list: BODY_COLUMN_OPTIONS, layout: 'radio', direction: 'horizontal'},
+      initialValue: '1',
+    },
+    {
+      name: 'measure',
+      title: 'Body line length',
+      description:
+        'Keeps long copy readable in a wide block. The heading still spans the full width.',
+      type: 'string',
+      group: 'style',
+      options: {list: MEASURE_OPTIONS, layout: 'radio', direction: 'horizontal'},
+      initialValue: 'full',
+    },
+    ...eyebrowStyleFields,
+    headingSpacingField,
+    ...headingScaleFields,
+    buttonStyleField,
+    ...blockBase(),
+  ],
+  preview: {
+    select: {title: 'heading', body: 'body'},
+    prepare: ({title, body}) => ({
+      title: title || body?.[0]?.children?.[0]?.text || 'Text',
+      subtitle: 'Text',
+    }),
+  },
+}
