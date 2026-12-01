@@ -1,26 +1,56 @@
 import { mainNavQuery, sanityFetch } from "@/lib/sanity";
-import SiteHeader from "./SiteHeader";
+import SiteLogo from "@/components/atoms/Brand/SiteLogo";
+import EctLink, { Href } from "@/components/ect/EctLink";
+import NavLinks from "@/components/ect/NavLinks";
+import { toItem } from "@/components/ect/navItems";
 
-// The logo is no longer editor-managed: the Figma reuses one reversed
-// wordmark in the header and the footer, and it is inlined as a component so
-// its fills can be recoloured (see atoms/Brand/SiteLogo). `settings.logo`
-// is still read for the navigation reference only.
+// ECT header, from design/approved-build: sticky white bar, logo, flat main
+// menu, then the header button. Under 1060px the menu folds into a native
+// <details> disclosure, as in the design, so it works without JavaScript.
 const Header = async () => {
-  const { mainNavigation } =
+  const settings =
     (await sanityFetch({
-      query: '*[_type == "settings"][0]{mainNavigation}',
+      query: '*[_type == "settings"][0]{mainNavigation, headerCta}',
       tags: ["settings"],
     })) || {};
 
-  const nav = mainNavigation
+  const nav = settings.mainNavigation?._ref
     ? await sanityFetch({
         query: mainNavQuery,
-        qParams: { navId: mainNavigation._ref },
+        qParams: { navId: settings.mainNavigation._ref },
         tags: ["navigation", "page", "home"],
       })
     : null;
 
-  return <SiteHeader nav={nav} />;
+  const items = (nav?.parent || []).map(toItem).filter(Boolean);
+  const cta = settings.headerCta;
+
+  return (
+    <header className="site-head">
+      <div className="wrap">
+        <Href
+          className="brand"
+          href="/"
+          aria-label="Environmental Clean Technologies home"
+        >
+          <SiteLogo className="brand-logo text-[#295569]" />
+        </Href>
+        <nav className="nav" aria-label="Main">
+          <NavLinks items={items} />
+          {cta && (
+            <EctLink link={{ ...cta, style: "solid" }} className="small-btn" />
+          )}
+        </nav>
+        <details className="menu">
+          <summary>Menu</summary>
+          <div className="menu-panel">
+            <NavLinks items={items} />
+            {cta && <EctLink link={{ ...cta, style: "solid" }} />}
+          </div>
+        </details>
+      </div>
+    </header>
+  );
 };
 
 export default Header;

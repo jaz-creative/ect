@@ -6,3 +6,5 @@ dist/
 
 # Local working notes — never committed
 _notes/
+.playwright-mcp/
+.claude/settings.local.json

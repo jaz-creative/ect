@@ -151,6 +151,22 @@ export default {
       type: 'reference',
       to: [{type: 'navigation'}],
       group: 'navigation',
+      description: 'Each section is a footer column (heading plus links).',
+    },
+    {
+      name: 'headerCta',
+      title: 'Header button',
+      type: 'ectLink',
+      group: 'navigation',
+      description: 'The button at the end of the main menu.',
+    },
+    {
+      name: 'legalLinks',
+      title: 'Footer bottom-line links',
+      type: 'array',
+      of: [{type: 'ectLink'}],
+      group: 'footer',
+      description: 'Small links on the copyright line, e.g. Privacy policy. Social links are added after these.',
     },
 
     // Footer
@@ -162,11 +178,19 @@ export default {
       rows: 2,
     },
     {
+      name: 'listings',
+      title: 'Listings',
+      type: 'array',
+      of: [{type: 'string'}],
+      group: 'footer',
+      description: 'One per line under the footer text, e.g. "ASX: ECT".',
+    },
+    {
       name: 'copyrightText',
       title: 'Copyright Text',
       type: 'string',
       group: 'footer',
-      initialValue: `© ${new Date().getFullYear()} Peninsula Energy. All rights reserved.`,
+      description: 'The year is added automatically in front, e.g. "Environmental Clean Technologies Limited. ACN 009 120 405".',
     },
     {
       name: 'footerLogo',
@@ -195,6 +219,7 @@ export default {
               options: {
                 list: [
                   {title: 'LinkedIn', value: 'linkedin'},
+                  {title: 'X', value: 'x'},
                   {title: 'Twitter', value: 'twitter'},
                   {title: 'Facebook', value: 'facebook'},
                   {title: 'Instagram', value: 'instagram'},

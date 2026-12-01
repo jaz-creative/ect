@@ -23,6 +23,13 @@ export default {
     },
     {
       type: "string",
+      name: "href",
+      title: "Or link to",
+      description:
+        "Use instead of a target for anything that isn't a page: https://…, mailto:…, or an anchor like /investors#announcements.",
+    },
+    {
+      type: "string",
       name: "title",
       title: "Title",
       description: "Override title from the target article.",

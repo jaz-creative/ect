@@ -206,6 +206,7 @@ export const mainNavQuery = `*[_id == $navId][0] {
     "children": links[]{
       "id": coalesce(target->_id, _key),
       "slug": target->slug,
+      "href": href,
       "title": coalesce(title, target->title),
       "children": children[]{
         "id": coalesce(target->_id, _key),
@@ -227,6 +228,7 @@ export const footerNavQuery = `*[_id == $navId][0] {
     "children": links[]{
       "id": coalesce(target->_id, _key),
       "slug": target->slug,
+      "href": href,
       "title": coalesce(title, target->title),
       "children": children[]{
         "id": coalesce(target->_id, _key),
@@ -245,6 +247,7 @@ export const projectsNavQuery = `*[_id == $navId][0] {
     "children": links[]{
       "id": coalesce(target->_id, _key),
       "slug": target->slug,
+      "href": href,
       "title": coalesce(title, target->title),
       "children": children[]{
         "id": coalesce(target->_id, _key),

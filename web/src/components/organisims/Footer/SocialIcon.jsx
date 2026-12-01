@@ -17,7 +17,13 @@ const SocialIcon = ({ platform }) => {
   const d = PATHS[platform];
   if (!d) return null;
   return (
-    <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden>
+    <svg
+      width="22"
+      height="22"
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      aria-hidden
+    >
       <path d={d} />
     </svg>
   );

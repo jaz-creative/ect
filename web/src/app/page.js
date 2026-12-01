@@ -1,4 +1,3 @@
-import HomeHero from "@/components/molecules/Hero/HomeHero";
 import RenderSection from "@/components/organisims/Sections/RenderSection";
 import { createDeepImageQuery } from "@/lib/getQueryFromSlug";
 import { sanityFetch } from "@/lib/sanity";
@@ -14,16 +13,9 @@ export default async function Home() {
     tags: ["home"],
   });
 
-  return (
-    <div className="overflow-hidden">
-      <div className="relative">
-        <HomeHero hero={data?.hero || {}} />
-        {data?.sections && (
-          <RenderSection sections={data.sections} slug={"/"} />
-        )}
-      </div>
-    </div>
-  );
+  // The ECT home hero is itself a section (ectHero), so the page is just its
+  // sections in order.
+  return <RenderSection sections={data?.sections || []} slug={"/"} />;
 }
 
 export async function generateMetadata() {

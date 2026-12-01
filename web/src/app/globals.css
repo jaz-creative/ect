@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "./styles/ect.css";
 
 /* Safelist for dynamic classes from Sanity CMS */
 /* Grid column templates */

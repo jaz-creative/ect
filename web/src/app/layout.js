@@ -33,7 +33,7 @@ export default async function RootLayout({ children }) {
       </head>
       <body className="overflow-x-hidden">
         <Header />
-        <main>{children}</main>
+        <main id="main">{children}</main>
         <Toaster />
         <FooterWrapper />
         <GoogleAnalytics gaId={process.env.NEXT_PUBLIC_GA_ID || ""} />

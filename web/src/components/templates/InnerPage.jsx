@@ -1,7 +1,5 @@
 import React from "react";
 import RenderSection from "../organisims/Sections/RenderSection";
-import ProspectusPage from "./ProspectusPage";
-import { getProspectusPdf } from "@/lib/sanity";
 import { AnnouncementsTable } from "@/components/atoms/Tables/AnnouncementsTable";
 import { ReportsTable } from "@/components/atoms/Tables/ReportsTable";
 import { PresentationsTable } from "@/components/atoms/Tables/PresentationsTable";
