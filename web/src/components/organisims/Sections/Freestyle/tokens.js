@@ -43,7 +43,19 @@ export const GAPS = {
   none: "gap-0",
   tight: "gap-4",
   normal: "gap-8",
-  roomy: "gap-10 lg:gap-16",
+  roomy: "gap-12",
+  // Split layouts (text beside a table, timeline or photo): .split gap.
+  wide: "gap-8 lg:gap-[clamp(32px,6vw,96px)]",
+  // Heading beside its intro (.head): apart across, tight when stacked.
+  apart: "gap-x-12 gap-y-4",
+  // A rule between columns instead of a gap (.platform-line, .uses). The
+  // children are the block shells.
+  divided:
+    "gap-0 [&>*]:border-brand-rule max-lg:[&>*+*]:border-t max-lg:[&>*+*]:pt-6 lg:[&>*+*]:border-l lg:[&>*+*]:pl-7 lg:[&>*:not(:last-child)]:pr-7",
+  // Padded white cells with rules between (.chain). Put it on a Row with a
+  // grey border, soft corners and no padding.
+  cells:
+    "gap-0 [&>*]:bg-white [&>*]:p-7 [&>*]:border-brand-rule max-lg:[&>*+*]:border-t lg:[&>*+*]:border-l",
 };
 
 export const ALIGNS = {
@@ -57,42 +69,76 @@ export const ALIGNS = {
 };
 
 export const WIDTHS = {
-  contained: "mx-auto max-w-site",
-  narrow: "mx-auto max-w-3xl", // reading measure for long-form copy
+  contained: "mx-auto max-w-site", // the design's .wrap
+  narrow: "mx-auto max-w-[68ch]", // reading measure for long-form copy (.prose)
   wide: "mx-auto max-w-[88rem]",
-  full: "-mx-6", // sectionPad adds px-6; pull the content back to the edges
+  full: "-mx-[var(--pad)]", // pull the content back to the edges
 };
 
 // Heading scale, mirroring the Figma text styles: H3 24, H2 30, H1 40.
+// ECT type scale, from design/approved-build/styles.css. The large sizes are
+// fluid (clamp), as in the design.
 export const HEADING_SIZES = {
-  base: "text-xl lg:text-2xl", // 24px — Figma H3
-  large: "text-2xl lg:text-3xl", // 30px — Figma H2
-  larger: "text-[26px] leading-[1.15] lg:text-[32px]",
-  xlarge: "text-[28px] leading-[1.15] lg:text-[36px]",
-  display: "text-3xl leading-[1.1] lg:text-[40px]", // Figma H1
-  hero: "text-3xl leading-tight lg:text-[44px]",
+  small: "text-[19px] leading-[1.25] [font-stretch:105%] tracking-[-0.015em]", // timeline, grid4 h3
+  base: "text-[22px] leading-[1.25] [font-stretch:105%] tracking-[-0.015em]", // h3
+  medium: "text-[21px] leading-[1.2] [font-stretch:112%] tracking-[-0.015em]", // .chain .who, .platform-line .k
+  panel: "text-[clamp(26px,2.6vw,34px)] leading-[1.15] [font-stretch:112%] tracking-[-0.015em]", // .app h3
+  large: "text-[clamp(30px,3.6vw,48px)] leading-[1.08] [font-stretch:112%] tracking-[-0.015em]", // h2
+  larger: "text-[clamp(30px,3.6vw,48px)] leading-[1.08] [font-stretch:112%] tracking-[-0.015em]",
+  xlarge: "text-[clamp(30px,3.6vw,48px)] leading-[1.08] [font-stretch:112%] tracking-[-0.015em]",
+  display:
+    "text-[clamp(38px,5.4vw,72px)] leading-[1.02] tracking-[-0.025em] [font-stretch:112%]", // .page-head h1
+  hero: "text-[clamp(40px,6.2vw,84px)] leading-[1.02] tracking-[-0.025em] [font-stretch:112%]", // home h1
+};
+
+// Heading line length (.hero h1 16ch, .page-head h1 18ch, .head h2 20ch,
+// .cta h2 22ch).
+export const HEADING_MEASURES = {
+  full: "",
+  hero: "max-w-[16ch]",
+  page: "max-w-[18ch]",
+  section: "max-w-[20ch]",
+  cta: "max-w-[22ch]",
 };
 
 // Space below a heading scales with it — a 40px display heading needs more
 // air beneath it than a 24px one, and the gap reads as part of the type scale.
 export const HEADING_MARGINS = {
-  base: "mb-4",
+  small: "mb-1",
+  base: "mb-2",
+  medium: "mb-2",
+  panel: "mb-1.5",
   large: "mb-5",
   larger: "mb-5",
-  xlarge: "mb-6",
+  xlarge: "mb-5",
   display: "mb-6",
-  hero: "mb-6",
+  hero: "mb-7",
 };
 
 // Body copy scale. Base is the Figma 18px/25px body style. `lead` carries its
 // own tighter leading — large intro copy needs it or the lines drift apart.
 export const TEXT_SIZES = {
-  small: "text-[15px] leading-[24px]",
-  smallPlus: "text-[16px] leading-[26px]",
-  intro: "text-[17px] leading-[27px]",
-  base: "text-base leading-relaxed lg:text-[18px] lg:leading-[25px]",
+  small: "text-[15px] leading-[1.5]",
+  smallPlus: "text-[16px] leading-[1.55]",
+  intro: "text-[17px] leading-[1.6]",
+  base: "text-[18px] leading-[1.6]",
   large: "text-[19px] leading-normal lg:text-[21px]",
-  lead: "text-[21px] leading-snug lg:text-[28px] lg:leading-[1.2]",
+  lead: "text-[clamp(19px,1.7vw,22px)] leading-[1.5]", // .lede
+};
+
+// Bullet lists in body copy. 'ruled' is the ECT panel list (.app ul): no
+// bullets, a hairline above each item.
+export const LIST_STYLES = {
+  bullets: "",
+  ruled:
+    "[&_ul]:ml-0 [&_ul]:mb-7 [&_ul]:list-none [&_ul>li]:mt-0 [&_ul>li]:py-3 [&_ul>li]:border-t [&_ul>li]:border-current/20",
+};
+
+// Tagline under a heading. Auto is light blue on dark, Navy on light.
+export const TAGLINE_COLORS = {
+  accentAlt: "text-brand-accent-alt",
+  primary: "text-brand-primary",
+  grey: "text-brand-grey",
 };
 
 // Body copy line length. `narrow` pulls long prose back to a comfortable
@@ -100,7 +146,8 @@ export const TEXT_SIZES = {
 // Centred text centres the column too, otherwise it hugs the left edge.
 export const TEXT_MEASURES = {
   full: "",
-  narrow: "max-w-3xl",
+  narrow: "max-w-[62ch]", // .lede
+  head: "max-w-[52ch]", // .head .lede
   short: "max-w-[38ch]",
 };
 
@@ -184,31 +231,36 @@ export const MOBILE_ORDERS = {
 // Section vertical spacing overrides. `normal` defers to sectionPad(); the
 // hero-snug first-section behaviour only applies to white sections — a
 // coloured first band keeps its padding (a flush colour block reads cropped).
+// Side padding is the design's --pad; the normal rhythm (sectionPad in
+// backgrounds.js) is its --gap-xl.
 export const SPACINGS = {
-  // Clears the absolutely-positioned transparent header, which sits over the
-  // top of the band rather than pushing it down.
-  hero: "px-6 pt-28 pb-16 lg:pt-[220px] lg:pb-[120px]",
-  compact: "px-6 py-8 lg:py-10",
-  spacious: "px-6 py-16 lg:py-28",
-  // A band the Investor Centre panel rises into. Its title tab covers the
-  // last 98px of the band, so the foot has to carry that PLUS the design's
-  // own 159px of clear air below the band's content — otherwise the tab
-  // crowds whatever sits above it. Figma frame 32:3: the Lance video ends at
-  // y 2113.40, the tab starts at 2272.65, the band ends at 2370.40.
-  underPanel: "px-6 pt-16 pb-16 lg:pt-[90px] lg:pb-[257px]",
-  flush: "px-6 py-0",
+  hero: "px-[var(--pad)] pt-[clamp(56px,8vw,104px)] pb-10", // home .hero
+  strip: "px-[var(--pad)] py-[18px]", // .pulse-strip
+  noTop: "px-[var(--pad)] pt-0 pb-[var(--gap-xl)]", // .section.tight
+  compact: "px-[var(--pad)] py-8 lg:py-10",
+  spacious: "px-[var(--pad)] py-16 lg:py-28",
+  underPanel: "px-[var(--pad)] pt-16 pb-16 lg:pt-[90px] lg:pb-[257px]",
+  flush: "px-[var(--pad)] py-0",
+};
+
+export const SECTION_RULES = {
+  top: "border-t border-brand-rule",
+  bottom: "border-b border-brand-rule",
+  both: "border-y border-brand-rule",
 };
 
 export const PADDINGS = {
+  none: "p-0",
   sm: "p-4 lg:p-5",
-  md: "p-6 lg:p-8",
-  lg: "p-8 lg:p-12",
+  md: "p-6 lg:p-7",
+  lg: "p-[clamp(28px,4vw,52px)]", // .app
 };
 
 // Inline badge cards are compact list items, not feature panels: they keep an
 // even padding at every breakpoint so a column of them holds a tight rhythm
 // instead of ballooning on desktop. Same token names, flat scale.
 export const FLAT_PADDINGS = {
+  none: "p-0",
   sm: "p-4",
   md: "p-6",
   lg: "p-8",
@@ -251,9 +303,9 @@ export const BLEEDS = {
 // token: max(the px-6 page padding, the centring leftover). Published on the
 // grid as --fs-gutter so one-sided bleeds know how far to reach.
 export const GUTTERS = {
-  contained: "max(1.5rem, calc((100vw - 75rem) / 2))", // max-w-site (1200px)
-  narrow: "max(1.5rem, calc((100vw - 48rem) / 2))", // max-w-3xl
-  wide: "max(1.5rem, calc((100vw - 88rem) / 2))", // max-w-[88rem]
+  contained: "max(var(--pad), calc((100vw - 71.5rem) / 2))", // max-w-site
+  narrow: "max(var(--pad), calc((100vw - 68ch) / 2))",
+  wide: "max(var(--pad), calc((100vw - 88rem) / 2))",
   full: "0px", // content already runs edge to edge
 };
 
@@ -267,8 +319,8 @@ export const GUTTERS = {
 // intro card is the case — its top edge butts against the hero photograph.
 export const RADII = {
   none: "",
-  soft: "rounded-[10px]",
-  softBottom: "rounded-b-[10px]",
+  soft: "rounded-[6px]", // the ECT panel corner
+  softBottom: "rounded-b-[6px]",
   round: "rounded-[24px]",
 };
 
@@ -285,16 +337,17 @@ export const BLOCK_BACKGROUNDS = {
   white: { dark: false, className: "bg-white" },
   sand: { dark: false, className: "bg-brand-sand" },
   primaryLight: { dark: false, className: "bg-brand-primary-light" },
+  accentAltLight: { dark: false, className: "bg-brand-accent-alt-light" },
   primary: { dark: true, className: "bg-brand-primary" },
   primaryDark: { dark: true, className: "bg-brand-primary-dark" },
   frosted: { dark: true, className: "bg-white/10 backdrop-blur-sm" },
   frostedLight: { dark: false, className: "bg-white/75" },
 };
 
-export const CARD_SHADOW = "shadow-[4px_4px_20px_0px_rgba(0,69,97,0.18)]";
+export const CARD_SHADOW = "shadow-[0_8px_24px_rgba(16,40,58,0.12)]";
 
 export const BORDER_COLORS = {
-  grey: "border-brand-grey/40",
+  grey: "border-brand-rule",
   primary: "border-brand-primary",
   accent: "border-brand-accent",
   white: "border-white/50",
@@ -334,9 +387,9 @@ export const TEXT_COLORS = {
   white: "[&_p]:text-white",
   primary: "[&_p]:text-brand-primary",
   text: "[&_p]:text-brand-text",
-  muted: "[&_p]:text-brand-text/60",
+  muted: "[&_p]:text-brand-grey",
   whiteSoft: "[&_p]:text-white/60",
-  soft: "[&_p]:text-brand-primary-dark/75",
+  soft: "[&_p]:text-[#34495a]",
 };
 
 export const SELF_ALIGNS = {
@@ -363,6 +416,7 @@ export const DETAIL_GAPS = {
 
 // Heading spacing override. Wins over HEADING_MARGINS when set.
 export const HEADING_SPACINGS = {
+  none: "mb-0",
   tight: "mb-3",
   loose: "mb-8",
 };

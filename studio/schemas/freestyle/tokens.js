@@ -29,7 +29,15 @@ export const GAP_OPTIONS = [
   {title: 'Normal', value: 'normal'},
   {title: 'Tight', value: 'tight'},
   {title: 'Roomy', value: 'roomy'},
+  {title: 'Wide (text beside a table, timeline or photo)', value: 'wide'},
+  {title: 'Apart (heading beside intro; tight when stacked)', value: 'apart'},
   {title: 'None', value: 'none'},
+  // ECT: columns separated by a hairline rule instead of a gap (the platform
+  // explainer, the uses row).
+  {title: 'Divided (rule between columns)', value: 'divided'},
+  // ECT: a boxed grid of cells with rules between them (the partner row).
+  // Put it on a Row with a border, soft corners and no padding.
+  {title: 'Cells (padded, rule between)', value: 'cells'},
 ]
 
 export const ALIGN_OPTIONS = [
@@ -52,10 +60,22 @@ export const SPACING_OPTIONS = [
   {title: 'Spacious', value: 'spacious'},
   {title: 'Under panel (the investor centre rises into this band)', value: 'underPanel'},
   {title: 'Flush (no vertical padding)', value: 'flush'},
-  {title: 'Hero (clears the transparent header)', value: 'hero'},
+  {title: 'Hero (opening band, no space below)', value: 'hero'},
+  {title: 'Thin strip (a single line between rules)', value: 'strip'},
+  {title: 'No space above (follows a section that already has room below)', value: 'noTop'},
+]
+
+// Hairlines across the full width of a section, e.g. the news strip under the
+// home hero.
+export const SECTION_RULE_OPTIONS = [
+  {title: 'None', value: 'none'},
+  {title: 'Above', value: 'top'},
+  {title: 'Below', value: 'bottom'},
+  {title: 'Above and below', value: 'both'},
 ]
 
 export const PADDING_OPTIONS = [
+  {title: 'None', value: 'none'},
   {title: 'Normal', value: 'md'},
   {title: 'Compact', value: 'sm'},
   {title: 'Spacious', value: 'lg'},
@@ -88,24 +108,24 @@ export const BLEED_OPTIONS = [
   {title: 'Right edge only', value: 'right'},
 ]
 
-// Peninsula's design language is squared panels with pill buttons, so
-// 'none' is the site default here (jaz's template defaulted to 'soft').
+// ECT panels, photos and boxed grids use a 6px corner.
 export const RADIUS_OPTIONS = [
-  {title: 'Square (site default)', value: 'none'},
-  {title: 'Soft', value: 'soft'},
+  {title: 'Square', value: 'none'},
+  {title: 'Soft (6px, the ECT panel corner)', value: 'soft'},
   {title: 'Soft bottom corners only', value: 'softBottom'},
   {title: 'Extra round', value: 'round'},
 ]
 
-// Heading scale, keyed to the Figma type styles: H2 = 30px, H1 = 40px.
-// 'display' and 'hero' step above H1 for page-opening statements.
+// Heading scale, from the approved ECT design (design/approved-build). The
+// large sizes are fluid, so they're described by role rather than pixels.
 export const HEADING_SIZE_OPTIONS = [
-  {title: 'Normal (H3 · 24px)', value: 'base'},
-  {title: 'Large (H2 · 30px)', value: 'large'},
-  {title: 'Larger (32px)', value: 'larger'},
-  {title: 'Extra large (36px)', value: 'xlarge'},
-  {title: 'Display (H1 · 40px)', value: 'display'},
-  {title: 'Hero title', value: 'hero'},
+  {title: 'Small (19px, list and timeline items)', value: 'small'},
+  {title: 'Normal (22px, card heading)', value: 'base'},
+  {title: 'Medium (21px, partner or step title)', value: 'medium'},
+  {title: 'Panel (26–34px, feature panel)', value: 'panel'},
+  {title: 'Section (30–48px)', value: 'large'},
+  {title: 'Page title (38–72px)', value: 'display'},
+  {title: 'Home hero (40–84px)', value: 'hero'},
 ]
 
 // Blocks render an H3 by default. A block that opens a section should be an
@@ -124,15 +144,41 @@ export const TEXT_SIZE_OPTIONS = [
   {title: 'Intro (17px)', value: 'intro'},
   {title: 'Normal (18px)', value: 'base'},
   {title: 'Large', value: 'large'},
-  {title: 'Lead (large intro copy)', value: 'lead'},
+  {title: 'Lede (19–22px intro under a heading)', value: 'lead'},
+]
+
+// Bullet lists in body copy. 'ruled' is the ECT panel list: no bullets, a
+// hairline above each item.
+export const LIST_STYLE_OPTIONS = [
+  {title: 'Bullets', value: 'bullets'},
+  {title: 'Ruled (hairline between items)', value: 'ruled'},
+]
+
+// Short line straight under a heading, e.g. "Near-term focus: defence and
+// advanced materials".
+export const TAGLINE_COLOR_OPTIONS = [
+  {title: 'Auto (light blue on dark, Navy on light)', value: 'auto'},
+  {title: 'Teal (PFAS)', value: 'accentAlt'},
+  {title: 'Navy', value: 'primary'},
+  {title: 'Grey', value: 'grey'},
 ]
 
 // Line length for body copy. Long lines are hard to read, so an intro or a
 // paragraph sitting in a wide block can be pulled back to a comfortable
 // measure without narrowing the whole section.
-export const MEASURE_OPTIONS = [
+// Heading line length, so a big heading breaks where the design breaks it.
+export const HEADING_MEASURE_OPTIONS = [
   {title: 'Full width of the block', value: 'full'},
-  {title: 'Comfortable reading width', value: 'narrow'},
+  {title: 'Home hero (16 characters)', value: 'hero'},
+  {title: 'Page title (18 characters)', value: 'page'},
+  {title: 'Section heading (20 characters)', value: 'section'},
+  {title: 'Call to action (22 characters)', value: 'cta'},
+]
+
+export const MEASURE_OPTIONS = [
+  {title: 'Section intro (52 characters)', value: 'head'},
+  {title: 'Full width of the block', value: 'full'},
+  {title: 'Intro width (62 characters)', value: 'narrow'},
   {title: 'Short (about 40 characters)', value: 'short'},
 ]
 
@@ -205,6 +251,7 @@ export const HEADING_SPACING_OPTIONS = [
   {title: 'Auto (follows heading size)', value: 'auto'},
   {title: 'Tight', value: 'tight'},
   {title: 'Loose', value: 'loose'},
+  {title: 'None (heading stands alone)', value: 'none'},
 ]
 
 export const HEADING_COLOR_OPTIONS = [
@@ -226,15 +273,17 @@ export const HEADING_ACCENT_OPTIONS = [
   {title: 'White', value: 'white'},
 ]
 
-// Button appearance. 'auto' follows the surface (yellow on dark, blue on
+// Button appearance. 'auto' follows the surface (white on dark, Navy on
 // light) — override it on a band whose top and bottom differ, where one
 // contrast guess can't be right for the whole section.
 export const BUTTON_STYLE_OPTIONS = [
   {title: 'Auto (contrast with background)', value: 'auto'},
-  {title: 'Solid Flash blue', value: 'accent'},
-  {title: 'Outlined white', value: 'white'},
-  {title: 'Solid blue', value: 'primary'},
-  {title: 'Outlined blue', value: 'outlinePrimary'},
+  {title: 'Solid Navy', value: 'primary'},
+  {title: 'Outlined Navy', value: 'outlinePrimary'},
+  {title: 'Solid white (on dark)', value: 'solidWhite'},
+  {title: 'Outlined white (on dark)', value: 'white'},
+  {title: 'Solid teal (PFAS)', value: 'accentAlt'},
+  {title: 'Text link', value: 'link'},
 ]
 
 export const TEXT_COLOR_OPTIONS = [
@@ -328,9 +377,10 @@ export const TOKEN_SWATCHES = {
   accent: '#2fa4da',
   accentAlt: '#17766a',
   text: '#10283a',
-  muted: 'rgba(0,69,97,0.55)',
+  accentAltLight: '#ddf1ec',
+  muted: '#556a78',
   whiteSoft: 'rgba(255,255,255,0.6)',
-  soft: 'rgba(0,69,97,0.75)',
+  soft: '#34495a',
   outlinePrimary: '#295569',
   frosted: 'rgba(255,255,255,0.18)',
   frostedLight: 'rgba(255,255,255,0.75)',
@@ -354,6 +404,7 @@ export const BLOCK_BACKGROUND_OPTIONS = [
   {title: 'White card', value: 'white'},
   {title: 'Light sand card', value: 'sand'},
   {title: 'Light blue card', value: 'primaryLight'},
+  {title: 'Light teal card (PFAS)', value: 'accentAltLight'},
   {title: 'Solid primary blue', value: 'primary'},
   {title: 'Solid dark blue', value: 'primaryDark'},
   {title: 'Frosted (on dark sections)', value: 'frosted'},

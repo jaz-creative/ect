@@ -18,7 +18,9 @@ const SOCIAL_LABEL = {
 const Footer = ({ data = {}, menu }) => {
   const columns = menu?.parent || [];
   const baseLinks = [
-    ...(data.legalLinks || []).map((l) => ({ label: l.label, href: l.href })),
+    ...(data.legalLinks || [])
+      .filter((l) => l.text)
+      .map((l) => ({ label: l.text, href: l.slug?.current || "#" })),
     ...(data.socialMedia || [])
       .filter((s) => s.url)
       .map((s) => ({

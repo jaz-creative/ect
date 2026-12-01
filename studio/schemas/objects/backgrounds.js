@@ -10,11 +10,11 @@ import {TOKEN_SWATCHES} from '../freestyle/tokens'
 // Dark Blue for the reversed bands that carry white copy.
 export const BACKGROUND_OPTIONS = [
   {title: 'White', value: 'white'},
-  {title: 'Light sand', value: 'sand'},
-  {title: 'Stone (data bands)', value: 'stone'},
-  {title: 'Light blue', value: 'primaryLight'},
-  {title: 'Primary blue', value: 'primary'},
-  {title: 'Dark blue', value: 'primaryDark'},
+  {title: 'Paper (light grey)', value: 'sand'},
+  {title: 'Sky (light blue)', value: 'primaryLight'},
+  {title: 'Light teal (PFAS)', value: 'accentAltLight'},
+  {title: 'Navy', value: 'primary'},
+  {title: 'Navy deep', value: 'primaryDark'},
 ]
 
 const SwatchInput = createColorTokenInput(TOKEN_SWATCHES)

@@ -83,6 +83,10 @@
   --color-brand-stone: #d3dde3;
   /* Stone — the data-band grey, a step darker than Light Sand */
   --color-brand-text: #10283a;
+  /* PFAS light teal panel */
+  --color-brand-accent-alt-light: #ddf1ec;
+  /* Hairlines */
+  --color-brand-rule: #d3dde3;
   /* Body copy on light surfaces */
 
   /* Site content column. The Figma lays every band out on a 1200px column
@@ -91,7 +95,8 @@
      built-in 7xl is 1280, which is what the PLC template shipped with and is
      80px too wide: enough to change how copy wraps inside a third-width tile.
      Use `max-w-site` for the content column, never the built-in 7xl. */
-  --container-site: 77.5rem;
+  /* 1240px wrap less its 48px side padding (design .wrap) */
+  --container-site: 71.5rem;
 
   /* Font families - these create font-heading, font-body, font-sans utilities.
      ECT is a single-family brand: Poppins throughout. */
@@ -355,24 +360,14 @@
   }
 }
 
-/* Body: Poppins 18px / 25px line-height, per the Figma body style.
+/* Body copy: 18px / 1.6 at every width (design/approved-build).
    In the utilities layer so a size set by a Freestyle block can override it.
    Unlayered, it beat every Tailwind utility whatever the specificity, which
    is why the "Large" and "Lead" text sizes never reached a paragraph. */
 @layer utilities {
   .text-body {
-    font-size: 1rem;
-    /* 16px mobile */
-    line-height: 1.5;
-  }
-
-  @media (min-width: 1024px) {
-    .text-body {
-      font-size: 1.125rem;
-      /* 18px desktop */
-      line-height: 1.4;
-      /* ≈25px, matching Figma */
-    }
+    font-size: 1.125rem;
+    line-height: 1.6;
   }
 }
 

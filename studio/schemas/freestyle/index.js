@@ -10,6 +10,13 @@ import embedBlock from './blocks/embedBlock'
 import formBlock from './blocks/formBlock'
 import detailsBlock from './blocks/detailsBlock'
 import subgridBlock from './blocks/subgridBlock'
+import {
+  figuresBlock,
+  timelineBlock,
+  noticeBlock,
+  announcementsBlock,
+  mxeneLayersBlock,
+} from './blocks/ectBlocks'
 import freestyleSection from './freestyleSection'
 import freestylePattern from './freestylePattern'
 import freestylePatternRef from './freestylePatternRef'
@@ -32,6 +39,11 @@ export const freestyleTypes = [
   formBlock,
   detailsBlock,
   subgridBlock,
+  figuresBlock,
+  timelineBlock,
+  noticeBlock,
+  announcementsBlock,
+  mxeneLayersBlock,
   freestyleSection,
   freestylePattern,
   freestylePatternRef,

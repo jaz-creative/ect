@@ -22,14 +22,11 @@ import investorCentreBlock from './sections/investorCentreBlock'
 import subscriptionBlock from './sections/subscriptionBlock'
 import mediaGallerySection from './sections/mediaGallerySection'
 import teamSection from './sections/teamSection'
-import {ectSectionTypes} from './sections/ect'
 
 /* ------------------------------------------------------------------ */
 /* 1.  Full schema objects – needed by Sanity for registration        */
 /* ------------------------------------------------------------------ */
 export const sectionsArray = [
-  // ECT bespoke bands first: the home page and most landing pages use these.
-  ...ectSectionTypes,
   investorCentreBlock,
   subscriptionBlock,
   mediaGallerySection,

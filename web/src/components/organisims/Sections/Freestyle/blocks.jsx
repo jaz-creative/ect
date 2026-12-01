@@ -13,7 +13,10 @@ import {
   EYEBROW_COLORS,
   EYEBROW_SIZES,
   HEADING_MARGINS,
+  HEADING_MEASURES,
   HEADING_SPACINGS,
+  LIST_STYLES,
+  TAGLINE_COLORS,
   HEADING_SIZES,
   MEDIA_ASPECTS,
   MEDIA_FRAMES,
@@ -38,11 +41,13 @@ import {
 // simply doesn't emit its own auto-contrast colour and the token stands alone.
 const auto = (token) => !token || token === "auto";
 
-const headingClass = (onDark, size, headingColor) =>
+const headingClass = (onDark, size, headingColor, measure) =>
   cn(
     HEADING_SIZES[size] || HEADING_SIZES.base,
+    HEADING_MEASURES[measure],
     "font-heading font-semibold",
-    auto(headingColor) && (onDark ? "text-white" : "text-brand-primary"),
+    // ECT headings are ink on light surfaces, white on dark.
+    auto(headingColor) && (onDark ? "text-white" : "text-brand-text"),
   );
 
 // Blocks render an h3 by default; `headingLevel` promotes a section's leading
@@ -115,19 +120,43 @@ const proseClass = (onDark, size, textColor) =>
         : "text-brand-text [&_p]:text-brand-text [&_li]:text-brand-text"),
   );
 
-const Buttons = ({ buttons, onDark, center, buttonStyle }) =>
+// The design's .actions row: 32px under the copy, 12px x 16px between
+// buttons. `flush` drops the top margin when the buttons are all the block
+// holds; `pinned` pushes them to the foot of a card (.app .push).
+const Buttons = ({ buttons, onDark, center, right, buttonStyle, flush, pinned }) =>
   buttons?.length > 0 ? (
-    <div className={cn("mt-6 flex flex-wrap gap-4", center && "justify-center")}>
+    <div
+      className={cn(
+        "flex flex-wrap items-center gap-x-4 gap-y-3",
+        pinned ? "mt-auto pt-2" : !flush && "mt-8",
+        center && "justify-center",
+        right && "lg:justify-end",
+      )}
+    >
       {buttons.map((button, i) => (
         <ButtonLink
           key={i}
           button={button}
-          // 'Auto' → solid yellow on the dark blue/blue bands, solid blue on
-          // light ones. Both read as brand primary actions in the Figma.
-          variant={auto(buttonStyle) ? (onDark ? "accent" : "primary") : buttonStyle}
+          onDark={onDark}
+          // 'Auto' → solid white on the Navy bands, solid Navy on light ones.
+          variant={auto(buttonStyle) ? (onDark ? "solidWhite" : "primary") : buttonStyle}
         />
       ))}
     </div>
+  ) : null;
+
+// A short coloured line straight under a heading (.app .tag).
+const Tagline = ({ text, color, onDark }) =>
+  text ? (
+    <span
+      className={cn(
+        "mb-[22px] block text-[15px] font-medium leading-snug",
+        TAGLINE_COLORS[color] ||
+          (onDark ? "text-[#9ed6f0]" : "text-brand-primary"),
+      )}
+    >
+      {text}
+    </span>
   ) : null;
 
 // pen's SanityImage feeds width/height from the Sanity image builder, so a cover
@@ -161,8 +190,13 @@ export const RichTextBlock = ({
   bodyColumns,
   buttonStyle,
   headingSpacing,
+  headingMeasure,
+  tagline,
+  taglineColor,
+  listStyle,
+  pinButtons,
 }) => (
-  <div>
+  <div className={cn(pinButtons && "flex h-full flex-col")}>
     <Eyebrow text={eyebrow} size={eyebrowSize} color={eyebrowColor} onDark={onDark} />
     {heading && (
       <Heading
@@ -171,18 +205,20 @@ export const RichTextBlock = ({
           HEADING_SPACINGS[headingSpacing] ||
             HEADING_MARGINS[headingSize] ||
             HEADING_MARGINS.base,
-          headingClass(onDark, headingSize, headingColor),
+          headingClass(onDark, headingSize, headingColor, headingMeasure),
         )}
       >
         <Accent text={heading} token={headingAccent} onDark={onDark} />
       </Heading>
     )}
+    <Tagline text={tagline} color={taglineColor} onDark={onDark} />
     {body && (
       <div
         className={cn(
           proseClass(onDark, textSize, textColor),
           TEXT_MEASURES[measure],
           BODY_COLUMNS[bodyColumns],
+          LIST_STYLES[listStyle],
           measure === "narrow" && textAlign === "center" && "mx-auto",
         )}
       >
@@ -193,7 +229,10 @@ export const RichTextBlock = ({
       buttons={buttons}
       onDark={onDark}
       center={textAlign === "center"}
+      right={textAlign === "right"}
       buttonStyle={buttonStyle}
+      flush={!heading && !body && !eyebrow}
+      pinned={pinButtons}
     />
   </div>
 );
@@ -285,8 +324,9 @@ export const MediaBlock = ({
       {caption && (
         <figcaption
           className={cn(
-            "mt-3 text-[15px]",
-            onDark ? "text-white/80" : "text-brand-text/70",
+            // .cap
+            "mt-2.5 text-[13px] leading-normal",
+            onDark ? "text-white/80" : "text-brand-grey",
           )}
         >
           {caption}
@@ -527,6 +567,7 @@ export const CtaBlock = ({
   headingSize,
   headingLevel,
   headingColor,
+  headingMeasure,
   buttonStyle,
 }) => (
   <div>
@@ -534,7 +575,7 @@ export const CtaBlock = ({
     {heading && (
       <Heading
         level={headingLevel}
-        className={headingClass(onDark, headingSize, headingColor)}
+        className={headingClass(onDark, headingSize, headingColor, headingMeasure)}
       >
         <Accent text={heading} token={headingAccent} onDark={onDark} />
       </Heading>

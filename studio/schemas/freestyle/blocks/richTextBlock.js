@@ -8,6 +8,9 @@ import {
   eyebrowStyleFields,
   headingSpacingField,
   headingScaleFields,
+  listStyleField,
+  taglineColorField,
+  taglineField,
 } from '../blockBase'
 import {BODY_COLUMN_OPTIONS, MEASURE_OPTIONS, TEXT_SIZE_OPTIONS} from '../tokens'
 
@@ -27,6 +30,7 @@ export default {
       group: 'content',
       description: 'Wrap words in *asterisks* to colour just those words — accent colour is in the Style tab.',
     },
+    taglineField,
     {name: 'body', title: 'Body', type: 'content', group: 'content'},
     {
       name: 'buttons',
@@ -64,6 +68,16 @@ export default {
       initialValue: 'full',
     },
     ...eyebrowStyleFields,
+    taglineColorField,
+    listStyleField,
+    {
+      name: 'pinButtons',
+      title: 'Keep buttons at the bottom',
+      description: 'Lines the buttons up along the foot of the card when cards in a row have different amounts of text.',
+      type: 'boolean',
+      group: 'style',
+      initialValue: false,
+    },
     headingSpacingField,
     ...headingScaleFields,
     buttonStyleField,

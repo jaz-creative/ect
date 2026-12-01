@@ -12,9 +12,12 @@ import {
   HEADING_ACCENT_OPTIONS,
   HEADING_COLOR_OPTIONS,
   HEADING_LEVEL_OPTIONS,
+  HEADING_MEASURE_OPTIONS,
   HEADING_SIZE_OPTIONS,
   HEADING_SPACING_OPTIONS,
+  LIST_STYLE_OPTIONS,
   MOBILE_ORDER_OPTIONS,
+  TAGLINE_COLOR_OPTIONS,
   PADDING_OPTIONS,
   RADIUS_OPTIONS,
   SELF_ALIGN_OPTIONS,
@@ -119,6 +122,32 @@ export const blockStyleFields = [
     group: 'style',
     options: {list: BLOCK_BACKGROUND_OPTIONS},
     components: {input: SwatchInput},
+    initialValue: 'none',
+  },
+  {
+    name: 'justifySelf',
+    title: 'Push to the right',
+    description: 'Sits the block against the right edge of its column (an intro beside a heading, buttons beside a call to action). Desktop only.',
+    type: 'boolean',
+    group: 'layout',
+    initialValue: false,
+  },
+  {
+    // ECT: a thick coloured rule across the top of a block (the platform
+    // steps). Unlike a border it doesn't box the block into a card.
+    name: 'topRule',
+    title: 'Accent rule above',
+    type: 'string',
+    group: 'style',
+    options: {
+      list: [
+        {title: 'None', value: 'none'},
+        {title: 'Navy', value: 'primary'},
+        {title: 'Teal (PFAS)', value: 'accentAlt'},
+      ],
+      layout: 'radio',
+      direction: 'horizontal',
+    },
     initialValue: 'none',
   },
   {
@@ -272,6 +301,15 @@ export const headingScaleFields = [
     initialValue: 'base',
   },
   {
+    name: 'headingMeasure',
+    title: 'Heading line length',
+    description: 'Caps how wide a big heading runs, so it breaks into lines the way the design does.',
+    type: 'string',
+    group: 'style',
+    options: {list: HEADING_MEASURE_OPTIONS, layout: 'radio', direction: 'horizontal'},
+    initialValue: 'full',
+  },
+  {
     name: 'headingLevel',
     title: 'Heading level',
     description:
@@ -299,3 +337,33 @@ export const buttonStyleField = {
 
 // Convenience: everything a block needs besides its own content fields.
 export const blockBase = () => [...blockLayoutFields, ...blockStyleFields]
+
+// A short line straight under the heading ("Near-term focus: defence and
+// advanced materials"). Smaller and coloured, so it reads as part of the title.
+export const taglineField = {
+  name: 'tagline',
+  title: 'Tagline',
+  description: 'Optional short line straight under the heading.',
+  type: 'string',
+  group: 'content',
+}
+
+export const taglineColorField = {
+  name: 'taglineColor',
+  title: 'Tagline colour',
+  type: 'string',
+  group: 'style',
+  options: {list: TAGLINE_COLOR_OPTIONS, layout: 'radio', direction: 'horizontal'},
+  initialValue: 'auto',
+  hidden: ({parent}) => !parent?.tagline,
+}
+
+export const listStyleField = {
+  name: 'listStyle',
+  title: 'Bullet list style',
+  description: '"Ruled" drops the bullets and puts a hairline above each item.',
+  type: 'string',
+  group: 'style',
+  options: {list: LIST_STYLE_OPTIONS, layout: 'radio', direction: 'horizontal'},
+  initialValue: 'bullets',
+}

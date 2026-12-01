@@ -1,6 +1,6 @@
 import {BiShapePolygon} from 'react-icons/bi'
 import {backgroundField} from '../objects/backgrounds'
-import {presetByValue, SPACING_OPTIONS, WIDTH_OPTIONS} from './tokens'
+import {presetByValue, SECTION_RULE_OPTIONS, SPACING_OPTIONS, WIDTH_OPTIONS} from './tokens'
 
 // Freestyle — the open-ended section. A validated layout (visual preset
 // picker) filled with typed blocks. Tabs enforce the hierarchy: Content is
@@ -41,6 +41,11 @@ export default {
         {type: 'fsDetails'},
         {type: 'fsQuote'},
         {type: 'fsSubgrid'},
+        {type: 'fsFigures'},
+        {type: 'fsTimeline'},
+        {type: 'fsNotice'},
+        {type: 'fsAnnouncements'},
+        {type: 'fsMxeneLayers'},
         {type: 'fsForm'},
         {type: 'fsEmbed'}, // escape hatch — deliberately last
       ],
@@ -77,6 +82,15 @@ export default {
       group: 'style',
       options: {list: SPACING_OPTIONS, layout: 'radio', direction: 'horizontal'},
       initialValue: 'normal',
+    },
+    {
+      name: 'rules',
+      title: 'Hairlines',
+      description: 'Full-width rules at the top and/or bottom of the section.',
+      type: 'string',
+      group: 'style',
+      options: {list: SECTION_RULE_OPTIONS, layout: 'radio', direction: 'horizontal'},
+      initialValue: 'none',
     },
     {
       name: 'anchorId',

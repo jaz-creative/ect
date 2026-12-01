@@ -7,7 +7,6 @@ import { MediaGallery } from "./Core/MediaGallery";
 import SubscriptionBlock from "./Core/SubscriptionBlock";
 import InvestorCentreBlock from "./Investor/InvestorCentreBlock";
 import TeamSection from "./Team/TeamSection";
-import { ECT_SECTIONS } from "@/components/ect/sections";
 
 const RenderSection = ({ sections, slug, offset = 0 }) => (
   <>
@@ -38,8 +37,6 @@ const isCustomLayoutSection = (section) => SELF_CONTAINED.has(section?._type);
 const Section = ({ section, index, length, slug }) => {
   // ECT's bespoke bands render the approved design's markup and own their
   // whole band, so they skip the generic wrapper below.
-  const Ect = ECT_SECTIONS[section._type];
-  if (Ect) return <Ect {...section} />;
 
   // Freestyle owns its whole band: background, content width and vertical
   // rhythm are all resolved from its own tokens, so it must NOT be wrapped in

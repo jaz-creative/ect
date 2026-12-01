@@ -16,33 +16,38 @@
 const BACKGROUNDS = {
   white: {
     dark: false,
-    photoTint: "linear-gradient(90deg,#ffffff,#f2f2f2)",
+    photoTint: "linear-gradient(90deg,#ffffff,#f6f8f9)",
   },
   sand: {
     dark: false,
     className: "bg-brand-sand",
-    photoTint: "linear-gradient(90deg,#f2f2f2,#dbedf5)",
+    photoTint: "linear-gradient(90deg,#f6f8f9,#d8eff8)",
   },
   stone: {
     dark: false,
     className: "bg-brand-stone",
-    photoTint: "linear-gradient(90deg,#e3e3e3,#f2f2f2)",
+    photoTint: "linear-gradient(90deg,#d3dde3,#f6f8f9)",
+  },
+  accentAltLight: {
+    dark: false,
+    className: "bg-brand-accent-alt-light",
+    photoTint: "linear-gradient(90deg,#ddf1ec,#ffffff)",
   },
   primaryLight: {
     dark: false,
     className: "bg-brand-primary-light",
-    photoTint: "linear-gradient(90deg,#dbedf5,#ffffff)",
+    photoTint: "linear-gradient(90deg,#d8eff8,#ffffff)",
   },
   primary: {
     dark: true,
     className: "bg-brand-primary",
     // PEL Blue → Dark Blue, left to right: the Figma Lance band exactly.
-    photoTint: "linear-gradient(90deg,#007fb3,#004561)",
+    photoTint: "linear-gradient(90deg,#295569,#0e2232)",
   },
   primaryDark: {
     dark: true,
     className: "bg-brand-primary-dark",
-    photoTint: "linear-gradient(90deg,#004561,#003547)",
+    photoTint: "linear-gradient(90deg,#0e2232,#0a1a27)",
   },
 };
 
@@ -59,4 +64,6 @@ export const PHOTO_OPACITY = 0.7;
 // It is opt-in: a section asks for it by token, because whether a first band
 // should butt the hero or breathe under it depends on which hero is above it.
 export const sectionPad = (snug = false) =>
-  snug ? "px-6 pt-8 pb-14 lg:pt-0 lg:pb-16" : "px-6 py-12 lg:py-20";
+  snug
+    ? "px-[var(--pad)] pt-8 pb-14 lg:pt-0 lg:pb-16"
+    : "px-[var(--pad)] py-[var(--gap-xl)]"; // ECT .section rhythm

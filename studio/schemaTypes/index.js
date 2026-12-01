@@ -29,7 +29,6 @@ import {specTableType} from '../schemas/objects/specTable'
 import {documentDownloadType} from '../schemas/objects/documentDownload'
 import {dataFigureType} from '../schemas/objects/dataFigure'
 import {dividerType} from '../schemas/objects/divider'
-import {ectLink} from '../schemas/sections/ect'
 
 // Section types
 import section from '../schemas/section'
@@ -67,7 +66,6 @@ export const schemaTypes = [
   documentDownloadType,
   dataFigureType,
   dividerType,
-  ectLink,
 
   // Freestyle page builder (section, blocks, layout, shared patterns)
   ...freestyleTypes,

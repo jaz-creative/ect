@@ -156,7 +156,7 @@ export default {
     {
       name: 'headerCta',
       title: 'Header button',
-      type: 'ectLink',
+      type: 'button',
       group: 'navigation',
       description: 'The button at the end of the main menu.',
     },
@@ -164,7 +164,7 @@ export default {
       name: 'legalLinks',
       title: 'Footer bottom-line links',
       type: 'array',
-      of: [{type: 'ectLink'}],
+      of: [{type: 'button'}],
       group: 'footer',
       description: 'Small links on the copyright line, e.g. Privacy policy. Social links are added after these.',
     },

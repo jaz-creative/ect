@@ -13,7 +13,7 @@ export default async function Home() {
     tags: ["home"],
   });
 
-  // The ECT home hero is itself a section (ectHero), so the page is just its
+  // The ECT home hero is itself a Freestyle section, so the page is just its
   // sections in order.
   return <RenderSection sections={data?.sections || []} slug={"/"} />;
 }

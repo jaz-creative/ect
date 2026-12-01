@@ -17,6 +17,7 @@ import {
   MOBILE_ORDERS,
   PADDINGS,
   RADII,
+  SECTION_RULES,
   SELF_ALIGNS,
   SPACINGS,
   SPANS,
@@ -37,6 +38,13 @@ import {
   VideoBlock,
 } from "./blocks";
 import FormBlock from "./FormBlock";
+import {
+  AnnouncementsBlock,
+  FiguresBlock,
+  MxeneLayersBlock,
+  NoticeBlock,
+  TimelineBlock,
+} from "./ectBlocks";
 
 // Freestyle — the open-ended page-builder section. Section band (brand
 // background + width) → token-resolved CSS grid → typed blocks, each possibly
@@ -53,6 +61,18 @@ const BLOCK_COMPONENTS = {
   fsEmbed: EmbedBlock,
   fsForm: FormBlock,
   fsDetails: DetailsBlock,
+  fsFigures: FiguresBlock,
+  fsTimeline: TimelineBlock,
+  fsNotice: NoticeBlock,
+  fsAnnouncements: AnnouncementsBlock,
+  fsMxeneLayers: MxeneLayersBlock,
+};
+
+// The accent rule over a block (.platform-line li). `!` because a divided
+// Row draws its own hairlines on the same children when it stacks.
+const TOP_RULES = {
+  primary: "!border-t-2 !border-t-brand-primary pt-7",
+  accentAlt: "!border-t-2 !border-t-brand-accent-alt pt-7",
 };
 
 // Card accents cycle the brand hues by position, but the cycle must count
@@ -86,6 +106,11 @@ const blockShell = (block, columnCount, sectionDark) => {
     box?.className,
     border && [BORDER_WIDTHS[block.borderWidth || "1"], border],
     boxed && block.shadow && CARD_SHADOW,
+    // A boxed Row clips its children to its corners (the two application
+    // panels inside one rounded frame).
+    boxed && block._type === "fsSubgrid" && block.corners && block.corners !== "none" && "overflow-hidden",
+    TOP_RULES[block.topRule],
+    block.justifySelf && "lg:justify-self-end",
     // cards fill the row unless self-aligned
     boxed && !SELF_ALIGNS[block.alignSelf] && "h-full",
     span > 1 && SPANS[span],
@@ -173,6 +198,7 @@ const Freestyle = ({
   backgroundImage,
   width = "contained",
   spacing = "normal",
+  rules,
   anchorId,
   hiddenUntilLinked = false,
   first = false,
@@ -202,6 +228,7 @@ const Freestyle = ({
       className={cn(
         pad,
         photo ? "relative" : bg.className,
+        SECTION_RULES[rules],
         // Shown only while the URL hash names it; see .fs-reveal in globals.
         hiddenUntilLinked && anchorId && "fs-reveal",
       )}

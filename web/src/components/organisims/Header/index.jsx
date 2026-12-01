@@ -23,7 +23,10 @@ const Header = async () => {
     : null;
 
   const items = (nav?.parent || []).map(toItem).filter(Boolean);
-  const cta = settings.headerCta;
+  // A Sanity `button`: the label is `text`, the href lives in slug.current.
+  const cta = settings.headerCta?.text
+    ? { label: settings.headerCta.text, href: settings.headerCta.slug?.current }
+    : null;
 
   return (
     <header className="site-head">
