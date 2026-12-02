@@ -59,7 +59,7 @@
 
 @theme {
   /* ------------------------------------------------------------------ */
-  /* ECT brand palette — source of truth: Figma variables. */
+  /* ECT brand palette, from design/approved-build/styles.css. */
   /*                                                                    */
   /* Names are ROLE-based, not colour-based, and match the Freestyle    */
   /* token keys in studio/schemas/freestyle/tokens.js. Rebranding this  */
@@ -89,17 +89,12 @@
   --color-brand-rule: #d3dde3;
   /* Body copy on light surfaces */
 
-  /* Site content column. The Figma lays every band out on a 1200px column
-     inside a 2000px frame: the tiles sit at x 400/800/1200/1600, the intro
-     card is exactly 1200 wide, and the 4-up icon row is 4 x 300. Tailwind's
-     built-in 7xl is 1280, which is what the PLC template shipped with and is
-     80px too wide: enough to change how copy wraps inside a third-width tile.
-     Use `max-w-site` for the content column, never the built-in 7xl. */
+  /* Site content column. Use `max-w-site`, never Tailwind's 7xl (1280px). */
   /* 1240px wrap less its 48px side padding (design .wrap) */
   --container-site: 71.5rem;
 
   /* Font families - these create font-heading, font-body, font-sans utilities.
-     ECT is a single-family brand: Poppins throughout. */
+     Archivo for headings, IBM Plex Sans for body copy. */
   --font-heading: var(--font-archivo), system-ui, sans-serif;
   --font-body: var(--font-plex), system-ui, sans-serif;
   --font-sans: var(--font-plex), system-ui, sans-serif;
@@ -222,45 +217,14 @@
   }
 }
 
-/* Responsive vertical padding using CSS variables from Sanity */
-.responsive-padding {
-  padding-top: var(--mobile-padding-top, 40px);
-  padding-bottom: var(--mobile-padding-bottom, 40px);
-}
-
-@media (min-width: 1024px) {
-  .responsive-padding {
-    padding-top: var(--desktop-padding-top, 80px);
-    padding-bottom: var(--desktop-padding-bottom, 80px);
-  }
-}
-
-@media (max-width: 768px) {
-  .escape-content-padding {
-    padding-top: var(--mobile-padding-top);
-    padding-bottom: var(--mobile-padding-bottom);
-  }
-}
-
-@media (min-width: 769px) {
-  .escape-content-padding {
-    padding-top: var(--desktop-padding-top);
-    padding-bottom: var(--desktop-padding-bottom);
-  }
-}
-
 @layer utilities {
   sub {
     @apply bottom-0
   }
 }
 
-/* Typography classes — desktop sizes and weights are the Figma text styles
-   (Poppins SemiBold: H1 40, H2 30, H3 24, H4 18). Figma pins H2–H4 to a
-   fixed 25px line-height, which is an auto-height artifact rather than an
-   intent — at 30px that would clip descenders — so these use proportional
-   leading that reads the same at the design's own size. */
-/* H1: Poppins SemiBold, 40px */
+/* Typography classes for rich-text headings (H1 40, H2 30, H3 24, H4 18). */
+/* H1: 40px */
 .text-h1 {
   font-family: var(--font-heading);
   font-size: 1.875rem;
@@ -277,7 +241,7 @@
   }
 }
 
-/* H2: Poppins SemiBold, 30px */
+/* H2: 30px */
 .text-h2 {
   font-family: var(--font-heading);
   font-size: 1.5rem;
@@ -294,7 +258,7 @@
   }
 }
 
-/* H3: Poppins SemiBold, 24px */
+/* H3: 24px */
 .text-h3 {
   font-family: var(--font-heading);
   font-size: 1.25rem;
@@ -311,7 +275,7 @@
   }
 }
 
-/* H4: Poppins SemiBold, 18px */
+/* H4: 18px */
 .text-h4 {
   font-family: var(--font-heading);
   font-size: 1.0625rem;
@@ -462,104 +426,6 @@
   }
 }
 
-@media (min-width: 1024px) {
-  .escape-container {
-    @apply grid;
-    grid-template-columns: minmax(1rem, 1fr) minmax(0, 700px) minmax(0, 500px) minmax(1rem,
-        1fr);
-  }
-
-  .escape-container-project-hero {
-    @apply grid;
-    grid-template-columns: minmax(1rem, 1fr) minmax(0, 600px) minmax(0, 600px) minmax(1rem,
-        1fr);
-  }
-
-  .escape-container-sanity {
-    @apply grid;
-    grid-template-columns: minmax(1rem, 1fr) minmax(0, 600px) minmax(0, 600px) minmax(1rem,
-        1fr);
-  }
-
-  .section-escape-container {
-    @apply w-full max-w-none px-0;
-    overflow-x: hidden;
-  }
-
-  .escape-nav-container {
-    @apply grid;
-    grid-template-columns: minmax(1rem, 1fr) minmax(0, 398px) minmax(0, 930px) minmax(1rem, 1fr);
-  }
-
-  /* Header-specific responsive utilities */
-  .header-content-grid {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 1rem;
-    align-items: center;
-    justify-content: space-between;
-  }
-
-  @media (min-width: 1024px) {
-    .header-content-grid {
-      grid-template-columns: 1fr auto;
-      gap: 2rem;
-    }
-  }
-
-  .header-logo-container {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-  }
-
-  @media (min-width: 1024px) {
-    .header-logo-container {
-      justify-content: flex-start;
-    }
-  }
-
-  .header-nav-container {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-  }
-
-  @media (min-width: 1024px) {
-    .header-nav-container {
-      justify-content: flex-end;
-    }
-  }
-}
-
-.home-featured-cards>.responsive-padding {
-  @apply px-0 lg:py-12 py-4 relative;
-}
-
-
-
-/* @media (min-width: 1024px) {
-  .home-featured-cards>.responsive-padding::before {
-    content: url('data: image/svg+xml, %3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22934%22%20height%3D%22331%22%20viewBox%3D%220%200%20934%20331%22%20fill%3D%22none%22%3E%3Cg%20style%3D%22mix-blend-mode%3Amultiply%22%20opacity%3D%220.9%22%3E%3Cpath%20d%3D%22M169.478%20331H0L314.934%20147.237L570.12%200L934%200V331L500.335%20331H169.478Z%22%20fill%3D%22url(%23paint0_linear_43_667)%22%2F%3E%3C%2Fg%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22paint0_linear_43_667%22%20x1%3D%22467%22%20y1%3D%220%22%20x2%3D%22467%22%20y2%3D%22331%22%20gradientUnits%3D%22userSpaceOnUse%22%3E%3Cstop%20stop-color%3D%22%2387D3E1%22%20stop-opacity%3D%220%22%2F%3E%3Cstop%20offset%3D%220.524038%22%20stop-color%3D%22%2387D3E1%22%20stop-opacity%3D%220.3%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%2387D3E1%22%20stop-opacity%3D%220%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3C%2Fsvg%3E');
-    position: absolute;
-    top: 0;
-    right: -15%;
-    width: '934px';
-    height: '331px';
-    z-index: -1;
-  }
-} */
-/* 
-.home-featured-cards>.responsive-padding::after {
-  content: url('data: image/svg+xml, %3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22835%22%20height%3D%22519%22%20viewBox%3D%220%200%20835%20519%22%20fill%3D%22none%22%3E%3Cg%20style%3D%22mix-blend-mode%3Amultiply%22%20opacity%3D%220.9%22%3E%3Cpath%20d%3D%22M265.468%20519H0L493.306%20230.864L893.025%200L1463%200V519L783.715%20519H265.468Z%22%20fill%3D%22url(%23paint0_linear_43_666)%22%2F%3E%3C%2Fg%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22paint0_linear_43_666%22%20x1%3D%22731.5%22%20y1%3D%220%22%20x2%3D%22731.5%22%20y2%3D%22519%22%20gradientUnits%3D%22userSpaceOnUse%22%3E%3Cstop%20stop-color%3D%22%2387D3E1%22%20stop-opacity%3D%220%22%2F%3E%3Cstop%20offset%3D%220.524038%22%20stop-color%3D%22%2387D3E1%22%20stop-opacity%3D%220.3%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%2387D3E1%22%20stop-opacity%3D%220%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3C%2Fsvg%3E');
-  position: absolute;
-  bottom: 0;
-  right: 0;
-  width: '934px';
-  height: '331px';
-  z-index: -1;
-} */
-
 .grecaptcha-badge {
   visibility: hidden !important;
   opacity: 0 !important;
@@ -570,8 +436,7 @@ ol ol {
 }
 
 
-/* ECT's buttons are flat pills, not gradients — the PLC template's
-   orange gradient is replaced by solid ECT Navy darkening to Dark Blue. */
+/* Solid navy buttons, darkening on hover. */
 .bg-button-default {
   background: var(--brand-primary);
   transition: background 0.3s ease;
@@ -591,85 +456,6 @@ ol ol {
   background: var(--brand-primary);
   opacity: 0.5;
   transition: background 0.3s ease;
-}
-
-.home-investor-centre .responsive-padding {
-  @apply relative overflow-hidden;
-}
-
-.layout-subscriptionBlock {
-  @apply relative overflow-hidden;
-}
-
-.home-temp-section {
-  padding: 40px 0;
-}
-
-@media (min-width: 1024px) {
-  .home-temp-section {
-    padding: 100px 0;
-  }
-}
-
-.pdf-document-list {
-  width: 100%;
-}
-
-.remove-btn-margin button {
-  @apply -mt-6
-}
-
-.center-btn .flex.flex-wrap:has(> button) {
-  @apply justify-center;
-}
-
-/* NOTE: the previous provider's hosted-widget overrides (.investi-*) lived here.
-   They styled markup injected by a third-party script and are dead now that
-   the investor centre renders its own markup from the WebLink data layer
-   (src/lib/marketData.js). Style those components directly instead. */
-
-/* Utility class to skip last row styling in PortableContent tables */
-.no-last-row-styling table tbody tr:last-child {
-  background-color: transparent !important;
-}
-
-.no-last-row-styling table tbody tr:last-child td {
-  font-weight: normal !important;
-}
-/* Team bio band (Sections/Team/TeamGrid.jsx). The band unfolds downwards by
-   animating its single grid row from 0fr to 1fr, which needs no measured
-   height; switching between people in the same row only cross-fades the
-   copy, because the band itself stays mounted. */
-@keyframes team-bio-unfold {
-  from {
-    grid-template-rows: 0fr;
-  }
-  to {
-    grid-template-rows: 1fr;
-  }
-}
-@keyframes team-bio-fade {
-  from {
-    opacity: 0;
-    transform: translateY(6px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-.team-bio-reveal {
-  grid-template-rows: 1fr;
-  animation: team-bio-unfold 380ms cubic-bezier(0.2, 0.7, 0.2, 1);
-}
-.team-bio-content {
-  animation: team-bio-fade 260ms ease-out;
-}
-@media (prefers-reduced-motion: reduce) {
-  .team-bio-reveal,
-  .team-bio-content {
-    animation: none;
-  }
 }
 
 /* "Hidden until linked to" Freestyle sections: shown only while the URL hash

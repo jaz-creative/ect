@@ -59,7 +59,7 @@ const Heading = ({ level, className, children }) => {
 };
 
 // Small uppercase label that names a band above its heading ("Contact",
-// "Offices"). Auto is Yellow Cake on dark, PEL Blue on light. A span rather
+// "Offices"). Auto is the light accent on dark, Navy on light. A span rather
 // than a <p>: the block's body text colour targets paragraphs, and would
 // otherwise repaint the eyebrow too.
 const Eyebrow = ({ text, size, color, onDark }) =>
@@ -77,8 +77,8 @@ const Eyebrow = ({ text, size, color, onDark }) =>
   ) : null;
 
 // Heading accent: words wrapped in *asterisks* render in the block's accent
-// colour — the Figma home hero ("Uranium extraction for a *green energy
-// future*"). 'auto' picks a colour that pops against the surface.
+// colour, e.g. "Destroying *forever chemicals*". 'auto' picks a colour that
+// pops against the surface.
 const ACCENT_CLASSES = {
   primary: "text-brand-primary",
   primaryLight: "text-brand-primary-light",
@@ -177,7 +177,7 @@ const Tagline = ({ text, color, onDark, tight }) =>
     </span>
   ) : null;
 
-// pen's SanityImage feeds width/height from the Sanity image builder, so a cover
+// SanityImage feeds width/height from the Sanity image builder, so a cover
 // crop is done with CSS rather than next/image's `fill` (passing both `fill`
 // and width/height is an error). The classes below let the intrinsic size act
 // as the aspect hint while the box does the cropping.

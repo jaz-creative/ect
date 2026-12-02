@@ -20,8 +20,8 @@ const DEFAULT_QUALITY = 75;
 // The rendered dimensions of a cropped image.
 //
 // The asset's metadata describes the ORIGINAL file, but a `crop` means only a
-// window of it is shown — the Lance hero is a 4096x2731 photograph cropped to
-// a 5.7:1 band. Passing the uncropped dimensions to next/image would reserve
+// window of it is shown, e.g. a 4096x2731 photograph cropped to a 5.7:1
+// band. Passing the uncropped dimensions to next/image would reserve
 // the wrong aspect ratio and shift the page as the image loads.
 const croppedDimensions = (image) => {
   const d = image?.asset?.metadata?.dimensions || image?.dimensions;

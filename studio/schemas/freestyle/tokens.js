@@ -281,8 +281,8 @@ export const HEADING_COLOR_OPTIONS = [
   {title: 'Dark', value: 'text'},
 ]
 
-// The Figma home hero does this: white heading with "green energy future"
-// picked out in Yellow Cake. Wrap the words in *asterisks* in the heading.
+// Picks out words in a heading in an accent colour. Wrap the words in
+// *asterisks* in the heading.
 export const HEADING_ACCENT_OPTIONS = [
   {title: 'Auto (Flash on dark, Navy on light)', value: 'auto'},
   {title: 'Accent blue (Flash)', value: 'accent'},

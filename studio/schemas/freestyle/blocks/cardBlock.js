@@ -83,8 +83,8 @@ export default {
     {name: 'button', title: 'Link button', type: 'button', group: 'content'},
     ...blockBase(),
   ],
-  // Cards read as cards by default — white panel, square corners (Peninsula's
-  // design language is flat panels, so no shadow unless the editor asks).
+  // Cards read as cards by default: a white panel with no shadow, as in the
+  // ECT design.
   initialValue: {background: 'white'},
   preview: {
     select: {title: 'heading', media: 'image'},

@@ -8,7 +8,6 @@ export const dynamic = "auto";
 const Page = async ({ params }) => {
   const resolvedParams = await params;
   const slug = resolvedParams?.slug?.length ? resolvedParams.slug : [];
-  const slugPath = slug.join("/");
 
   const { query, queryParams } = getQueryFromSlug(slug);
 
@@ -20,7 +19,7 @@ const Page = async ({ params }) => {
 
   if (!pageData) return notFound();
 
-  return <>{<InnerPage data={pageData} slug={slug} slugPath={slugPath} />}</>;
+  return <InnerPage data={pageData} />;
 };
 
 export default Page;
@@ -42,13 +41,11 @@ export async function generateMetadata({ params }) {
 
   if (docType === "home") return {};
 
-  // Same base as the home page. The PEN version built this from an unset
-  // NEXT_PUBLIC_METADATABASE, which threw "Invalid URL" on every inner page
-  // and left them without a title or description.
+  // Same base as the home page: NEXT_PUBLIC_SITE_URL.
   const site = settings?.title || "Environmental Clean Technologies";
   const title = data?.seo?.title || data?.title;
   const description = data?.seo?.description || settings?.description;
-  const images = (data?.openGraph?.images || [])
+  const images = (data?.seo?.openGraph?.images || [])
     .filter((image) => image?.asset)
     .map((image) => ({ url: urlFor(image).width(1200).url() }));
 
@@ -60,8 +57,8 @@ export async function generateMetadata({ params }) {
     title: title ? `${title} | ${site}` : site,
     description,
     openGraph: {
-      title: data?.openGraph?.title || title || site,
-      description: data?.openGraph?.description || description,
+      title: data?.seo?.openGraph?.title || title || site,
+      description: data?.seo?.openGraph?.description || description,
       ...(images.length ? { images } : {}),
       siteName: site,
     },

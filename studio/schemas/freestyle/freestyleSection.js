@@ -49,6 +49,7 @@ export default {
         {type: 'fsTable'},
         {type: 'fsDocuments'},
         {type: 'fsSharePrice'},
+        {type: 'fsSubscribe'},
         {type: 'fsForm'},
         {type: 'fsEmbed'}, // escape hatch — deliberately last
       ],
@@ -67,7 +68,7 @@ export default {
     {
       // The band's colour then becomes a TINT over the photograph rather than
       // a flat fill: the photo drops to 70% and the brand gradient multiplies
-      // over it, which is how the Figma's Lance band is built. Doing it as a
+      // over it. Doing it as a
       // token keeps white type legible on any photograph an editor picks.
       name: 'backgroundImage',
       title: 'Background photograph',
@@ -99,7 +100,7 @@ export default {
       name: 'anchorId',
       title: 'Anchor ID',
       description:
-        'Advanced. Lets links jump straight to this section, e.g. "lance" → /projects#lance.',
+        'Advanced. Lets links jump straight to this section, e.g. "announcements" → /investors#announcements.',
       type: 'string',
       group: 'style',
       fieldset: 'advanced',

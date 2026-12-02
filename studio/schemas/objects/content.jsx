@@ -11,7 +11,7 @@ import {
 } from 'react-icons/bi'
 import {AiTwotoneAudio} from 'react-icons/ai'
 import createImageUrlBuilder from '@sanity/image-url'
-import {defineType, defineArrayMember} from 'sanity'
+import {defineType} from 'sanity'
 import {colourList} from '../utils/colourList'
 
 // Used only to build thumbnail URLs for the inline-image previews inside the
@@ -111,8 +111,8 @@ export default defineType({
             value: 'desktop',
           },
           {
-            // Keeps a figure and its unit on one line: "58.0 Mlb" never wraps
-            // mid-measurement, and neither does "ASX: PEN".
+            // Keeps a figure and its unit on one line: "250 g" never wraps
+            // mid-measurement, and neither does "ASX: ECT".
             title: 'Keep together (no line break)',
             value: 'nowrap',
             component: nowrapRender,
@@ -121,7 +121,7 @@ export default defineType({
         ],
         annotations: [
           {
-            // Numbered reference for JORC / resource disclosures. The marker
+            // Numbered reference for a source or disclosure. The marker
             // is numbered automatically in document order and the note is
             // collected into a list at the end of the field, so inserting or
             // reordering figures can't leave the numbering stale.
@@ -136,15 +136,14 @@ export default defineType({
                 type: 'text',
                 rows: 3,
                 description:
-                  'e.g. "Refer to the Mineral Resource Statement in the Company\'s announcement of 10 February 2026."',
+                  'e.g. "ECT ASX announcement, 18 November 2026."',
                 validation: (Rule) => Rule.required(),
               },
             ],
           },
           {
-            // Spells out the acronyms these sites are full of (JORC, ISR,
-            // U₃O₈, ppm, Mlb) on hover and for screen readers, without
-            // cluttering the sentence.
+            // Spells out acronyms (PFAS, XRD, SEM, EMI) on hover and for
+            // screen readers, without cluttering the sentence.
             title: 'Abbreviation',
             name: 'abbr',
             type: 'object',
@@ -155,7 +154,7 @@ export default defineType({
                 name: 'title',
                 type: 'string',
                 description:
-                  'What the abbreviation stands for, e.g. "In-Situ Recovery" or "parts per million".',
+                  'What the abbreviation stands for, e.g. "per- and polyfluoroalkyl substances".',
                 validation: (Rule) => Rule.required(),
               },
             ],
@@ -225,20 +224,9 @@ export default defineType({
         ],
       },
     }),
-    // Data and disclosure blocks a mining company needs inside body copy.
-    // `mineralTable` handles JORC resource/reserve tables (merged header
-    // cells, units rows, per-cell alignment); `tableBlock` stays for simple
-    // grids where that machinery would be overkill.
-    defineArrayMember({type: 'mineralTable'}),
-    defineArrayMember({type: 'tableBlock'}),
-    defineArrayMember({type: 'dataFigure'}),
-    defineArrayMember({type: 'keyFigures'}),
-    // Label/value rows with no header — project specs and life-of-mine plans.
-    defineArrayMember({type: 'specTable'}),
-    defineArrayMember({type: 'calloutBox'}),
-    defineArrayMember({type: 'documentDownload'}),
-    defineArrayMember({type: 'contentDivider'}),
-    defineArrayMember({type: 'youTube'}),
+    // Tables, figures, documents and video are Freestyle blocks (Table,
+    // Figures table, Documents, Video), placed beside the text rather than
+    // inside it.
     defineType({
       name: 'image',
       type: 'image',

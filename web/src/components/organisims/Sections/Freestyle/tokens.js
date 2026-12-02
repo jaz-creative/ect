@@ -66,9 +66,7 @@ export const ALIGNS = {
   stretch: "items-stretch",
   top: "items-start",
   center: "items-center",
-  // Pins a shorter column to the foot of the row. The Lance band needs it:
-  // the video is the lowest element in the Figma, so its bottom edge IS the
-  // band's content bottom, and centring leaves dead space beneath it.
+  // Pins a shorter column to the foot of the row.
   bottom: "items-end",
 };
 
@@ -176,7 +174,7 @@ export const MEDIA_MAX_WIDTHS = {
   sm: "max-w-[260px] lg:max-w-[320px]",
   md: "max-w-[340px] lg:max-w-[420px]",
   lg: "max-w-[480px] lg:max-w-[560px]",
-  // The Lance overview map: 794px centred inside the 1200px column.
+  // A wide figure: 794px centred inside the 1200px column.
   xl: "max-w-full lg:max-w-[794px]",
 };
 
@@ -200,8 +198,8 @@ export const PILL_TINT_ALPHA = "26"; // hex alpha ≈ 15%
 
 // Ink for text/icons drawn IN an accent colour on a pale tint of that same
 // accent. An accent works as a fill at any lightness, but as text it has to
-// stay legible: Yellow Cake (#2fa4da, relative luminance ≈ 0.61) is unreadable
-// on its own 15% tint, while PEL Blue (≈0.18) and Teal (≈0.34) are fine.
+// stay legible: a light accent (relative luminance ≈ 0.6) is unreadable on
+// its own 15% tint, while Navy (≈0.18) and Teal (≈0.34) are fine.
 //
 // Deriving this from luminance rather than naming yellow as a special case
 // means it keeps holding when the next site's palette has a light accent in
@@ -319,9 +317,7 @@ export const GUTTERS = {
   full: "0px", // content already runs edge to edge
 };
 
-// Peninsula's panels are square by default; the rounded options are opt-ins.
-// 10px is the brand's panel radius throughout the Figma (the hero caption
-// panel, the intro card, every investor centre tile).
+// Panels are square by default; the rounded options are opt-ins.
 //
 // 'softBottom' exists because the design language stacks panels: a tile rounds
 // only the corners that face open space, so a panel sitting directly beneath
@@ -367,7 +363,7 @@ export const BORDER_COLORS = {
 // Border drawn on the image itself. Distinct from borderColor/borderWidth,
 // which box the whole BLOCK and therefore pad it — the Figma's framed maps
 // have the rule tight on the photo. Solid, not the 50% white used for card
-// borders: the Lance area map is framed in flat white on the blue band.
+// borders.
 export const MEDIA_FRAMES = {
   primary: "border-2 border-brand-primary",
   primaryDark: "border-2 border-brand-primary-dark",

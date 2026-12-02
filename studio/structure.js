@@ -1,10 +1,10 @@
 import {orderableDocumentListDeskItem} from '@sanity/orderable-document-list'
-import {BiFile, BiHome, BiUser, BiWrench, BiNews, BiRecycle} from 'react-icons/bi'
+import {BiFile, BiHome, BiWrench, BiRecycle} from 'react-icons/bi'
 
 export default {
   structure: (S, context) =>
     S.list()
-      .title('Peninsula Energy CMS')
+      .title('ECT')
       .items([
         S.listItem()
           .title('Home Page')
@@ -21,25 +21,6 @@ export default {
           context,
         }),
 
-        orderableDocumentListDeskItem({
-          type: 'team',
-          title: 'Team',
-          id: 'orderable-team',
-          icon: BiUser,
-          S,
-          context,
-        }),
-
-        orderableDocumentListDeskItem({
-          type: 'blog',
-          title: 'Blog Posts',
-          id: 'orderable-blog',
-          icon: BiNews,
-          S,
-          context,
-        }),
-
-        ...S.documentTypeListItems().filter((listItem) => [].includes(listItem.getId())),
         S.divider(),
 
         // Freestyle sections saved for reuse. Editing one updates every page

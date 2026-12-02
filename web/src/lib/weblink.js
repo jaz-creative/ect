@@ -1,35 +1,26 @@
 import "server-only";
 import { quoteTtlSeconds } from "./marketHours";
 
-// WebLink — the real integration contract, taken from the working BMC Minerals
-// build (jazClients/bmc-minerals), which uses the same provider.
+// WebLink, the ASX data provider behind the share price and announcements.
+// Server only: WebLink sends no CORS headers and the account URL should stay
+// out of the public bundle, so Freestyle blocks call these functions while
+// rendering on the server.
 //
-// This module is SERVER ONLY, and that is the point. The previous adapter
-// called WebLink straight from the browser with NEXT_PUBLIC_ config, which
-// fails twice over: the provider does not serve CORS headers to arbitrary
-// origins (the Investor Centre's Latest Media tile hit exactly this), and it
-// puts the account's endpoint in the public bundle. The browser now talks to
-// our own /api/asx routes and those talk to WebLink.
+// Base URL: https://wcsecure.weblink.com.au/Clients/EnvironmentalClean
 //
-// Base URL looks like:
-//   https://wcsecure.weblink.com.au/Clients/<client>
+// Endpoints used, all JSON:
+//   /pricejson.aspx     → { quote: [ {...} ] }   last price and movement
+//   /quotejson.aspx     → [ {...} ]               full quote (404 on ECT's
+//                                                 account, so getQuote falls
+//                                                 back to pricejson)
+//   /headlinejson.aspx  → { WebLinkHeadlineData: { totalHeadlines,
+//                           totalPages, pageNumber, oldestYear, latestYear,
+//                           headlines: [...] } }
 //
-// Endpoints, all returning JSON:
-//   /pricejson.aspx         → { quote: [ {...} ] }      last price only
-//   /quotejson.aspx         → [ {...} ]                  full quote
-//   /histdata.aspx          → { symbol, period, dataInterval, histData: [...] }
-//   /headlinejson.aspx      → { WebLinkHeadlineData: { totalHeadlines,
-//                               totalPages, pageNumber, oldestYear,
-//                               latestYear, headlines: [...] } }
-//   /Uraniumpricejson.aspx  → { quotes: [ {...} ] }      UxC spot, not ASX
-//
-// Field names below were verified against Peninsula's own live responses on
-// 2026-08-17. ECT's account (Clients/EnvironmentalClean) spells it
-// `marketSensitive` and has no quotejson; both are handled below. They differ from other WebLink accounts in three ways that each
-// silently empty a panel, so do not "tidy" them to match another client's
-// build: headline rows spell it `marketsensitive` (all lowercase), histData
-// rows use Capitalised keys, and headlinejson nests everything one level
-// deeper under `WebLinkHeadlineData` than the other endpoints do.
+// Field spellings vary between WebLink accounts (ECT's headline rows say
+// `marketSensitive`, others `marketsensitive`), so the mappers accept both.
+// headlinejson nests everything one level deeper, under WebLinkHeadlineData,
+// than the other endpoints do.
 
 const BASE = process.env.WEBLINK_BASE_URL;
 
@@ -90,14 +81,14 @@ const num = (v) => {
 // Every timestamp WebLink returns is exchange local time, split across a date
 // and a time field, in one of two shapes depending on the account:
 //
-//   Peninsula (all endpoints) → "20260817" + "130419"
+//   compact (ECT, all endpoints) → "20260817" + "130419"
 //   day-first display form    → "17/08/2026" + "13:04"
 //
 // Neither survives `new Date` directly: the compact form parses as Invalid
 // Date (which is what made the previous version throw a RangeError and fail
 // the quote route outright), and the day-first form is read month-first.
-// Recombining into one real ISO instant is what lets the ledger sort and group
-// reliably, rather than sorting formatted strings.
+// Recombining into one real ISO instant is what lets lists sort reliably,
+// rather than sorting formatted strings.
 
 const SYDNEY = "Australia/Sydney";
 
@@ -165,15 +156,6 @@ const toIso = (date, time) => {
   return Number.isFinite(ms) ? new Date(ms).toISOString() : null;
 };
 
-// Calendar day only, for chart points. A daily close belongs to its trading
-// day, so this deliberately skips the timezone conversion: turning 20260817
-// into a UTC instant would render it as the 16th on an axis label.
-const toDateOnly = (date) => {
-  const d = parseDateParts(date);
-  if (!d) return null;
-  return `${d[0]}-${String(d[1]).padStart(2, "0")}-${String(d[2]).padStart(2, "0")}`;
-};
-
 export const mapAnnouncement = (raw) => ({
   sendGuid: String(raw.headlineid ?? raw.sendGuid ?? raw.HeadlineText),
   headline: raw.HeadlineText ?? raw.headline ?? "",
@@ -183,8 +165,7 @@ export const mapAnnouncement = (raw) => ({
   priceSensitive: Boolean(
     raw.marketsensitive ?? raw.marketSensitive ?? raw.priceSensitive,
   ),
-  // Already an absolute URL from WebLink, so getAnnouncementPdfUrl passes it
-  // through untouched.
+  // Already an absolute URL from WebLink.
   localPath: raw.pdfLink ?? raw.localPath ?? null,
   category: raw.categoryName ?? raw.category ?? null,
 });
@@ -204,36 +185,6 @@ export const mapMarketData = (raw = {}) => ({
   prevClose: num(raw.prevClose),
   // quotejson calls them date/time; pricejson calls them tradeddate/tradedtime.
   updated: toIso(raw.date ?? raw.tradeddate, raw.time ?? raw.tradedtime),
-});
-
-// histData rows use Capitalised keys — Date, Close — unlike every other
-// endpoint. Reading the lowercase spellings returned a point with a null close
-// for every row, all of which were then filtered out, leaving an empty chart.
-const mapHistPoint = (p) => {
-  const date = p.Date ?? p.date ?? p.tradeddate ?? p.x;
-  const time = p.Time ?? p.time;
-  return {
-    date: toDateOnly(date),
-    // Intraday series carry a real clock time; daily and coarser ones come
-    // through as "000000", where the day alone is the label. Both are kept so
-    // the chart's tooltip can say "14.35" on a 1D series and "14 Aug" on a 1Y.
-    at: toIso(date, time),
-    close: num(p.Close ?? p.close ?? p.lastprice ?? p.price ?? p.y),
-  };
-};
-
-// UxC's uranium spot price, quoted in US dollars per pound of U3O8. It rides
-// on the same WebLink account but is NOT an ASX figure, which is why it keeps
-// its own shape (price/currency/unit) rather than reusing mapMarketData.
-export const mapUraniumSpot = (raw = {}) => ({
-  price: num(raw.lastprice),
-  currency: "US$",
-  unit: "lb",
-  movement: num(raw.movement),
-  movementPercent: num(raw.movementPercent),
-  // The feed carries a settlement date with tradedtime "000000" — there is no
-  // meaningful time of day here, so consumers should show the date alone.
-  updated: toIso(raw.tradeddate ?? raw.date, raw.tradedtime ?? raw.time),
 });
 
 /* ------------------------------------------------------------------ */
@@ -259,84 +210,8 @@ export async function getQuote() {
 /* Downsampling — MAX is 5,809 daily points (822KB) back to May 2004.  */
 /* ------------------------------------------------------------------ */
 
-// Largest-Triangle-Three-Buckets. Plain stride sampling on a price series
-// drops the spikes, which on a share chart is exactly the information people
-// came for: PEN's 2007 peak would simply vanish between two sampled days.
-// LTTB keeps whichever point in each bucket contributes most visible area, so
-// highs and lows survive at a fraction of the point count.
-const lttb = (points, target) => {
-  const n = points.length;
-  if (target >= n || target < 3) return points;
-
-  const out = [points[0]];
-  const every = (n - 2) / (target - 2);
-  let a = 0;
-
-  for (let i = 0; i < target - 2; i++) {
-    const rangeStart = Math.floor((i + 1) * every) + 1;
-    const rangeEnd = Math.min(Math.floor((i + 2) * every) + 1, n);
-    // Mean of the NEXT bucket forms the third vertex of the triangle.
-    let avgX = 0;
-    let avgY = 0;
-    for (let j = rangeStart; j < rangeEnd; j++) {
-      avgX += j;
-      avgY += points[j].close;
-    }
-    const span = rangeEnd - rangeStart || 1;
-    avgX /= span;
-    avgY /= span;
-
-    const from = Math.floor(i * every) + 1;
-    const to = Math.floor((i + 1) * every) + 1;
-    let best = from;
-    let bestArea = -1;
-    for (let j = from; j < to && j < n; j++) {
-      const area = Math.abs(
-        (a - avgX) * (points[j].close - points[a].close) -
-          (a - j) * (avgY - points[a].close),
-      );
-      if (area > bestArea) {
-        bestArea = area;
-        best = j;
-      }
-    }
-    out.push(points[best]);
-    a = best;
-  }
-
-  out.push(points[n - 1]);
-  return out;
-};
-
-// Enough to draw a smooth line at any width the chart is rendered at, and
-// small enough that MAX ships as a few tens of KB rather than 822.
-const MAX_POINTS = 600;
-
-export async function getHistory({ symbol, period = "1y" } = {}) {
-  const params = new URLSearchParams({ period });
-  if (symbol) params.set("symbol", symbol);
-  const data = await get(`/histdata.aspx?${params}`, 300);
-
-  // WebLink returns newest-first; a chart reads left to right through time.
-  const points = (data?.histData || [])
-    .map(mapHistPoint)
-    .filter((p) => p.close != null)
-    .reverse();
-
-  return {
-    period,
-    interval: data?.dataInterval ?? null,
-    total: points.length,
-    points: lttb(points, MAX_POINTS),
-  };
-}
-
 // WebLink caps a page at 200 however large a headlinesPerPage you ask for, so
-// reaching the whole archive means paging. Peninsula has ~1,800 lodgements
-// going back to 2004 and the live site exposes all of them, so the default
-// here is the FULL archive rather than the most recent page — the reports and
-// presentations pages classify client-side across whatever they are given, so
-// a truncated fetch silently shortens their history too.
+// reaching the whole archive means paging (`all: true`).
 const PAGE_CAP = 200;
 
 export async function getHeadlines({
@@ -392,10 +267,4 @@ export async function getHeadlines({
     latestYear: first.latestYear ?? null,
     items: (first.headlines || []).map(mapAnnouncement),
   };
-}
-
-export async function getUraniumSpot() {
-  const data = await get("/Uraniumpricejson.aspx", 3600);
-  const row = data?.quotes?.[0] ?? (Array.isArray(data) ? data[0] : data);
-  return row ? mapUraniumSpot(row) : null;
 }

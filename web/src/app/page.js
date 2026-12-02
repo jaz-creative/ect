@@ -2,20 +2,14 @@ import RenderSection from "@/components/organisims/Sections/RenderSection";
 import { createDeepImageQuery } from "@/lib/getQueryFromSlug";
 import { sanityFetch } from "@/lib/sanity";
 
-// createDeepImageQuery() projects the WHOLE document — hero media and every
-// section, including the Freestyle blocks. It used to be nested inside a
-// `hero{…}` projection here, which left the top-level `sections[]` on a bare
-// `...` spread: every Freestyle image and icon arrived as an undereferenced
-// `_ref` and silently rendered nothing.
+// The home page is its Freestyle sections in order; the hero is the first.
 export default async function Home() {
   const data = await sanityFetch({
     query: `*[_id == "home"][0]{ ${createDeepImageQuery()} }`,
     tags: ["home"],
   });
 
-  // The ECT home hero is itself a Freestyle section, so the page is just its
-  // sections in order.
-  return <RenderSection sections={data?.sections || []} slug={"/"} />;
+  return <RenderSection sections={data?.sections || []} />;
 }
 
 export async function generateMetadata() {

@@ -22,37 +22,12 @@ export const imageMetadataFragment = groq`
 `;
 
 /**
- * Freestyle page builder projections.
- *
- * Every Freestyle block that can hold media needs its asset dereferenced, or
- * the renderer receives a bare `_ref` and loses alt text and the LQIP blur.
- * `body` is portable text, whose own inline images need the same treatment —
- * dereferencing `asset` on every child is harmless for the text blocks (it
- * just resolves to null).
- */
-/**
- * Portable-text (`content`) projection.
- *
- * Covers the data & disclosure blocks available in the rich text editor. Each
- * conditional only applies to its own block type, and the leading `asset->`
- * handles the bare inline `image` block (resolving to null on text blocks,
- * which is harmless).
- *
- * `documentDownload` deliberately reads size/extension off the asset rather
- * than from editor-entered fields, so the "2.4 MB · PDF" line on the page can
- * never disagree with the file actually served.
+ * Portable-text (`content`) projection: the inline images need their assets
+ * dereferenced. `asset->` resolves to null on text blocks, which is harmless.
  */
 export const contentFields = groq`
   ...,
   asset->{_id, url, metadata},
-  _type == "dataFigure" => {
-    image{${imageMetadataFragment}}
-  },
-  _type == "documentDownload" => {
-    file{
-      asset->{_id, url, size, extension, originalFilename, mimeType}
-    }
-  },
   _type == "inlineImage" => {
     content[]{
       ...,
@@ -65,6 +40,8 @@ export const contentFields = groq`
   }
 `;
 
+// Every Freestyle block that can hold media needs its asset dereferenced, or
+// the renderer receives a bare `_ref` and loses alt text and the LQIP blur.
 const freestyleBlockFields = groq`
   ...,
   image{${imageMetadataFragment}},
@@ -82,7 +59,7 @@ const freestyleBlockFields = groq`
 
 // A Freestyle section: its own fields, its background photograph, its blocks,
 // and one level of nested blocks for the "Row (nested grid)" block. The
-// nesting stops there by design — fsSubgrid cannot contain another fsSubgrid.
+// nesting stops there by design: fsSubgrid cannot contain another fsSubgrid.
 export const freestyleSectionFields = groq`
   ...,
   backgroundImage{${imageMetadataFragment}},
@@ -94,102 +71,16 @@ export const freestyleSectionFields = groq`
   }
 `;
 
-/**
- * Creates a recursive GROQ query that handles all nested image fields
- * in the Sanity schema structure
- */
+// A home or inner page: its Freestyle sections, with shared patterns
+// followed so they arrive as whole sections rather than bare references.
 export function createDeepImageQuery() {
   return groq`
     ...,
-    // Base section fields
-    backgroundImage{${imageMetadataFragment}},
-    image{${imageMetadataFragment}},
-    
-    // Hero fields
-    hero{
-      ...,
-      image{${imageMetadataFragment}},
-      mapImage{${imageMetadataFragment}},
-      backgroundImage{${imageMetadataFragment}},
-      videoPoster{${imageMetadataFragment}},
-      videoFile{asset},
-      // Home hero slider — each slide carries its own photograph
-      slides[]{
-        ...,
-        image{${imageMetadataFragment}}
-      },
-      // Project pages put rich text (and so resource tables / figures) in the hero
-      projectContent[]{
-        ${contentFields}
-      }
-    },
-    
-    // Section-specific image fields
-    productHeroImage{${imageMetadataFragment}},
-    productHeroBackgroundImage{${imageMetadataFragment}},
-    productTechImage{${imageMetadataFragment}},
-    videoThumbnail{${imageMetadataFragment}},
-    showcaseImage{${imageMetadataFragment}},
-    thumbnailImage{${imageMetadataFragment}},
-    
-    // Array fields with images
-    features[]{
-      ...,
-      icon{${imageMetadataFragment}}
-    },
-    productTechFeatures[]{
-      ...,
-      icon{${imageMetadataFragment}}
-    },
-    pdfDocuments[]{
-      ...,
-      icon{${imageMetadataFragment}}
-    },
-    slides[]{
-      ...,
-      ${imageMetadataFragment}
-    },
-    galleryImages[]{
-      ...,
-      ${imageMetadataFragment}
-    },
-    mediaItems[]{
-      ...,
-      thumbnailImage{${imageMetadataFragment}}
-    },
-    staffMembers[]{
-      ..., 
-      image{${imageMetadataFragment}}
-    },
-    
-    // Project showcase section
-    projectShowcaseContent{
-      ...,
-      showcaseImage{${imageMetadataFragment}},
-      videoThumbnail{${imageMetadataFragment}},
-      featureCards[]{
-        ...,
-        icon{${imageMetadataFragment}}
-      }
-    },
-    
-    // Handle nested sections array
     sections[]{
       ...,
-      backgroundImage{${imageMetadataFragment}},
-      image{${imageMetadataFragment}},
-      productHeroImage{${imageMetadataFragment}},
-      productHeroBackgroundImage{${imageMetadataFragment}},
-      productTechImage{${imageMetadataFragment}},
-
-      // Freestyle — the default page builder. Blocks (and one nested level of
-      // them) get their media dereferenced here.
       _type == "freestyleSection" => {
         ${freestyleSectionFields}
       },
-
-      // A shared pattern is a Freestyle section reached by reference, so the
-      // reference has to be followed or the section arrives as a bare _ref.
       _type == "freestylePatternRef" => {
         pattern->{
           _id,
@@ -198,95 +89,25 @@ export function createDeepImageQuery() {
             ${freestyleSectionFields}
           }
         }
-      },
-
-      // Feature grid section
-      features[]{
-        ...,
-        icon{${imageMetadataFragment}}
-      },
-      
-      // Product tech section
-      productTechFeatures[]{
-        ...,
-        icon{${imageMetadataFragment}}
-      },
-      
-      // Media gallery section
-      mediaItems[]{
-        ...,
-        thumbnailImage{${imageMetadataFragment}}
-      },
-      
-      // Project showcase section
-      projectShowcaseContent{
-        ...,
-        showcaseImage{${imageMetadataFragment}},
-        videoThumbnail{${imageMetadataFragment}},
-        featureCards[]{
-          ...,
-          icon{${imageMetadataFragment}}
-        }
       }
     }
   `;
 }
 
-/**
- * Enhanced getQueryFromSlug function that includes deep image metadata
- */
+// Slug segments → the page query. Every route other than / is a `page`.
 export function getQueryFromSlug(slugArray = []) {
-  const deepImageQuery = createDeepImageQuery();
-
-  const docQuery = {
-    home: groq`*[_id == "home"][0]{
-      ${deepImageQuery}
-    }`,
-
-    page: groq`*[_type == "page" && slug.current == $slug][0]{
-      ${deepImageQuery}
-    }`,
-
-    blogPost: groq`*[_type == "blogPost" && slug.current == $slug][0]{
-      ${deepImageQuery}
-    }`,
-
-    team: groq`*[_type == "team"] | order(orderRank asc) {
-      _id,
-      name,
-      position,
-      qualifications,
-      level,
-      orderRank,
-      image{${imageMetadataFragment}},
-      bio,
-      linkedin
-    }`,
-  };
-
-  // Determine document type and build query
-  let docType;
+  const query = createDeepImageQuery();
   if (slugArray.length === 0) {
     return {
       docType: "home",
       queryParams: {},
-      query: docQuery.home,
+      query: groq`*[_id == "home"][0]{ ${query} }`,
     };
   }
-
-  const [slugStart] = slugArray;
-  const queryParams = { slug: `/${slugArray.join("/")}` };
-
-  if (docQuery.hasOwnProperty(slugStart)) {
-    docType = slugStart;
-  } else {
-    docType = "page";
-  }
-
   return {
-    docType,
-    queryParams,
-    query: docQuery[docType],
+    docType: "page",
+    queryParams: { slug: `/${slugArray.join("/")}` },
+    query: groq`*[_type == "page" && slug.current == $slug][0]{ ${query} }`,
   };
 }
 

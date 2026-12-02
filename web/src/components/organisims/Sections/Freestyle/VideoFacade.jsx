@@ -7,8 +7,7 @@ import SanityImage from "@/components/atoms/Images/SanityImage";
 //
 // Two reasons this is the default rather than an optimisation. A YouTube or
 // Vimeo iframe pulls several hundred kilobytes and sets third-party cookies on
-// page load, which is both slow and a consent problem; and the Figma's Lance
-// band shows a still with a play control, not a live player. It also gives the
+// page load, which is both slow and a consent problem. It also gives the
 // editor a graceful in-between state: a section can carry its poster before
 // anyone has the final video URL, and starts playing the moment one is pasted
 // in — no layout change, no code change.

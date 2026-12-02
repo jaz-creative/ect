@@ -38,6 +38,7 @@ import {
   VideoBlock,
 } from "./blocks";
 import FormBlock from "./FormBlock";
+import SubscribeBlock from "./SubscribeBlock";
 import {
   AnnouncementsBlock,
   DocumentsBlock,
@@ -72,6 +73,7 @@ const BLOCK_COMPONENTS = {
   fsTable: TableBlock,
   fsDocuments: DocumentsBlock,
   fsSharePrice: SharePriceBlock,
+  fsSubscribe: SubscribeBlock,
 };
 
 // The accent rule over a block (.platform-line li). `!` because a divided
@@ -255,8 +257,7 @@ const Freestyle = ({
   // the hero, which is what the home page's intro card needs — but that card
   // asks for it explicitly with `spacing: 'flush'`, so the implicit rule only
   // ever fired on inner pages, where the hero is a photo band with a title tab
-  // and the copy underneath has to breathe. The Lance design wants 87px there,
-  // not zero.
+  // and the copy underneath has to breathe.
   const pad = SPACINGS[spacing] || sectionPad();
   // With a photograph the band's colour comes from the tint over it, so the
   // flat background class is dropped — it would sit on top of the photo.

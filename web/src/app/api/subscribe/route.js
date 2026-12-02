@@ -1,45 +1,32 @@
+import { createHash } from "node:crypto";
 import { NextResponse } from "next/server";
 
-// SubscribeForm prints `message` straight into the page, so everything set
-// here is visitor-facing copy, not diagnostics. It used to answer a missing
-// API key with "Mailchimp API key not configured", which put our server
-// configuration in red text under Peninsula's own sign-up form. The specifics
-// belong in the server log; the visitor gets something they can act on.
+// Email sign-up (the Freestyle "Email sign-up" block) → ECT's Mailchimp
+// audience. Every `message` here is shown to the visitor, so it is plain
+// copy; the specifics go to the server log.
 const UNAVAILABLE =
   "Sorry, we couldn't sign you up just now. Please try again shortly.";
+
+const reply = (status, success, message, extra = {}) =>
+  NextResponse.json({ success, message, ...extra }, { status });
 
 export async function POST(request) {
   try {
     const formData = await request.formData();
     const email = formData.get("email")?.toString().trim();
-    const firstName = formData.get("name")?.toString().trim() || "";
-    const lastName = formData.get("field_6a987c7")?.toString().trim() || "";
-
-    if (!email) {
-      return NextResponse.json(
-        { success: false, message: "Email is required" },
-        { status: 400 },
-      );
+    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      return reply(400, false, "Enter an email address, like name@example.com.");
     }
 
-    // Checked before Mailchimp is touched: anything that fails here never
-    // reaches Peninsula's real list. A missing secret fails closed, so a
-    // misconfigured deploy turns sign-ups away rather than letting bots in.
+    // Checked before Mailchimp is touched. A missing secret fails closed, so
+    // a misconfigured deploy turns sign-ups away rather than letting bots in.
     const SECRET = process.env.RECAPTCHA_SECRETKEY;
     const token = formData.get("recaptcha_response")?.toString();
     if (!SECRET) {
       console.error("[subscribe] missing RECAPTCHA_SECRETKEY");
-      return NextResponse.json(
-        { success: false, message: UNAVAILABLE },
-        { status: 500 },
-      );
+      return reply(500, false, UNAVAILABLE);
     }
-    if (!token) {
-      return NextResponse.json(
-        { success: false, message: UNAVAILABLE },
-        { status: 400 },
-      );
-    }
+    if (!token) return reply(400, false, UNAVAILABLE);
     const verify = await fetch(
       "https://www.google.com/recaptcha/api/siteverify",
       {
@@ -50,37 +37,21 @@ export async function POST(request) {
     // Same 0.5 threshold as /api/mail.
     if (!verify.success || verify.action !== "subscribe" || verify.score <= 0.5) {
       console.warn("[subscribe] reCAPTCHA rejected:", verify);
-      return NextResponse.json(
-        { success: false, message: UNAVAILABLE },
-        { status: 400 },
-      );
+      return reply(400, false, UNAVAILABLE);
     }
 
     const API_KEY = process.env.MAILCHIMP_API_KEY;
-    const LIST_ID = process.env.MAILCHIMP_LIST_ID; // set this in .env
-
+    const LIST_ID = process.env.MAILCHIMP_LIST_ID;
     if (!API_KEY || !LIST_ID) {
       console.error(
         `[subscribe] missing ${!API_KEY ? "MAILCHIMP_API_KEY" : "MAILCHIMP_LIST_ID"}`,
       );
-      return NextResponse.json(
-        { success: false, message: UNAVAILABLE },
-        { status: 500 },
-      );
+      return reply(500, false, UNAVAILABLE);
     }
 
+    // The data centre is the key's suffix: "…-us10" → us10.api.mailchimp.com.
     const DATACENTER = API_KEY.split("-")[1];
-
-    const payload = {
-      email_address: email,
-      status: "subscribed",
-      merge_fields: {
-        FNAME: firstName,
-        LNAME: lastName,
-      },
-    };
-
-    const response = await fetch(
+    const res = await fetch(
       `https://${DATACENTER}.api.mailchimp.com/3.0/lists/${LIST_ID}/members`,
       {
         method: "POST",
@@ -88,36 +59,39 @@ export async function POST(request) {
           "Content-Type": "application/json",
           Authorization: `apikey ${API_KEY}`,
         },
-        body: JSON.stringify(payload),
+        body: JSON.stringify({
+          email_address: email,
+          status: "subscribed",
+          tags: ["Website"],
+        }),
       },
     );
-    const data = await response.json();
+    const data = await res.json();
 
-    // Already subscribed?
-    if (response.status === 400 && data.title === "Member Exists") {
-      return NextResponse.json(
-        { success: true, message: "You're already subscribed!" },
-        { status: 200 },
+    if (res.ok) return reply(200, true, "Thanks, you're on the list.");
+
+    if (data.title === "Member Exists") {
+      return reply(200, true, "You're already on the list. Thanks!", {
+        existing: true,
+      });
+    }
+
+    // Someone who unsubscribed can't be re-added through the API; Mailchimp
+    // requires them to confirm through its own hosted form.
+    if (data.title === "Member In Compliance State" || data.title === "Forgotten Email Not Subscribed") {
+      const hash = createHash("md5").update(email.toLowerCase()).digest("hex");
+      console.warn(`[subscribe] ${data.title} for member ${hash}`);
+      return reply(
+        400,
+        false,
+        "This address was unsubscribed earlier, so we can't add it again from here. Please email info@ectltd.com.au and we'll sort it out.",
       );
     }
 
-    if (response.ok) {
-      return NextResponse.json(
-        { success: true, message: "Thanks for subscribing!" },
-        { status: 200 },
-      );
-    }
-
-    console.error("[subscribe] Mailchimp error:", data);
-    return NextResponse.json(
-      { success: false, message: UNAVAILABLE },
-      { status: 400 },
-    );
+    console.error("[subscribe] Mailchimp error:", data.status, data.title, data.detail);
+    return reply(502, false, UNAVAILABLE);
   } catch (err) {
-    console.error("Subscription error:", err);
-    return NextResponse.json(
-      { success: false, message: UNAVAILABLE },
-      { status: 500 },
-    );
+    console.error("[subscribe]", err);
+    return reply(500, false, UNAVAILABLE);
   }
 }

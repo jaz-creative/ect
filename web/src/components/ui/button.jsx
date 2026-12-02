@@ -15,7 +15,7 @@ const buttonVariants = cva(
           "bg-destructive text-destructive-foreground shadow-sm hover:bg-destructive/90",
         outline:
           "border border-input bg-transparent shadow-sm hover:bg-brand-primary-dark hover:text-brand-primary",
-        // Peninsula brand variants. These names match the Freestyle
+        // Brand variants. These names match the Freestyle
         // `buttonStyle` tokens and the Sanity `button.variant` list, so a
         // value coming from the CMS resolves here as well as in ButtonLink.
         accent:

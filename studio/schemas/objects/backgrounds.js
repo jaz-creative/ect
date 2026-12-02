@@ -5,9 +5,9 @@ import {TOKEN_SWATCHES} from '../freestyle/tokens'
 // the picker updates on all sections. The matching frontend resolver lives at
 // web/src/components/organisims/Sections/backgrounds.js — keep them in sync.
 //
-// Peninsula's design language is flat brand bands (no gradients): white and
-// Light Sand for light sections, Light Blue for tinted panels, PEL Blue and
-// Dark Blue for the reversed bands that carry white copy.
+// ECT's design uses flat bands (no gradients): white and Paper for light
+// sections, Sky and light teal for tinted panels, Navy for the reversed bands
+// that carry white copy.
 export const BACKGROUND_OPTIONS = [
   {title: 'White', value: 'white'},
   {title: 'Paper (light grey)', value: 'sand'},

@@ -3,15 +3,14 @@
 // switch to light (white) text. Keep the token KEYS in sync with the Studio
 // list at studio/schemas/objects/backgrounds.js.
 //
-// Peninsula's design language is flat brand bands — no gradients — so every
+// The ECT design uses flat brand bands (no gradients), so every
 // entry here is a plain Tailwind background utility resolving to the @theme
 // palette in app/globals.css. That is the only place the hexes live.
 //
 // `photoTint` is the exception, and only applies when a section also carries a
-// background PHOTOGRAPH. The Figma's Lance band (nodes 32:20 + 32:21) is a
-// photo at 70% opacity with a horizontal brand gradient multiplied over it —
-// the photo reads as texture, the gradient carries the brand and keeps white
-// type legible right across the band. Every token defines its own version of
+// background PHOTOGRAPH: the photo sits at 70% opacity with a horizontal
+// brand gradient multiplied over it, so the photo reads as texture and white
+// type stays legible right across the band. Every token defines its own version of
 // that treatment so the choice stays a token rather than a one-off.
 const BACKGROUNDS = {
   white: {
@@ -41,7 +40,7 @@ const BACKGROUNDS = {
   primary: {
     dark: true,
     className: "bg-brand-primary",
-    // PEL Blue → Dark Blue, left to right: the Figma Lance band exactly.
+    // Navy → deep navy, left to right.
     photoTint: "linear-gradient(90deg,#295569,#0e2232)",
   },
   primaryDark: {

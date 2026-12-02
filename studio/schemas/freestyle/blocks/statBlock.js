@@ -13,7 +13,7 @@ export default {
     {
       name: 'value',
       title: 'Figure',
-      description: 'The big number, e.g. "58.0Mlb" or "2Mlb p.a.".',
+      description: 'The big number, e.g. ">99%" or "22 kW".',
       type: 'string',
       group: 'content',
       validation: (Rule) => Rule.required(),

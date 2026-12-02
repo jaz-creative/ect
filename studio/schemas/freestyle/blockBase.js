@@ -220,7 +220,7 @@ export const blockStyleFields = [
     name: 'headingAccent',
     title: 'Heading accent colour',
     description:
-      'Wrap words in *asterisks* in the heading to colour just those words, e.g. "Uranium extraction for a *green energy future*".',
+      'Wrap words in *asterisks* in the heading to colour just those words, e.g. "Destroying *forever chemicals*, not moving them".',
     type: 'string',
     group: 'style',
     options: {list: HEADING_ACCENT_OPTIONS},

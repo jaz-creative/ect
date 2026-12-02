@@ -23,7 +23,7 @@ export default {
       type: 'slug',
       options: {
         source: (doc, options) => ({doc, options}),
-        slugify: asyncSlugifier, // you'll define this in a minute
+        slugify: asyncSlugifier,
       },
     },
     // No separate hero: on ECT the page title band is the first Freestyle

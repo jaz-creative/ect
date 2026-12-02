@@ -1,4 +1,4 @@
-import {BiCalendarEvent, BiFile, BiGridAlt, BiLineChart, BiListUl, BiNews, BiPulse, BiTable} from 'react-icons/bi'
+import {BiCalendarEvent, BiEnvelope, BiFile, BiGridAlt, BiLineChart, BiListUl, BiNews, BiPulse, BiTable} from 'react-icons/bi'
 import {blockBase, blockFieldsets, blockGroups} from '../blockBase'
 
 // Freestyle blocks added for the ECT design (design/approved-build). Same
@@ -459,5 +459,66 @@ export const sharePriceBlock = {
   preview: {
     select: {title: 'heading', label: 'label'},
     prepare: ({title, label}) => ({title: title || label || 'Share price', subtitle: 'Share price (live)'}),
+  },
+}
+
+// An email sign-up: one field and a button. Addresses go to ECT's Mailchimp
+// audience (MAILCHIMP_API_KEY / MAILCHIMP_LIST_ID) through /api/subscribe,
+// checked by reCAPTCHA first. The words are editable; the sending is not.
+export const subscribeBlock = {
+  name: 'fsSubscribe',
+  title: 'Email sign-up',
+  type: 'object',
+  icon: BiEnvelope,
+  description: 'An email field and button that add the visitor to the Mailchimp mailing list.',
+  groups: blockGroups,
+  fieldsets: blockFieldsets,
+  fields: [
+    {name: 'heading', title: 'Heading', type: 'string', group: 'content'},
+    {
+      name: 'headingLevel',
+      title: 'Heading level',
+      type: 'string',
+      group: 'content',
+      options: {list: ['h2', 'h3'], layout: 'radio', direction: 'horizontal'},
+      initialValue: 'h3',
+      hidden: ({parent}) => !parent?.heading,
+    },
+    {name: 'intro', title: 'Intro', type: 'text', rows: 2, group: 'content'},
+    {
+      name: 'fieldLabel',
+      title: 'Field label',
+      type: 'string',
+      group: 'content',
+      initialValue: 'Email address',
+      validation: (r) => r.required(),
+    },
+    {
+      name: 'buttonLabel',
+      title: 'Button',
+      type: 'string',
+      group: 'content',
+      initialValue: 'Get announcements by email',
+      validation: (r) => r.required(),
+    },
+    {
+      name: 'successMessage',
+      title: 'After signing up',
+      type: 'string',
+      group: 'content',
+      initialValue: "Thanks, you're on the list. ECT's announcements will come to your inbox.",
+    },
+    {
+      name: 'note',
+      title: 'Small print',
+      description: 'Under the field, e.g. how to unsubscribe and a link to the privacy policy.',
+      type: 'content',
+      group: 'content',
+    },
+    ...blockBase(),
+  ],
+  preview: {
+    select: {title: 'heading', button: 'buttonLabel'},
+    prepare: ({title, button}) => ({title: title || button || 'Email sign-up', subtitle: 'Email sign-up'}),
   },
 }

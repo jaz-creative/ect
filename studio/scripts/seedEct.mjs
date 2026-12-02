@@ -134,7 +134,6 @@ const settings = {
     {platform: 'linkedin', url: 'https://www.linkedin.com/company/environmental-clean-technologies-limited'},
     {platform: 'x', url: 'https://x.com/ectltd'},
   ]),
-  contact: {email: 'info@ectltd.com.au'},
 }
 
 async function homeDoc() {

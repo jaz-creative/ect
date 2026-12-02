@@ -720,6 +720,19 @@ export async function innerPages(upload) {
               count: 10,
               link: btn('All announcements on the ASX', 'https://www.asx.com.au/markets/trade-our-cash-market/announcements.ect', 'link'),
             },
+            {
+              _type: 'fsSubscribe',
+              fieldLabel: 'Email address',
+              buttonLabel: 'Get announcements by email',
+              successMessage: "Thanks, you're on the list. ECT's announcements will come to your inbox.",
+              note: [
+                para(
+                  "We'll email you ECT's ASX announcements and news. Every email has an unsubscribe link. See our ",
+                  ['privacy policy', '/privacy'],
+                  '.',
+                ),
+              ],
+            },
           ],
           {background: 'sand', anchorId: 'announcements'},
         ),
