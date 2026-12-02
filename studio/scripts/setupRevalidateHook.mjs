@@ -16,7 +16,7 @@ import {resolve} from 'node:path'
 import {getCliClient} from 'sanity/cli'
 
 const APPLY = process.argv.includes('--apply')
-const PROJECT_ID = '2emyaj7h'
+const PROJECT_ID = 'u6q4ob1e'
 const DATASET = 'production'
 const TARGET = process.argv.find((a) => a.startsWith('https://'))
 

@@ -26,69 +26,8 @@ export default {
         slugify: asyncSlugifier, // you'll define this in a minute
       },
     },
-    {
-      name: 'hero',
-      title: 'Hero',
-      type: 'object',
-      options: {
-        collapsible: true,
-        collapsed: true,
-      },
-      fields: [
-        {
-          name: 'mediaType',
-          title: 'Media Type',
-          type: 'string',
-          options: {
-            list: [
-              {title: 'Image', value: 'image'},
-              {title: 'Video', value: 'video'},
-            ],
-            layout: 'radio', // Or 'dropdown' based on your preference
-          },
-        },
-        {
-          name: 'image',
-          title: 'Image',
-          type: 'image',
-          hidden: ({parent}) => parent?.mediaType !== 'image',
-          options: {
-            hotspot: true,
-            crop: true,
-          },
-        },
-        {
-          name: 'videoUrl',
-          title: 'Video URL',
-          type: 'url',
-          hidden: ({parent}) => parent?.mediaType !== 'video',
-        },
-        {
-          name: 'title',
-          title: 'Title',
-          type: 'string',
-        },
-        {
-          name: 'isProjectPage',
-          title: 'Is Project Page?',
-          type: 'boolean',
-          initialValue: false,
-        },
-        {
-          name: 'projectContent',
-          title: 'Project Content',
-          type: 'content',
-          hidden: ({parent}) => !parent?.isProjectPage,
-        },
-        {
-          name: 'mapImage',
-          title: 'Map Image',
-          type: 'image',
-          hidden: ({parent}) => !parent?.isProjectPage,
-        },
-      ],
-    },
-
+    // No separate hero: on ECT the page title band is the first Freestyle
+    // section ("Page title" spacing), so it's built and edited like any other.
     {
       name: 'sections',
       title: 'Sections',

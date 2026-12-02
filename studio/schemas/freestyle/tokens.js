@@ -19,6 +19,8 @@ export const COLUMN_PRESETS = [
   {value: '1-2', title: 'Wide right', tracks: [4, 8]},
   {value: '3', title: 'Three columns', tracks: [4, 4, 4]},
   {value: '4', title: 'Four columns', tracks: [3, 3, 3, 3]},
+  // ECT: the five-step "Working with ECT" row.
+  {value: '5', title: 'Five columns', tracks: [2.4, 2.4, 2.4, 2.4, 2.4]},
   {value: 'custom', title: 'Custom', tracks: null},
 ]
 
@@ -38,6 +40,9 @@ export const GAP_OPTIONS = [
   // ECT: a boxed grid of cells with rules between them (the partner row).
   // Put it on a Row with a border, soft corners and no padding.
   {title: 'Cells (padded, rule between)', value: 'cells'},
+  // ECT: a list of people or items, a rule above the row and under each item
+  // (the board and advisory lists).
+  {title: 'Ruled list (rule under each item)', value: 'ruled'},
 ]
 
 export const ALIGN_OPTIONS = [
@@ -63,6 +68,11 @@ export const SPACING_OPTIONS = [
   {title: 'Hero (opening band, no space below)', value: 'hero'},
   {title: 'Thin strip (a single line between rules)', value: 'strip'},
   {title: 'No space above (follows a section that already has room below)', value: 'noTop'},
+  // ECT inner pages: the title band at the top of every page.
+  {title: 'Page title (top of an inner page)', value: 'pageHead'},
+  // A video or image that sits just under the page title, with the next
+  // section supplying the space below.
+  {title: 'Space above only', value: 'topOnly'},
 ]
 
 // Hairlines across the full width of a section, e.g. the news strip under the
@@ -145,6 +155,7 @@ export const TEXT_SIZE_OPTIONS = [
   {title: 'Normal (18px)', value: 'base'},
   {title: 'Large', value: 'large'},
   {title: 'Lede (19–22px intro under a heading)', value: 'lead'},
+  {title: 'Note (14px, sources and small print)', value: 'note'},
 ]
 
 // Bullet lists in body copy. 'ruled' is the ECT panel list: no bullets, a
@@ -152,6 +163,8 @@ export const TEXT_SIZE_OPTIONS = [
 export const LIST_STYLE_OPTIONS = [
   {title: 'Bullets', value: 'bullets'},
   {title: 'Ruled (hairline between items)', value: 'ruled'},
+  // Numbered lists drawn as steps joined by a line (PFAS "moved or destroyed").
+  {title: 'Flow (numbered list as joined steps)', value: 'flow'},
 ]
 
 // Short line straight under a heading, e.g. "Near-term focus: defence and
@@ -180,6 +193,8 @@ export const MEASURE_OPTIONS = [
   {title: 'Full width of the block', value: 'full'},
   {title: 'Intro width (62 characters)', value: 'narrow'},
   {title: 'Short (about 40 characters)', value: 'short'},
+  // Long reading pages such as the privacy policy.
+  {title: 'Long reading (68 characters)', value: 'prose'},
 ]
 
 // Flows body copy into two columns on desktop (paragraphs fill the left
@@ -233,6 +248,10 @@ export const BADGE_ACCENT_OPTIONS = [
 export const EYEBROW_SIZE_OPTIONS = [
   {title: 'Small (12px)', value: 'small'},
   {title: 'Normal (13px)', value: 'base'},
+  // ECT: sentence-case labels rather than uppercase eyebrows.
+  {title: 'Page label (15px, above a page title)', value: 'crumb'},
+  {title: 'Label (14px, e.g. "Motors and battery")', value: 'label'},
+  {title: 'Step number (15px, heading face)', value: 'number'},
 ]
 
 export const EYEBROW_COLOR_OPTIONS = [
@@ -405,6 +424,7 @@ export const BLOCK_BACKGROUND_OPTIONS = [
   {title: 'Light sand card', value: 'sand'},
   {title: 'Light blue card', value: 'primaryLight'},
   {title: 'Light teal card (PFAS)', value: 'accentAltLight'},
+  {title: 'Solid teal (PFAS)', value: 'accentAlt'},
   {title: 'Solid primary blue', value: 'primary'},
   {title: 'Solid dark blue', value: 'primaryDark'},
   {title: 'Frosted (on dark sections)', value: 'frosted'},

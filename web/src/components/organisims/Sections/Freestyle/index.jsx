@@ -40,9 +40,12 @@ import {
 import FormBlock from "./FormBlock";
 import {
   AnnouncementsBlock,
+  DocumentsBlock,
   FiguresBlock,
   MxeneLayersBlock,
   NoticeBlock,
+  SharePriceBlock,
+  TableBlock,
   TimelineBlock,
 } from "./ectBlocks";
 
@@ -66,6 +69,9 @@ const BLOCK_COMPONENTS = {
   fsNotice: NoticeBlock,
   fsAnnouncements: AnnouncementsBlock,
   fsMxeneLayers: MxeneLayersBlock,
+  fsTable: TableBlock,
+  fsDocuments: DocumentsBlock,
+  fsSharePrice: SharePriceBlock,
 };
 
 // The accent rule over a block (.platform-line li). `!` because a divided
@@ -73,6 +79,15 @@ const BLOCK_COMPONENTS = {
 const TOP_RULES = {
   primary: "!border-t-2 !border-t-brand-primary pt-7",
   accentAlt: "!border-t-2 !border-t-brand-accent-alt pt-7",
+  grey: "!border-t !border-t-brand-rule pt-6",
+};
+
+// On a card (a block with its own border) the rule replaces the card's top
+// edge instead (.route.mx / .route.pf), and the card's padding stays.
+const TOP_RULES_BOXED = {
+  primary: "!border-t-[3px] !border-t-brand-primary",
+  accentAlt: "!border-t-[3px] !border-t-brand-accent-alt",
+  grey: "",
 };
 
 // Card accents cycle the brand hues by position, but the cycle must count
@@ -90,7 +105,13 @@ const cardSequence = (blocks) => {
 // Resolves a block's shared layout/style tokens to wrapper classes. `onDark`
 // is what the block's CONTENT sits on: its own card surface if boxed,
 // otherwise the section band.
-const blockShell = (block, columnCount, sectionDark) => {
+// The vertical gap each layout gap token leaves between stacked blocks, so a
+// block can pull itself up to sit close under the one above (a source note
+// under a table or a row of cards).
+const GAP_Y = { tight: 16, normal: 32, roomy: 48, wide: 32 };
+const CLOSE_ABOVE = 16;
+
+const blockShell = (block, columnCount, sectionDark, gap = "normal") => {
   const box = BLOCK_BACKGROUNDS[block.background || "none"];
   const border = BORDER_COLORS[block.borderColor];
   const boxed = Boolean(box || border); // background OR border makes it a card
@@ -101,7 +122,16 @@ const blockShell = (block, columnCount, sectionDark) => {
     block._type === "fsCard" && block.cardLayout === "inline"
       ? FLAT_PADDINGS
       : PADDINGS;
+  // A Text block that is only a visually hidden heading takes no room, so it
+  // adds no gap to the grid either.
+  const srOnly =
+    block._type === "fsRichText" &&
+    block.hideHeading &&
+    !block.body?.length &&
+    !block.buttons?.length &&
+    !block.eyebrow;
   const classes = cn(
+    srOnly && "sr-only",
     boxed && [pads[block.padding || "md"], RADII[block.corners ?? "none"]],
     box?.className,
     border && [BORDER_WIDTHS[block.borderWidth || "1"], border],
@@ -109,7 +139,7 @@ const blockShell = (block, columnCount, sectionDark) => {
     // A boxed Row clips its children to its corners (the two application
     // panels inside one rounded frame).
     boxed && block._type === "fsSubgrid" && block.corners && block.corners !== "none" && "overflow-hidden",
-    TOP_RULES[block.topRule],
+    (border ? TOP_RULES_BOXED : TOP_RULES)[block.topRule],
     block.justifySelf && "lg:justify-self-end",
     // cards fill the row unless self-aligned
     boxed && !SELF_ALIGNS[block.alignSelf] && "h-full",
@@ -125,7 +155,12 @@ const blockShell = (block, columnCount, sectionDark) => {
     // the card's own corners.
     block.watermark?.asset && "relative overflow-hidden",
   );
-  return { classes, style: box?.style, onDark: box ? box.dark : sectionDark };
+  const gapY = GAP_Y[gap] || 0;
+  const style =
+    block.closeAbove && gapY > CLOSE_ABOVE
+      ? { ...box?.style, marginTop: CLOSE_ABOVE - gapY }
+      : box?.style;
+  return { classes, style, onDark: box ? box.dark : sectionDark };
 };
 
 // A decorative image set into the bottom-left of a Row's card and multiplied
@@ -175,7 +210,12 @@ const Subgrid = ({ block, sectionDark }) => {
       {(block.blocks || []).map((child, ci) => {
         const Component = BLOCK_COMPONENTS[child._type];
         if (!Component) return null;
-        const shell = blockShell(child, grid.count, sectionDark);
+        const shell = blockShell(
+          child,
+          grid.count,
+          sectionDark,
+          block.layout?.gap || "normal",
+        );
         return (
           <div key={child._key} className={shell.classes} style={shell.style}>
             <Component
@@ -274,7 +314,12 @@ const Freestyle = ({
           const isSubgrid = block._type === "fsSubgrid";
           const Component = isSubgrid ? Subgrid : BLOCK_COMPONENTS[block._type];
           if (!Component) return null;
-          const shell = blockShell(block, grid.count, bg.dark);
+          const shell = blockShell(
+            block,
+            grid.count,
+            bg.dark,
+            layout?.gap || "normal",
+          );
           let content = isSubgrid ? (
             <Subgrid block={block} sectionDark={shell.onDark} />
           ) : (

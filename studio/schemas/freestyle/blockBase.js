@@ -125,6 +125,16 @@ export const blockStyleFields = [
     initialValue: 'none',
   },
   {
+    // Pulls a block up under the one above, e.g. a source note under a table
+    // or a row of cards, instead of leaving the full section gap.
+    name: 'closeAbove',
+    title: 'Sit close to the block above',
+    description: 'For small print and source notes that belong to the block above them.',
+    type: 'boolean',
+    group: 'layout',
+    initialValue: false,
+  },
+  {
     name: 'justifySelf',
     title: 'Push to the right',
     description: 'Sits the block against the right edge of its column (an intro beside a heading, buttons beside a call to action). Desktop only.',
@@ -144,6 +154,7 @@ export const blockStyleFields = [
         {title: 'None', value: 'none'},
         {title: 'Navy', value: 'primary'},
         {title: 'Teal (PFAS)', value: 'accentAlt'},
+        {title: 'Hairline', value: 'grey'},
       ],
       layout: 'radio',
       direction: 'horizontal',
@@ -361,7 +372,8 @@ export const taglineColorField = {
 export const listStyleField = {
   name: 'listStyle',
   title: 'Bullet list style',
-  description: '"Ruled" drops the bullets and puts a hairline above each item.',
+  description:
+    '"Ruled" drops the bullets and puts a hairline above each item. "Flow" draws a numbered list as steps joined by a line.',
   type: 'string',
   group: 'style',
   options: {list: LIST_STYLE_OPTIONS, layout: 'radio', direction: 'horizontal'},

@@ -16,6 +16,9 @@ import {
   noticeBlock,
   announcementsBlock,
   mxeneLayersBlock,
+  tableBlock,
+  documentsBlock,
+  sharePriceBlock,
 } from './blocks/ectBlocks'
 import freestyleSection from './freestyleSection'
 import freestylePattern from './freestylePattern'
@@ -44,6 +47,9 @@ export const freestyleTypes = [
   noticeBlock,
   announcementsBlock,
   mxeneLayersBlock,
+  tableBlock,
+  documentsBlock,
+  sharePriceBlock,
   freestyleSection,
   freestylePattern,
   freestylePatternRef,

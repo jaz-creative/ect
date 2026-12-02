@@ -1,4 +1,4 @@
-import {BiCalendarEvent, BiListUl, BiNews, BiPulse, BiTable} from 'react-icons/bi'
+import {BiCalendarEvent, BiFile, BiGridAlt, BiLineChart, BiListUl, BiNews, BiPulse, BiTable} from 'react-icons/bi'
 import {blockBase, blockFieldsets, blockGroups} from '../blockBase'
 
 // Freestyle blocks added for the ECT design (design/approved-build). Same
@@ -43,13 +43,79 @@ export const figuresBlock = {
           fields: [
             {name: 'value', title: 'Figure', type: 'string', description: 'e.g. "92 dB"'},
             {name: 'meaning', title: 'What it means', type: 'text', rows: 2},
-            {name: 'source', title: 'Source', type: 'string'},
+            {
+              name: 'link',
+              title: 'Link after the text',
+              description: 'Optional, e.g. "MXenes for defence".',
+              type: 'button',
+            },
+            {
+              name: 'source',
+              title: 'Source / last column',
+              description: 'Leave empty on every row to drop the column.',
+              type: 'string',
+            },
+            {
+              name: 'status',
+              title: 'Status',
+              description: 'Only used when the last column is set to "Status" (Style tab).',
+              type: 'string',
+              options: {
+                list: [
+                  {title: 'None', value: 'none'},
+                  {title: 'Done', value: 'done'},
+                  {title: 'Under way', value: 'now'},
+                ],
+                layout: 'radio',
+                direction: 'horizontal',
+              },
+              initialValue: 'none',
+            },
           ],
           preview: {select: {title: 'value', subtitle: 'meaning'}},
         },
       ],
     },
-    {name: 'note', title: 'Note under the table', type: 'string', group: 'content'},
+    {name: 'note', title: 'Note under the table', type: 'content', group: 'content'},
+    {
+      name: 'showHeader',
+      title: 'Show column headings',
+      type: 'boolean',
+      group: 'style',
+      initialValue: true,
+    },
+    {
+      name: 'valueSize',
+      title: 'Figure size',
+      description: '"Word" suits a short word (e.g. "Control") rather than a number.',
+      type: 'string',
+      group: 'style',
+      options: {
+        list: [
+          {title: 'Figure (24–32px)', value: 'figure'},
+          {title: 'Word (22px)', value: 'word'},
+          {title: 'Word, larger (24px)', value: 'wordLarge'},
+        ],
+        layout: 'radio',
+        direction: 'horizontal',
+      },
+      initialValue: 'figure',
+    },
+    {
+      name: 'lastColumn',
+      title: 'Last column',
+      type: 'string',
+      group: 'style',
+      options: {
+        list: [
+          {title: 'Source (small, grey)', value: 'source'},
+          {title: 'Status (timing, with done / under way)', value: 'status'},
+        ],
+        layout: 'radio',
+        direction: 'horizontal',
+      },
+      initialValue: 'source',
+    },
     {
       name: 'columnLabels',
       title: 'Column headings',
@@ -209,5 +275,189 @@ export const mxeneLayersBlock = {
   preview: {
     select: {title: 'caption'},
     prepare: ({title}) => ({title: title || 'MXene layers animation', subtitle: 'MXene layers animation'}),
+  },
+}
+
+// A plain comparison table: column headings across the top, a label in the
+// first column, and one column picked out (ECT's own process against the
+// alternatives).
+export const tableBlock = {
+  name: 'fsTable',
+  title: 'Comparison table',
+  type: 'object',
+  icon: BiGridAlt,
+  groups: blockGroups,
+  fieldsets: blockFieldsets,
+  fields: [
+    {
+      name: 'columns',
+      title: 'Column headings',
+      description: 'Left to right. Leave the first one empty above a column of row labels.',
+      type: 'array',
+      of: [{type: 'string'}],
+      group: 'content',
+    },
+    {
+      name: 'rows',
+      title: 'Rows',
+      type: 'array',
+      group: 'content',
+      of: [
+        {
+          type: 'object',
+          name: 'fsTableRow',
+          fields: [
+            {
+              name: 'cells',
+              title: 'Cells',
+              description: 'One per column, left to right.',
+              type: 'array',
+              of: [{type: 'string'}],
+            },
+          ],
+          preview: {
+            select: {cells: 'cells'},
+            prepare: ({cells}) => ({title: (cells || []).join(' · ') || 'Row'}),
+          },
+        },
+      ],
+    },
+    {
+      name: 'highlightColumn',
+      title: 'Highlight column',
+      description: 'The column number to pick out in bold (1 is the first). 0 for none.',
+      type: 'number',
+      group: 'style',
+      initialValue: 0,
+      validation: (Rule) => Rule.min(0).max(12).integer(),
+    },
+    {name: 'note', title: 'Note under the table', type: 'content', group: 'content'},
+    ...blockBase(),
+  ],
+  preview: {
+    select: {columns: 'columns'},
+    prepare: ({columns}) => ({
+      title: (columns || []).filter(Boolean).join(' · ') || 'Comparison table',
+      subtitle: 'Comparison table',
+    }),
+  },
+}
+
+// A list of documents to download: governance policies, reports, meeting
+// papers. Upload the file, or link to one held elsewhere.
+export const documentsBlock = {
+  name: 'fsDocuments',
+  title: 'Document list',
+  type: 'object',
+  icon: BiFile,
+  groups: blockGroups,
+  fieldsets: blockFieldsets,
+  fields: [
+    {name: 'heading', title: 'Heading', type: 'string', group: 'content'},
+    {
+      name: 'items',
+      title: 'Documents',
+      type: 'array',
+      group: 'content',
+      of: [
+        {
+          type: 'object',
+          name: 'fsDocument',
+          fields: [
+            {name: 'title', title: 'Title', type: 'string', validation: (Rule) => Rule.required()},
+            {name: 'file', title: 'File', type: 'file', description: 'Upload the PDF.'},
+            {
+              name: 'href',
+              title: 'Or link to',
+              description: 'A page or a file held elsewhere. Used only when no file is uploaded.',
+              type: 'string',
+            },
+          ],
+          preview: {
+            select: {title: 'title', file: 'file.asset.originalFilename', href: 'href'},
+            prepare: ({title, file, href}) => ({title, subtitle: file || href || 'No file yet'}),
+          },
+        },
+      ],
+    },
+    {
+      name: 'columns',
+      title: 'Columns',
+      type: 'string',
+      group: 'style',
+      options: {
+        list: [
+          {title: 'One', value: '1'},
+          {title: 'Two', value: '2'},
+        ],
+        layout: 'radio',
+        direction: 'horizontal',
+      },
+      initialValue: '2',
+    },
+    {
+      name: 'headingLevel',
+      title: 'Heading level',
+      type: 'string',
+      group: 'style',
+      fieldset: 'advanced',
+      options: {
+        list: [
+          {title: 'Sub-heading (H3)', value: 'h3'},
+          {title: 'Section heading (H2)', value: 'h2'},
+        ],
+        layout: 'radio',
+        direction: 'horizontal',
+      },
+      initialValue: 'h3',
+    },
+    ...blockBase(),
+  ],
+  preview: {
+    select: {title: 'heading', items: 'items'},
+    prepare: ({title, items}) => ({
+      title: title || 'Document list',
+      subtitle: `Document list · ${items?.length || 0} documents`,
+    }),
+  },
+}
+
+// The latest ASX share price, live from WebLink.
+export const sharePriceBlock = {
+  name: 'fsSharePrice',
+  title: 'Share price (live)',
+  type: 'object',
+  icon: BiLineChart,
+  description: 'The latest ASX price and movement, pulled automatically from the WebLink feed.',
+  groups: blockGroups,
+  fieldsets: blockFieldsets,
+  fields: [
+    {name: 'heading', title: 'Heading', type: 'string', group: 'content', initialValue: 'ASX: ECT'},
+    {
+      name: 'subheading',
+      title: 'Under the heading',
+      type: 'string',
+      group: 'content',
+      initialValue: 'Australian Securities Exchange',
+    },
+    {
+      name: 'label',
+      title: 'Label above the price',
+      type: 'string',
+      group: 'content',
+      initialValue: 'Share price',
+    },
+    {
+      name: 'fallback',
+      title: 'Shown if the feed is unavailable',
+      type: 'string',
+      group: 'content',
+      initialValue: 'The share price is not available right now.',
+    },
+    ...blockBase(),
+  ],
+  preview: {
+    select: {title: 'heading', label: 'label'},
+    prepare: ({title, label}) => ({title: title || label || 'Share price', subtitle: 'Share price (live)'}),
   },
 }

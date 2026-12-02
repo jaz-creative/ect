@@ -20,6 +20,9 @@ export const SUBGRID_BLOCK_TYPES = [
   {type: 'fsTimeline'},
   {type: 'fsNotice'},
   {type: 'fsAnnouncements'},
+  {type: 'fsTable'},
+  {type: 'fsDocuments'},
+  {type: 'fsSharePrice'},
   {type: 'fsEmbed'},
 ]
 

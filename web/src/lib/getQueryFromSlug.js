@@ -74,7 +74,10 @@ const freestyleBlockFields = groq`
   watermark{${imageMetadataFragment}},
   body[]{
     ${contentFields}
-  }
+  },
+  // Uploaded files: a looping video, and the PDFs in a document list.
+  file{..., "url": asset->url, "mimeType": asset->mimeType},
+  items[]{..., file{..., "url": asset->url, "size": asset->size, "extension": asset->extension}}
 `;
 
 // A Freestyle section: its own fields, its background photograph, its blocks,

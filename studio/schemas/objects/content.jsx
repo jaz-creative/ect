@@ -18,7 +18,7 @@ import {colourList} from '../utils/colourList'
 // editor. Must match sanity.config.js or the previews silently 404.
 const config = {
   dataset: 'production',
-  projectId: '2emyaj7h',
+  projectId: 'u6q4ob1e',
   apiVersion: '2022-01-31',
 }
 
@@ -74,6 +74,8 @@ export default defineType({
         {title: 'H3', value: 'h3'},
         {title: 'H4', value: 'h4'},
         {title: 'Quote', value: 'blockquote'},
+        // A short closing line in the heading face, e.g. "The PFAS is moved."
+        {title: 'Statement', value: 'statement'},
         {title: 'Button', value: 'button'},
       ],
       lists: [

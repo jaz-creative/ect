@@ -2,7 +2,7 @@ import {createClient} from '@sanity/client'
 
 export async function asyncSlugifier(input) {
   const client = createClient({
-    projectId: '2emyaj7h',
+    projectId: 'u6q4ob1e',
     dataset: 'production',
     apiVersion: '2025-11-19',
     useCdn: false,

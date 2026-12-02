@@ -46,6 +46,9 @@ export default {
         {type: 'fsNotice'},
         {type: 'fsAnnouncements'},
         {type: 'fsMxeneLayers'},
+        {type: 'fsTable'},
+        {type: 'fsDocuments'},
+        {type: 'fsSharePrice'},
         {type: 'fsForm'},
         {type: 'fsEmbed'}, // escape hatch — deliberately last
       ],

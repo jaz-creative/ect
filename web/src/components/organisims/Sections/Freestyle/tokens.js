@@ -17,6 +17,7 @@ export const PRESETS = {
   "1-2": { className: "lg:grid-cols-[1fr_2fr]", count: 2 },
   3: { className: "lg:grid-cols-3", count: 3 },
   4: { className: "lg:grid-cols-4", count: 4 },
+  5: { className: "lg:grid-cols-5", count: 5 },
 };
 
 // Custom preset: tracks (validated 12-col span units, e.g. [3, 6, 3]) become
@@ -56,6 +57,9 @@ export const GAPS = {
   // grey border, soft corners and no padding.
   cells:
     "gap-0 [&>*]:bg-white [&>*]:p-7 [&>*]:border-brand-rule max-lg:[&>*+*]:border-t lg:[&>*+*]:border-l",
+  // A ruled list (.people): a rule over the row, one under every item.
+  ruled:
+    "gap-0 border-t border-brand-rule [&>*]:border-b [&>*]:border-brand-rule [&>*]:pt-6 [&>*]:pb-7 [&>*]:pr-6",
 };
 
 export const ALIGNS = {
@@ -124,6 +128,7 @@ export const TEXT_SIZES = {
   base: "text-[18px] leading-[1.6]",
   large: "text-[19px] leading-normal lg:text-[21px]",
   lead: "text-[clamp(19px,1.7vw,22px)] leading-[1.5]", // .lede
+  note: "text-[14px] leading-[1.5]", // .small
 };
 
 // Bullet lists in body copy. 'ruled' is the ECT panel list (.app ul): no
@@ -132,6 +137,8 @@ export const LIST_STYLES = {
   bullets: "",
   ruled:
     "[&_ul]:ml-0 [&_ul]:mb-7 [&_ul]:list-none [&_ul>li]:mt-0 [&_ul>li]:py-3 [&_ul>li]:border-t [&_ul>li]:border-current/20",
+  // Numbered steps joined by a line (.flow), styled in ect.css.
+  flow: "ect-flow",
 };
 
 // Tagline under a heading. Auto is light blue on dark, Navy on light.
@@ -149,6 +156,7 @@ export const TEXT_MEASURES = {
   narrow: "max-w-[62ch]", // .lede
   head: "max-w-[52ch]", // .head .lede
   short: "max-w-[38ch]",
+  prose: "max-w-[68ch]", // .prose
 };
 
 // Two-column body flow: each top-level portable-text child becomes a grid
@@ -237,6 +245,8 @@ export const SPACINGS = {
   hero: "px-[var(--pad)] pt-[clamp(56px,8vw,104px)] pb-10", // home .hero
   strip: "px-[var(--pad)] py-[18px]", // .pulse-strip
   noTop: "px-[var(--pad)] pt-0 pb-[var(--gap-xl)]", // .section.tight
+  pageHead: "px-[var(--pad)] pt-[clamp(56px,7vw,96px)] pb-[clamp(40px,5vw,64px)]", // .page-head
+  topOnly: "px-[var(--pad)] pt-[clamp(40px,5vw,64px)] pb-0", // .video-band
   compact: "px-[var(--pad)] py-8 lg:py-10",
   spacious: "px-[var(--pad)] py-16 lg:py-28",
   underPanel: "px-[var(--pad)] pt-16 pb-16 lg:pt-[90px] lg:pb-[257px]",
@@ -338,6 +348,7 @@ export const BLOCK_BACKGROUNDS = {
   sand: { dark: false, className: "bg-brand-sand" },
   primaryLight: { dark: false, className: "bg-brand-primary-light" },
   accentAltLight: { dark: false, className: "bg-brand-accent-alt-light" },
+  accentAlt: { dark: true, className: "bg-brand-accent-alt" },
   primary: { dark: true, className: "bg-brand-primary" },
   primaryDark: { dark: true, className: "bg-brand-primary-dark" },
   frosted: { dark: true, className: "bg-white/10 backdrop-blur-sm" },
@@ -423,8 +434,13 @@ export const HEADING_SPACINGS = {
 
 // Eyebrow label. Small is the office-card label; base names a band.
 export const EYEBROW_SIZES = {
-  small: "text-[12px] tracking-[0.16em]",
-  base: "text-[13px] tracking-[0.18em]",
+  small: "font-heading mb-3 font-semibold uppercase text-[12px] tracking-[0.16em]",
+  base: "font-heading mb-3 font-semibold uppercase text-[13px] tracking-[0.18em]",
+  // ECT sentence-case labels: the page label over a title (.crumb), a label
+  // over a heading (.uses .where) and a step number (.steps .n).
+  crumb: "mb-[18px] text-[15px] font-medium leading-snug",
+  label: "mb-2 text-[14px] font-medium leading-snug",
+  number: "font-heading mb-2.5 text-[15px] font-semibold leading-snug",
 };
 
 // Explicit eyebrow colours. 'auto' isn't here: the block picks yellow on

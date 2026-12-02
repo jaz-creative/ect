@@ -40,6 +40,13 @@ export default {
       group: 'content',
     },
     {
+      name: 'buttonNote',
+      title: 'Small print',
+      description: 'Small grey text at the end of the block, under any buttons, e.g. "Opens an email to info@ectltd.com.au".',
+      type: 'content',
+      group: 'content',
+    },
+    {
       name: 'textSize',
       title: 'Body text size',
       type: 'string',
@@ -79,6 +86,39 @@ export default {
       initialValue: false,
     },
     headingSpacingField,
+    {
+      // The design's .head and .cta: the heading on the left, its intro or
+      // buttons on the right, falling underneath when there isn't room.
+      name: 'beside',
+      title: 'Beside the heading',
+      description:
+        'Puts the intro text or the buttons to the right of the heading when there is room, and underneath when there is not.',
+      type: 'string',
+      group: 'layout',
+      options: {
+        list: [
+          {title: 'Nothing (stacked)', value: 'none'},
+          {title: 'Intro text', value: 'intro'},
+          {title: 'Buttons', value: 'buttons'},
+        ],
+        layout: 'radio',
+        direction: 'horizontal',
+      },
+      initialValue: 'none',
+      hidden: ({parent}) => !parent?.heading,
+    },
+    {
+      // The heading still structures the page for screen readers and search
+      // engines, it just isn't drawn (e.g. "Properties of MXene" over a row
+      // whose items speak for themselves).
+      name: 'hideHeading',
+      title: 'Hide the heading visually',
+      description: 'Keeps the heading for screen readers and search engines but does not show it.',
+      type: 'boolean',
+      group: 'style',
+      initialValue: false,
+      hidden: ({parent}) => !parent?.heading,
+    },
     ...headingScaleFields,
     buttonStyleField,
     ...blockBase(),

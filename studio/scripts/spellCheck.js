@@ -20,7 +20,7 @@ import enDictionary from 'dictionary-en'
 
 // Sanity config - hardcoded from sanity.config.js
 const client = createClient({
-  projectId: '2emyaj7h',
+  projectId: 'u6q4ob1e',
   dataset: 'production',
   apiVersion: '2025-10-01',
   useCdn: false,
@@ -677,7 +677,7 @@ async function runSpellCheck() {
     }
     console.log(`   ID: ${document.id}`)
     console.log(
-      `   Studio URL: https://2emyaj7h.sanity.studio/structure/${document.type};${document.id}`,
+      `   Studio URL: https://u6q4ob1e.sanity.studio/structure/${document.type};${document.id}`,
     )
     console.log('')
 

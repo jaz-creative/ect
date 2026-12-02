@@ -25,7 +25,7 @@ const env = Object.fromEntries(
 const APPLY = process.argv.includes('--apply')
 
 const client = createClient({
-  projectId: '2emyaj7h',
+  projectId: 'u6q4ob1e',
   dataset: 'production',
   apiVersion: '2024-01-01',
   token: env.SANITY_API_TOKEN,

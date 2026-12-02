@@ -285,9 +285,11 @@ const buildComponents = (footnoteIndex) => ({
       return (
         <a
           href={value.href}
-          target={`${value.blank && "_blank"}`}
-          rel={`${value.blank && "noopener noreferrer"}`}
-          className="hover:underline transition text-brand-primary-dark font-medium py-1 break-words inline-block max-w-full"
+          // Template strings here rendered target="undefined" on every
+          // ordinary link, which opens a new window named "undefined".
+          target={value.blank ? "_blank" : undefined}
+          rel={value.blank ? "noopener noreferrer" : undefined}
+          className="break-words text-brand-primary underline decoration-1 underline-offset-[3px] transition-colors hover:text-brand-text"
         >
           {children}
         </a>
@@ -296,7 +298,7 @@ const buildComponents = (footnoteIndex) => ({
     internalLink: ({ children, value }) => {
       return (
         <Link
-          className="hover:underline transition text-brand-primary-dark"
+          className="text-brand-primary underline decoration-1 underline-offset-[3px] transition-colors hover:text-brand-text"
           href={`${value.current}`}
         >
           {children}
@@ -406,6 +408,12 @@ const buildComponents = (footnoteIndex) => ({
         </div>
       );
     },
+    // A closing line in the heading face (.compare .verdict).
+    statement: ({ children }) => (
+      <p className="mt-6 font-heading text-[clamp(24px,2.4vw,30px)] font-semibold leading-[1.15] tracking-[-0.015em] [font-stretch:112%]">
+        {children}
+      </p>
+    ),
     h4: ({ children }) => {
       return (
         <div className="[&:not(:first-child)]:mt-6">

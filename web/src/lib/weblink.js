@@ -24,7 +24,8 @@ import { quoteTtlSeconds } from "./marketHours";
 //   /Uraniumpricejson.aspx  → { quotes: [ {...} ] }      UxC spot, not ASX
 //
 // Field names below were verified against Peninsula's own live responses on
-// 2026-08-17. They differ from other WebLink accounts in three ways that each
+// 2026-08-17. ECT's account (Clients/EnvironmentalClean) spells it
+// `marketSensitive` and has no quotejson; both are handled below. They differ from other WebLink accounts in three ways that each
 // silently empty a panel, so do not "tidy" them to match another client's
 // build: headline rows spell it `marketsensitive` (all lowercase), histData
 // rows use Capitalised keys, and headlinejson nests everything one level
@@ -241,7 +242,15 @@ export const mapUraniumSpot = (raw = {}) => ({
 
 export async function getQuote() {
   // Cached to the exchange's clock rather than a constant — see marketHours.js.
-  const data = await get("/quotejson.aspx", quoteTtlSeconds());
+  // Not every WebLink account has the full quote endpoint: ECT's returns a
+  // 404 page for quotejson, so fall back to pricejson (last price, movement
+  // and trade time only).
+  let data;
+  try {
+    data = await get("/quotejson.aspx", quoteTtlSeconds());
+  } catch {
+    data = await get("/pricejson.aspx", quoteTtlSeconds());
+  }
   const row = Array.isArray(data) ? data[0] : data?.quote?.[0] || data;
   return row ? mapMarketData(row) : null;
 }

@@ -3,6 +3,7 @@ import AssetImage from "@/components/atoms/Images/AssetImage";
 import ButtonLink from "@/components/atoms/ButtonLink";
 import PortableContent from "@/components/atoms/PortableContent";
 import VideoFacade from "./VideoFacade";
+import LoopVideo from "./LoopVideo";
 import { cn } from "@/lib/utils";
 import {
   BADGE_ACCENTS,
@@ -65,7 +66,7 @@ const Eyebrow = ({ text, size, color, onDark }) =>
   text ? (
     <span
       className={cn(
-        "font-heading mb-3 block font-semibold uppercase",
+        "block",
         EYEBROW_SIZES[size] || EYEBROW_SIZES.base,
         EYEBROW_COLORS[color] ||
           (onDark ? "text-brand-accent" : "text-brand-primary"),
@@ -123,7 +124,15 @@ const proseClass = (onDark, size, textColor) =>
 // The design's .actions row: 32px under the copy, 12px x 16px between
 // buttons. `flush` drops the top margin when the buttons are all the block
 // holds; `pinned` pushes them to the foot of a card (.app .push).
-const Buttons = ({ buttons, onDark, center, right, buttonStyle, flush, pinned }) =>
+const Buttons = ({
+  buttons,
+  onDark,
+  center,
+  right,
+  buttonStyle,
+  flush,
+  pinned,
+}) =>
   buttons?.length > 0 ? (
     <div
       className={cn(
@@ -139,18 +148,27 @@ const Buttons = ({ buttons, onDark, center, right, buttonStyle, flush, pinned })
           button={button}
           onDark={onDark}
           // 'Auto' → solid white on the Navy bands, solid Navy on light ones.
-          variant={auto(buttonStyle) ? (onDark ? "solidWhite" : "primary") : buttonStyle}
+          variant={
+            auto(buttonStyle)
+              ? onDark
+                ? "solidWhite"
+                : "primary"
+              : buttonStyle
+          }
         />
       ))}
     </div>
   ) : null;
 
 // A short coloured line straight under a heading (.app .tag).
-const Tagline = ({ text, color, onDark }) =>
+// Under a panel heading it has room to breathe (.app .tag); under a small
+// name or partner heading it sits close (.person .role, .chain .what).
+const Tagline = ({ text, color, onDark, tight }) =>
   text ? (
     <span
       className={cn(
-        "mb-[22px] block text-[15px] font-medium leading-snug",
+        "block text-[15px] font-medium leading-snug",
+        tight ? "mb-3" : "mb-[22px]",
         TAGLINE_COLORS[color] ||
           (onDark ? "text-[#9ed6f0]" : "text-brand-primary"),
       )}
@@ -195,47 +213,104 @@ export const RichTextBlock = ({
   taglineColor,
   listStyle,
   pinButtons,
-}) => (
-  <div className={cn(pinButtons && "flex h-full flex-col")}>
-    <Eyebrow text={eyebrow} size={eyebrowSize} color={eyebrowColor} onDark={onDark} />
-    {heading && (
-      <Heading
-        level={headingLevel}
-        className={cn(
-          HEADING_SPACINGS[headingSpacing] ||
-            HEADING_MARGINS[headingSize] ||
-            HEADING_MARGINS.base,
-          headingClass(onDark, headingSize, headingColor, headingMeasure),
-        )}
-      >
-        <Accent text={heading} token={headingAccent} onDark={onDark} />
-      </Heading>
-    )}
-    <Tagline text={tagline} color={taglineColor} onDark={onDark} />
-    {body && (
-      <div
-        className={cn(
-          proseClass(onDark, textSize, textColor),
-          TEXT_MEASURES[measure],
-          BODY_COLUMNS[bodyColumns],
-          LIST_STYLES[listStyle],
-          measure === "narrow" && textAlign === "center" && "mx-auto",
-        )}
-      >
-        <PortableContent value={body} />
-      </div>
-    )}
+  hideHeading,
+  buttonNote,
+  beside,
+}) => {
+  // .head / .cta: heading left, intro or buttons right, wrapping underneath
+  // when the two don't fit on one line.
+  const sideBy =
+    heading && !hideHeading && ["intro", "buttons"].includes(beside) && beside;
+  const headingEl = heading && (
+    <Heading
+      level={headingLevel}
+      className={
+        hideHeading
+          ? "sr-only"
+          : cn(
+              sideBy
+                ? "mb-0"
+                : HEADING_SPACINGS[headingSpacing] ||
+                    HEADING_MARGINS[headingSize] ||
+                    HEADING_MARGINS.base,
+              headingClass(onDark, headingSize, headingColor, headingMeasure),
+            )
+      }
+    >
+      <Accent text={heading} token={headingAccent} onDark={onDark} />
+    </Heading>
+  );
+  const bodyEl = body && (
+    <div
+      className={cn(
+        proseClass(onDark, textSize, textColor),
+        TEXT_MEASURES[measure],
+        BODY_COLUMNS[bodyColumns],
+        LIST_STYLES[listStyle],
+        listStyle === "flow" && onDark && "on-dark",
+        measure === "narrow" && textAlign === "center" && "mx-auto",
+        sideBy === "intro" && "[&_p]:m-0",
+      )}
+    >
+      <PortableContent value={body} />
+    </div>
+  );
+  const buttonsEl = (
     <Buttons
       buttons={buttons}
       onDark={onDark}
       center={textAlign === "center"}
       right={textAlign === "right"}
       buttonStyle={buttonStyle}
-      flush={!heading && !body && !eyebrow}
+      flush={sideBy === "buttons" || (!heading && !body && !eyebrow)}
       pinned={pinButtons}
     />
-  </div>
-);
+  );
+  return (
+    <div className={cn(pinButtons && "flex h-full flex-col")}>
+      <Eyebrow
+        text={eyebrow}
+        size={eyebrowSize}
+        color={eyebrowColor}
+        onDark={onDark}
+      />
+      {sideBy ? (
+        <div
+          className={cn(
+            "flex flex-wrap justify-between",
+            sideBy === "intro"
+              ? "items-end gap-x-12 gap-y-4"
+              : "items-center gap-x-12 gap-y-6",
+          )}
+        >
+          {headingEl}
+          {sideBy === "intro" ? bodyEl : buttonsEl}
+        </div>
+      ) : (
+        headingEl
+      )}
+      <Tagline
+        text={tagline}
+        color={taglineColor}
+        onDark={onDark}
+        tight={["small", "base", "medium"].includes(headingSize)}
+      />
+      {sideBy !== "intro" && bodyEl}
+      {sideBy !== "buttons" && buttonsEl}
+      {buttonNote?.length > 0 && (
+        <div
+          className={cn(
+            "mt-3",
+            proseClass(onDark, "note", "auto"),
+            !onDark && "[&_p]:text-brand-grey",
+          )}
+        >
+          <PortableContent value={buttonNote} />
+        </div>
+      )}
+    </div>
+  );
+};
 
 export const MediaBlock = ({
   image,
@@ -288,10 +363,7 @@ export const MediaBlock = ({
         style={custom ? { "--fs-media-h": `${heightCustom}px` } : undefined}
       >
         {cover ? (
-          <CoverImage
-            image={image}
-            sizes="(max-width: 1024px) 100vw, 1280px"
-          />
+          <CoverImage image={image} sizes="(max-width: 1024px) 100vw, 1280px" />
         ) : (
           <SanityImage
             image={image}
@@ -510,14 +582,18 @@ const PillCard = ({ heading, badgeAccent, blockIndex = 0 }) => {
   );
 };
 
-const StackedCard = ({ image, heading, body, button, onDark, headingAccent }) => (
+const StackedCard = ({
+  image,
+  heading,
+  body,
+  button,
+  onDark,
+  headingAccent,
+}) => (
   <div className="flex h-full flex-col">
     {image?.asset && (
       <div className="relative mb-5 aspect-[3/2] w-full overflow-hidden">
-        <CoverImage
-          image={image}
-          sizes="(max-width: 1024px) 100vw, 420px"
-        />
+        <CoverImage image={image} sizes="(max-width: 1024px) 100vw, 420px" />
       </div>
     )}
     {heading && (
@@ -571,11 +647,21 @@ export const CtaBlock = ({
   buttonStyle,
 }) => (
   <div>
-    <Eyebrow text={eyebrow} size={eyebrowSize} color={eyebrowColor} onDark={onDark} />
+    <Eyebrow
+      text={eyebrow}
+      size={eyebrowSize}
+      color={eyebrowColor}
+      onDark={onDark}
+    />
     {heading && (
       <Heading
         level={headingLevel}
-        className={headingClass(onDark, headingSize, headingColor, headingMeasure)}
+        className={headingClass(
+          onDark,
+          headingSize,
+          headingColor,
+          headingMeasure,
+        )}
       >
         <Accent text={heading} token={headingAccent} onDark={onDark} />
       </Heading>
@@ -679,7 +765,12 @@ export const DetailsBlock = ({
   const sz = DETAIL_SIZES[size] ? size : "small";
   return (
     <div>
-      <Eyebrow text={eyebrow} size={eyebrowSize} color={eyebrowColor} onDark={onDark} />
+      <Eyebrow
+        text={eyebrow}
+        size={eyebrowSize}
+        color={eyebrowColor}
+        onDark={onDark}
+      />
       {heading && (
         <h3
           className={cn(
@@ -709,7 +800,13 @@ export const DetailsBlock = ({
               <ButtonLink
                 key={i}
                 button={button}
-                variant={auto(buttonStyle) ? (onDark ? "accent" : "primary") : buttonStyle}
+                variant={
+                  auto(buttonStyle)
+                    ? onDark
+                      ? "accent"
+                      : "primary"
+                    : buttonStyle
+                }
               />
             ))}
         </div>
@@ -737,7 +834,30 @@ const embedSrc = (url) => {
   return null;
 };
 
-export const VideoBlock = ({ url, poster, caption, corners, onDark }) => {
+export const VideoBlock = ({
+  url,
+  file,
+  poster,
+  caption,
+  corners,
+  onDark,
+  playback,
+  description,
+}) => {
+  // An uploaded file (or a direct .mp4) set to loop plays like the design's
+  // .site-video: silent, on repeat, no controls.
+  const fileUrl = file?.url;
+  if (playback === "loop" && (fileUrl || (url && !embedSrc(url)))) {
+    return (
+      <LoopVideo
+        src={fileUrl || url}
+        poster={poster}
+        label={description || caption}
+        className={RADII[corners ?? "soft"]}
+      />
+    );
+  }
+  if (fileUrl && !url) url = fileUrl;
   // A poster on its own is a valid state: the band can be composed and
   // reviewed before anyone has the final video link.
   if (!url && !poster?.asset) return null;

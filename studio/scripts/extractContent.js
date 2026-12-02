@@ -2,7 +2,7 @@
 import {createClient} from '@sanity/client'
 
 const client = createClient({
-  projectId: '2emyaj7h',
+  projectId: 'u6q4ob1e',
   dataset: 'production',
   apiVersion: '2025-10-01',
   useCdn: false,

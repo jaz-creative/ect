@@ -1,7 +1,8 @@
 /**
  * Seeds the ECT dataset from the approved design (design/approved-build):
- * page shells for the sitemap, main and footer navigation, site settings, and
- * the home page sections with the design's copy.
+ * every page in the sitemap, main and footer navigation, site settings, and
+ * each page's Freestyle sections with the design's copy (home here, the inner
+ * pages in ./ect/pages.mjs).
  *
  * Every document has a fixed _id and is written with createOrReplace, so it
  * is safe to re-run, but a re-run OVERWRITES those documents, including any
@@ -10,85 +11,30 @@
  *
  *   npx sanity exec scripts/seedEct.mjs --with-user-token
  */
-import {createReadStream} from 'node:fs'
-import {fileURLToPath} from 'node:url'
 import {getCliClient} from 'sanity/cli'
+import {
+  DESIGN,
+  btn,
+  bullets,
+  head,
+  key,
+  keyed,
+  layout,
+  makeUploader,
+  noteBody,
+  para,
+  ref,
+  row,
+  section,
+  text,
+} from './ect/helpers.mjs'
+import {SAMPLES, innerPages} from './ect/pages.mjs'
 
 const client = getCliClient({apiVersion: '2025-10-01'})
-const DESIGN = new URL('../../design/approved-build/', import.meta.url)
+const upload = makeUploader(client)
 
-let k = 0
-const key = () => `k${(++k).toString(36).padStart(4, '0')}`
-const keyed = (arr) => arr.map((x) => ({_key: key(), ...x}))
-const ref = (id) => ({_type: 'reference', _ref: id})
-
-// Portable text helpers for Freestyle bodies.
-const para = (text) => ({
-  _type: 'block',
-  _key: key(),
-  style: 'normal',
-  markDefs: [],
-  children: [{_type: 'span', _key: key(), text, marks: []}],
-})
-const bullets = (items) =>
-  items.map((text) => ({...para(text), listItem: 'bullet', level: 1}))
-
-// A Sanity `button`: the href lives in slug.current.
-const btn = (text, href, variant = 'auto') => ({
-  _type: 'button',
-  _key: key(),
-  text,
-  slug: {_type: 'slug', current: href},
-  internal: href.startsWith('/'),
-  variant,
-})
-
-const layout = (preset, extra = {}) => ({
-  _type: 'freestyleLayout',
-  preset: Array.isArray(preset) ? 'custom' : preset,
-  ...(Array.isArray(preset) ? {customTracks: preset} : {}),
-  gap: 'normal',
-  alignY: 'stretch',
-  ...extra,
-})
-
-const section = (label, blocks, extra = {}) => ({
-  _type: 'freestyleSection',
-  _key: key(),
-  label,
-  background: 'white',
-  width: 'contained',
-  spacing: 'normal',
-  layout: layout('1', {gap: 'roomy'}),
-  blocks: keyed(blocks),
-  ...extra,
-})
-
-const text = (fields) => ({_type: 'fsRichText', ...fields})
-const row = (preset, blocks, extra = {}) => ({
-  _type: 'fsSubgrid',
-  layout: layout(preset, extra.layout),
-  blocks: keyed(blocks),
-  ...Object.fromEntries(Object.entries(extra).filter(([k]) => k !== 'layout')),
-})
-
-// The design's .head: the h2, then its intro paragraph (.lede, 52ch).
-const head = (heading, lede) =>
-  text({
-    heading,
-    headingLevel: 'h2',
-    headingSize: 'large',
-    headingMeasure: 'section',
-    ...(lede
-      ? {body: [para(lede)], textSize: 'lead', measure: 'head', textColor: 'soft'}
-      : {headingSpacing: 'none'}),
-  })
-
-const SAMPLES =
-  'mailto:info@ectltd.com.au?subject=MXene%20sample%20and%20data%20request&body=Name%3A%0ACompany%3A%0AApplication%20%28for%20example%20EMI%20shielding%2C%20infrared%20signature%2C%20composites%29%3A%0AQuantity%20and%20form%20needed%3A%0ATimeline%3A%0A'
-
-// Sitemap = the approved build's eleven pages. Only Home has sections so far;
-// the rest are shells to build next.
+// Sitemap = the approved build's eleven pages. Each inner page's sections
+// come from ./ect/pages.mjs.
 const PAGES = [
   ['mxenes', 'MXenes'],
   ['defence', 'Defence'],
@@ -103,14 +49,14 @@ const PAGES = [
 ]
 const pageId = (slug) => `page-${slug}`
 
+const built = await innerPages(upload)
 const pages = PAGES.map(([slug, title]) => ({
   _id: pageId(slug),
   _type: 'page',
   title,
   slug: {_type: 'slug', current: `/${slug}`},
-  hero: {title, mediaType: 'image'},
-  sections: [],
-  seo: {title},
+  sections: built[slug]?.sections || [],
+  seo: {title, ...built[slug]?.seo},
 }))
 
 const navSection = (title, slug, extra = {}) => ({
@@ -192,11 +138,7 @@ const settings = {
 }
 
 async function homeDoc() {
-  const photo = await client.assets.upload(
-    'image',
-    createReadStream(fileURLToPath(new URL('img/texas-campus.jpg', DESIGN))),
-    {filename: 'texas-campus.jpg'},
-  )
+  const photo = await upload('image', new URL('img/texas-campus.jpg', DESIGN))
 
   const sections = [
     // 1. Hero: the statement, two actions, then the MXene animation. Above
@@ -370,7 +312,7 @@ async function homeDoc() {
               source: 'Li et al., Research, 2022',
             },
           ]),
-          note: 'Published research on MXene films. Not test results for ECT material.',
+          note: noteBody('Published research on MXene films. Not test results for ECT material.'),
         },
       ],
       {layout: layout([5, 7], {gap: 'wide', alignY: 'top'})},
@@ -470,6 +412,7 @@ async function homeDoc() {
           headingSize: 'large',
           headingMeasure: 'cta',
           headingSpacing: 'none',
+          beside: 'buttons',
           buttons: [btn('Request samples and data', SAMPLES), btn('Other enquiries', '/contact', 'white')],
         }),
       ],

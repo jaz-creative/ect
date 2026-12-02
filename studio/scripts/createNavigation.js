@@ -20,7 +20,7 @@ try {
   // .env.local not present — token must already be in the environment
 }
 
-const projectId = '2emyaj7h'
+const projectId = 'u6q4ob1e'
 const dataset = 'production'
 const apiVersion = '2025-10-01'
 const token = process.env.SANITY_API_TOKEN
