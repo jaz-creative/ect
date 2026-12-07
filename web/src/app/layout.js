@@ -38,7 +38,9 @@ export async function generateMetadata() {
 
 export default async function RootLayout({ children }) {
   const settings = await getSettings();
-  const GA_ID = process.env.NEXT_PUBLIC_GA_ID;
+  // Analytics only on the live site, so staging and preview visits stay out
+  // of ECT's reports.
+  const GA_ID = INDEXABLE ? process.env.NEXT_PUBLIC_GA_ID : null;
 
   // Tells search engines who publishes the site (name, logo, ASX listing,
   // social profiles), which feeds the knowledge panel beside results.
