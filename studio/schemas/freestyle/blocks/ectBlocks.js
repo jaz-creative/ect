@@ -507,7 +507,7 @@ export const subscribeBlock = {
       title: 'After signing up',
       type: 'string',
       group: 'content',
-      initialValue: "Thanks, you're on the list. ECT's announcements will come to your inbox.",
+      initialValue: 'Thanks. Check your inbox for an email from ECT and click the link to confirm your subscription.',
     },
     {
       name: 'note',

@@ -51,35 +51,56 @@ export async function POST(request) {
 
     // The data centre is the key's suffix: "…-us10" → us10.api.mailchimp.com.
     const DATACENTER = API_KEY.split("-")[1];
-    const res = await fetch(
-      `https://${DATACENTER}.api.mailchimp.com/3.0/lists/${LIST_ID}/members`,
-      {
-        method: "POST",
+    const LIST = `https://${DATACENTER}.api.mailchimp.com/3.0/lists/${LIST_ID}/members`;
+    const hash = createHash("md5").update(email.toLowerCase()).digest("hex");
+    const mailchimp = (path, method, body) =>
+      fetch(`${LIST}${path}`, {
+        method,
         headers: {
           "Content-Type": "application/json",
           Authorization: `apikey ${API_KEY}`,
         },
-        body: JSON.stringify({
-          email_address: email,
-          status: "subscribed",
-          tags: ["Website"],
-        }),
-      },
-    );
+        ...(body ? { body: JSON.stringify(body) } : {}),
+      });
+
+    // ECT's audience uses double opt-in, so a new address is added as
+    // "pending" and Mailchimp emails a confirmation link; it only becomes a
+    // subscriber once that is clicked.
+    const CONFIRM =
+      "Thanks. Check your inbox for an email from ECT and click the link to confirm.";
+    const res = await mailchimp("", "POST", {
+      email_address: email,
+      status: "pending",
+      tags: ["Website"],
+    });
     const data = await res.json();
 
-    if (res.ok) return reply(200, true, "Thanks, you're on the list.");
+    if (res.ok) return reply(200, true, CONFIRM);
 
     if (data.title === "Member Exists") {
-      return reply(200, true, "You're already on the list. Thanks!", {
-        existing: true,
-      });
+      const member = await mailchimp(`/${hash}`, "GET").then((r) => r.json());
+      if (member.status === "subscribed") {
+        return reply(200, true, "You're already on the list. Thanks!", { existing: true });
+      }
+      if (member.status === "pending") {
+        return reply(200, true, CONFIRM, { existing: true });
+      }
+      // Unsubscribed earlier: asking again sends a fresh confirmation email,
+      // which is the only way Mailchimp lets them back on.
+      const again = await mailchimp(`/${hash}`, "PATCH", { status: "pending" });
+      if (again.ok) return reply(200, true, CONFIRM, { existing: true });
+      const detail = await again.json();
+      console.warn(`[subscribe] re-subscribe refused for member ${hash}:`, detail.title);
+      return reply(
+        400,
+        false,
+        "This address was unsubscribed earlier, so we can't add it again from here. Please email info@ectltd.com.au and we'll sort it out.",
+      );
     }
 
     // Someone who unsubscribed can't be re-added through the API; Mailchimp
     // requires them to confirm through its own hosted form.
     if (data.title === "Member In Compliance State" || data.title === "Forgotten Email Not Subscribed") {
-      const hash = createHash("md5").update(email.toLowerCase()).digest("hex");
       console.warn(`[subscribe] ${data.title} for member ${hash}`);
       return reply(
         400,

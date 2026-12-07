@@ -103,7 +103,7 @@ export default {
           name: 'successMessage',
           title: 'Message after signing up',
           type: 'string',
-          description: 'Leave empty for the default: "Thanks, you\'re on the list."',
+          description: 'Leave empty for the default: "Thanks. Check your inbox for an email from ECT and click the link to confirm."',
         },
         {name: 'note', title: 'Small print', type: 'content'},
       ],

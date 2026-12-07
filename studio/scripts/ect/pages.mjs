@@ -731,7 +731,7 @@ export async function innerPages(upload) {
               _type: 'fsSubscribe',
               fieldLabel: 'Email address',
               buttonLabel: 'Get announcements by email',
-              successMessage: "Thanks, you're on the list. ECT's announcements will come to your inbox.",
+              successMessage: 'Thanks. Check your inbox for an email from ECT and click the link to confirm your subscription.',
               note: [
                 para(
                   "We'll email you ECT's ASX announcements and news. Every email has an unsubscribe link. See our ",
