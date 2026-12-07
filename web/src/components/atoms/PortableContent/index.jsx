@@ -163,7 +163,7 @@ const buildComponents = (footnoteIndex) => ({
     },
     // A closing line in the heading face (.compare .verdict).
     statement: ({ children }) => (
-      <p className="mt-6 font-heading text-[clamp(24px,2.4vw,30px)] font-semibold leading-[1.6] [font-stretch:112%]">
+      <p className="mt-6 mb-0 font-heading text-[clamp(24px,2.4vw,30px)] font-semibold leading-[1.6] [font-stretch:112%]">
         {children}
       </p>
     ),
@@ -258,7 +258,7 @@ const PortableContent = ({ value }) => {
   );
 
   return (
-    <div ref={ref}>
+    <div ref={ref} className="portable-content">
       <PortableText value={value} components={components} />
       <FootnoteList footnotes={footnotes} />
     </div>

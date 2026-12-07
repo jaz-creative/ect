@@ -45,21 +45,29 @@ export const GAPS = {
   tight: "gap-4",
   normal: "gap-8",
   roomy: "gap-12",
+  // 64px: the drone photo row above the uses row on Defence.
+  loose: "gap-16",
   // Split layouts (text beside a table, timeline or photo): .split gap.
   wide: "gap-8 lg:gap-[clamp(32px,6vw,96px)]",
   // Heading beside its intro (.head): apart across, tight when stacked.
   apart: "gap-x-12 gap-y-4",
   // A rule between columns instead of a gap (.platform-line, .uses). The
-  // children are the block shells.
+  // children are the block shells, padded 28px above and 8px below.
   divided:
-    "gap-0 [&>*]:border-brand-rule max-lg:[&>*+*]:border-t max-lg:[&>*+*]:pt-6 lg:[&>*+*]:border-l lg:[&>*+*]:pl-7 lg:[&>*:not(:last-child)]:pr-7",
+    "gap-0 [&>*]:border-brand-rule [&>*]:pb-2 max-lg:[&>*+*]:border-t max-lg:[&>*+*]:pt-7 lg:[&>*+*]:border-l lg:[&>*+*]:pl-7 [&>*]:pr-7",
   // Padded white cells with rules between (.chain). Put it on a Row with a
   // grey border, soft corners and no padding.
   cells:
-    "gap-0 [&>*]:bg-white [&>*]:p-7 [&>*]:border-brand-rule max-lg:[&>*+*]:border-t lg:[&>*+*]:border-l",
+    "gap-0 [&>*]:bg-white [&>*]:p-7 [&>*]:border-brand-rule max-lg:[&>*+*]:border-t lg:[&>*+*]:border-l [&_.portable-content>div:last-child>.portable-p]:mb-0",
+  // A numbered row of steps (.steps): a rule over the row and between the
+  // steps, each padded 24px, the last paragraph without a margin. The right
+  // padding stays when they stack, as in the design.
+  steps:
+    "gap-0 border-t border-brand-rule [&>*]:border-brand-rule [&>*]:py-6 [&>*]:pr-6 max-lg:[&>*+*]:border-t lg:[&>*+*]:border-l lg:[&>*+*]:pl-6 [&_h3]:!mb-1.5 [&_.portable-content>div:last-child>.portable-p]:mb-0",
   // A ruled list (.people): a rule over the row, one under every item.
+  // .person p has no margin, so the last paragraph's is dropped.
   ruled:
-    "gap-0 border-t border-brand-rule [&>*]:border-b [&>*]:border-brand-rule [&>*]:pt-6 [&>*]:pb-7 [&>*]:pr-6",
+    "gap-0 border-t border-brand-rule [&>*]:border-b [&>*]:border-brand-rule [&>*]:pt-6 [&>*]:pb-7 [&>*]:pr-6 [&_.portable-content>div:last-child>.portable-p]:mb-0",
 };
 
 export const ALIGNS = {
@@ -83,7 +91,8 @@ export const WIDTHS = {
 export const HEADING_SIZES = {
   small: "text-[19px] leading-[1.25] [font-stretch:105%] tracking-[-0.015em]", // timeline, grid4 h3
   base: "text-[22px] leading-[1.25] [font-stretch:105%] tracking-[-0.015em]", // h3
-  medium: "text-[21px] leading-[1.2] [font-stretch:112%] tracking-[-0.015em]", // .chain .who, .platform-line .k
+  medium: "text-[21px] leading-[1.6] [font-stretch:112%] tracking-[-0.015em]", // .chain .who
+  key: "text-[20px] leading-[1.6] [font-stretch:112%] tracking-[-0.015em]", // .platform-line .k
   person: "text-[21px] leading-[1.25] [font-stretch:105%] tracking-[-0.015em]", // .person h3
   panel: "text-[clamp(26px,2.6vw,34px)] leading-[1.25] [font-stretch:112%] tracking-[-0.015em]", // .app h3
   large: "text-[clamp(30px,3.6vw,48px)] leading-[1.08] [font-stretch:112%] tracking-[-0.015em]", // h2
@@ -109,8 +118,9 @@ export const HEADING_MEASURES = {
 export const HEADING_MARGINS = {
   small: "mb-1",
   base: "mb-2",
-  medium: "mb-2",
+  medium: "mb-1",
   person: "mb-0.5",
+  key: "mb-2",
   panel: "mb-1.5",
   large: "mb-5",
   larger: "mb-5",
@@ -174,7 +184,7 @@ export const BODY_COLUMNS = {
 // full column. Pairs with the block's textAlign to sit left/centre/right.
 export const MEDIA_MAX_WIDTHS = {
   sm: "max-w-[260px] lg:max-w-[320px]",
-  md: "max-w-[340px] lg:max-w-[420px]",
+  md: "max-w-[420px]",
   lg: "max-w-[480px] lg:max-w-[560px]",
   // A wide figure: 794px centred inside the 1200px column.
   xl: "max-w-full lg:max-w-[794px]",
@@ -262,8 +272,9 @@ export const SECTION_RULES = {
 export const PADDINGS = {
   none: "p-0",
   sm: "p-4 lg:p-5",
-  md: "p-6 lg:p-7",
+  md: "p-7", // .route, .ticker: 28px at every width
   lg: "p-[clamp(28px,4vw,52px)]", // .app
+  panel: "p-[clamp(24px,3vw,40px)]", // .compare panels
 };
 
 // Inline badge cards are compact list items, not feature panels: they keep an
@@ -436,9 +447,9 @@ export const EYEBROW_SIZES = {
   base: "font-heading mb-3 font-semibold uppercase text-[13px] tracking-[0.18em]",
   // ECT sentence-case labels: the page label over a title (.crumb), a label
   // over a heading (.uses .where) and a step number (.steps .n).
-  crumb: "mb-[18px] text-[15px] font-medium leading-snug",
-  label: "mb-2 text-[14px] font-medium leading-snug",
-  number: "font-heading mb-2.5 text-[15px] font-semibold leading-snug",
+  crumb: "mb-[18px] text-[15px] font-medium leading-[1.6]",
+  label: "mb-2 text-[14px] font-medium leading-[1.6]",
+  number: "font-heading mb-2.5 text-[15px] font-semibold leading-[1.6]",
 };
 
 // Explicit eyebrow colours. 'auto' isn't here: the block picks yellow on

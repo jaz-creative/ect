@@ -276,7 +276,7 @@ async function homeDoc() {
             ['Making MXene', 'Applied to a ceramic precursor, it strips out one layer of atoms and leaves MXene in 30 to 60 minute runs, against the 48 to 72 hours the conventional hydrofluoric acid process takes.', 'primary'],
             ['Destroying PFAS', 'Applied to contaminated soil or spent filters, it breaks the carbon to fluorine bond and leaves the fluorine as stable inorganic fluoride.', 'accentAlt'],
           ].map(([heading, body, topRule]) =>
-            text({heading, headingSize: 'medium', body: [para(body)], topRule}),
+            text({heading, headingSize: 'key', body: [para(body)], topRule}),
           ),
           {layout: {gap: 'divided'}},
         ),

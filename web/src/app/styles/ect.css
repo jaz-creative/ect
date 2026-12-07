@@ -287,3 +287,9 @@ h3{font-size:22px;line-height:1.25;font-stretch:105%}
 @layer utilities {
 .small .text-body{line-height:1.5}
 }
+
+/* Inside a column (a Freestyle subgrid), a text block's last paragraph keeps
+   no bottom margin when a photo, video or table follows it. In the design that
+   margin collapses into the space above the photo; a grid cell can't collapse
+   it, so it would add 22px. The class is set in Freestyle/index.jsx. */
+.fs-before-media .portable-content > div:last-child > .portable-p{margin-bottom:0}

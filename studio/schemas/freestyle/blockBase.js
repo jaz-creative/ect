@@ -135,6 +135,22 @@ export const blockStyleFields = [
     initialValue: false,
   },
   {
+    name: 'closeAboveSpace',
+    title: 'Space above',
+    type: 'string',
+    group: 'layout',
+    options: {
+      list: [
+        {title: 'Close (12px)', value: 'close'},
+        {title: 'A little more (24px)', value: 'more'},
+      ],
+      layout: 'radio',
+      direction: 'horizontal',
+    },
+    initialValue: 'close',
+    hidden: ({parent}) => !parent?.closeAbove,
+  },
+  {
     name: 'justifySelf',
     title: 'Push to the right',
     description: 'Sits the block against the right edge of its column (an intro beside a heading, buttons beside a call to action). Desktop only.',

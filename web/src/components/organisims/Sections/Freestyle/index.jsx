@@ -78,6 +78,8 @@ const BLOCK_COMPONENTS = {
   fsDocumentArchive: DocumentArchiveBlock,
 };
 
+const MEDIA_TYPES = new Set(["fsMedia", "fsVideo", "fsTable", "fsFigures"]);
+
 // The accent rule over a block (.platform-line li). `!` because a divided
 // Row draws its own hairlines on the same children when it stacks.
 const TOP_RULES = {
@@ -113,9 +115,11 @@ const cardSequence = (blocks) => {
 // block can pull itself up to sit close under the one above (a source note
 // under a table or a row of cards).
 const GAP_Y = { tight: 16, normal: 32, roomy: 48, wide: 32 };
-const CLOSE_ABOVE = 16;
+// Close-above space: 12px under a table, 24px for a note closing a section.
+const CLOSE_ABOVE = { close: 12, more: 24 };
+const ACTIONS_GAP = 32;
 
-const blockShell = (block, columnCount, sectionDark, gap = "normal") => {
+const blockShell = (block, columnCount, sectionDark, gap = "normal", prev) => {
   const box = BLOCK_BACKGROUNDS[block.background || "none"];
   const border = BORDER_COLORS[block.borderColor];
   const boxed = Boolean(box || border); // background OR border makes it a card
@@ -163,11 +167,32 @@ const blockShell = (block, columnCount, sectionDark, gap = "normal") => {
     block.watermark?.asset && "relative overflow-hidden",
   );
   const gapY = GAP_Y[gap] || 0;
+  // Under text that ends in a paragraph, the paragraph's own bottom margin is
+  // the space (as in the design, where the note's margin collapses into it).
+  const closeTo =
+    prev?._type === "fsRichText" &&
+    prev.body?.length &&
+    !prev.buttons?.length &&
+    !prev.buttonNote?.length
+      ? 0
+      : CLOSE_ABOVE[block.closeAboveSpace] ?? CLOSE_ABOVE.close;
+  // A block of nothing but buttons under another block is the design's
+  // .actions row: 32px above it, whatever the section gap.
+  const actionsOnly =
+    prev &&
+    block._type === "fsRichText" &&
+    block.buttons?.length &&
+    !block.heading &&
+    !block.body?.length &&
+    !block.eyebrow &&
+    !block.tagline;
   const style =
-    block.closeAbove && gapY > CLOSE_ABOVE
-      ? { ...box?.style, marginTop: CLOSE_ABOVE - gapY }
-      : box?.style;
-  return { classes, style, onDark: box ? box.dark : sectionDark };
+    block.closeAbove && gapY > closeTo
+      ? { ...box?.style, marginTop: closeTo - gapY }
+      : actionsOnly && gapY > ACTIONS_GAP
+        ? { ...box?.style, marginTop: ACTIONS_GAP - gapY }
+        : box?.style;
+  return { classes, style, onDark: box ? box.dark : sectionDark, actionsOnly };
 };
 
 // A decorative image set into the bottom-left of a Row's card and multiplied
@@ -207,8 +232,12 @@ const Subgrid = ({ block, sectionDark }) => {
       className={cn(
         // `relative` keeps the grid above the watermark behind it.
         "relative grid grid-cols-1",
+        // A caption at the foot of a column is a <p class="cap"> in the
+        // design, so it keeps the paragraph's 1em below it.
+        "[&>:last-child_figcaption]:mb-[1em]",
         grid.className,
         block.layout?.tabletTwoUp && "sm:grid-cols-2",
+        block.layout?.phoneTwoUp && "grid-cols-2",
         GAPS[block.layout?.gap || "normal"],
         ALIGNS[block.layout?.alignY || "stretch"],
       )}
@@ -222,9 +251,17 @@ const Subgrid = ({ block, sectionDark }) => {
           grid.count,
           sectionDark,
           block.layout?.gap || "normal",
+          block.blocks[ci - 1],
         );
+        // Text above a photo, video or table (fsFigures is the .sheet table) drops its last paragraph's
+        // bottom margin (ect.css, .fs-before-media).
+        const beforeMedia = MEDIA_TYPES.has(block.blocks[ci + 1]?._type);
         return (
-          <div key={child._key} className={shell.classes} style={shell.style}>
+          <div
+            key={child._key}
+            className={cn(shell.classes, beforeMedia && "fs-before-media")}
+            style={shell.style}
+          >
             <Component
               {...child}
               onDark={shell.onDark}
@@ -308,6 +345,7 @@ const Freestyle = ({
           "grid grid-cols-1",
           grid.className,
           layout?.tabletTwoUp && "sm:grid-cols-2",
+          layout?.phoneTwoUp && "grid-cols-2",
           GAPS[layout?.gap || "normal"],
           ALIGNS[layout?.alignY || "stretch"],
         )}
@@ -325,7 +363,18 @@ const Freestyle = ({
             grid.count,
             bg.dark,
             layout?.gap || "normal",
+            blocks[i - 1],
           );
+          // A group heading after a list of people sits 24px further down
+          // (the design's .head margin-top:72px after .people).
+          if (blocks[i - 1]?.layout?.gap === "ruled") {
+            shell.classes = cn(shell.classes, "mt-6");
+          }
+          // The home page's link row is a <p class="actions">, so at the foot
+          // of a section it keeps the paragraph's 18px below it.
+          if (shell.actionsOnly && !block.buttonNote?.length && i === blocks.length - 1) {
+            shell.classes = cn(shell.classes, "mb-[18px]");
+          }
           let content = isSubgrid ? (
             <Subgrid block={block} sectionDark={shell.onDark} />
           ) : (

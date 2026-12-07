@@ -123,7 +123,14 @@ const proseClass = (onDark, size, textColor) =>
 
 // The design's .actions row: 32px under the copy, 12px x 16px between
 // buttons. `flush` drops the top margin when the buttons are all the block
-// holds; `pinned` pushes them to the foot of a card (.app .push).
+// holds; `pinned` pushes them to the foot of a card (.app .push, and
+// .route .push with its 12px above when the card has a border). A row of
+// only text links runs inline like the design's, wrapping as a sentence.
+const isTextLink = (button, buttonStyle) =>
+  String(
+    button.variant && button.variant !== "auto" ? button.variant : buttonStyle,
+  ).startsWith("link");
+
 const Buttons = ({
   buttons,
   onDark,
@@ -132,12 +139,15 @@ const Buttons = ({
   buttonStyle,
   flush,
   pinned,
+  pinGap,
 }) =>
   buttons?.length > 0 ? (
     <div
       className={cn(
-        "flex flex-wrap items-center gap-x-4 gap-y-3",
-        pinned ? "mt-auto pt-2" : !flush && "mt-8",
+        buttons.every((b) => isTextLink(b, buttonStyle))
+          ? "block leading-[1.6] [&>a]:!inline [&>a:not(:last-child)]:mr-[14px]"
+          : "flex flex-wrap items-center gap-x-4 gap-y-3",
+        pinned ? cn("mt-auto", pinGap && "pt-3") : !flush && "mt-8",
         center && "justify-center",
         right && "lg:justify-end",
       )}
@@ -160,6 +170,9 @@ const Buttons = ({
     </div>
   ) : null;
 
+// Space above a text block's small print (buttonNoteSpacing).
+const BUTTON_NOTE_SPACING = { close: "mt-3", normal: "mt-4", apart: "mt-8" };
+
 // A short coloured line straight under a heading. Under a panel heading it
 // has room to breathe (.app .tag); under a board member's name (.person .role)
 // or a partner (.chain .what, 14px) it sits close.
@@ -167,7 +180,8 @@ const TAGLINE_FITS = {
   person: "text-[15px] mb-2.5",
   medium: "text-[14px] mb-3.5",
   small: "text-[15px] mb-3.5",
-  base: "text-[15px] mb-3.5",
+  // .compare: a plain 18px line under the panel heading.
+  base: "text-[18px] font-normal mb-4",
 };
 const Tagline = ({ text, color, onDark, headingSize }) =>
   text ? (
@@ -176,7 +190,11 @@ const Tagline = ({ text, color, onDark, headingSize }) =>
         "block font-medium leading-[1.6]",
         TAGLINE_FITS[headingSize] || "text-[15px] mb-[22px]",
         TAGLINE_COLORS[color] ||
-          (onDark ? "text-[#9ed6f0]" : "text-brand-primary"),
+          (onDark
+            ? headingSize === "base"
+              ? "text-[#BDE8DE]" // .compare .rem
+              : "text-[#9ed6f0]"
+            : "text-brand-primary"),
       )}
     >
       {text}
@@ -221,6 +239,9 @@ export const RichTextBlock = ({
   pinButtons,
   hideHeading,
   buttonNote,
+  buttonNoteSpacing,
+  buttonNoteSize,
+  borderColor,
   beside,
 }) => {
   // .head / .cta: heading left, intro or buttons right, wrapping underneath
@@ -270,6 +291,7 @@ export const RichTextBlock = ({
       buttonStyle={buttonStyle}
       flush={sideBy === "buttons" || (!heading && !body && !eyebrow)}
       pinned={pinButtons}
+      pinGap={Boolean(borderColor)}
     />
   );
   return (
@@ -306,9 +328,15 @@ export const RichTextBlock = ({
       {buttonNote?.length > 0 && (
         <div
           className={cn(
-            "mt-3",
-            proseClass(onDark, "note", "auto"),
-            !onDark && "[&_p]:text-brand-grey",
+            BUTTON_NOTE_SPACING[buttonNoteSpacing] || BUTTON_NOTE_SPACING.close,
+            // "body" is the contact cards' note (16px in .route's colour).
+            buttonNoteSize === "body"
+              ? cn(
+                  proseClass(onDark, "smallPlus", "auto"),
+                  "[&_p]:!leading-[1.5] [&_.portable-content>div:last-child>.portable-p]:mb-0",
+                  !onDark && "[&_p]:!text-[#34495A]",
+                )
+              : cn(proseClass(onDark, "note", "auto"), !onDark && "[&_p]:text-brand-grey"),
           )}
         >
           <PortableContent value={buttonNote} />
@@ -348,7 +376,10 @@ export const MediaBlock = ({
   // which edge to sit against — it follows the block's text alignment. It
   // always centres on mobile: once the columns stack, an image shoved to one
   // edge of a full-width block just reads as broken alignment.
-  const cap = !cover && MEDIA_MAX_WIDTHS[maxWidth];
+  // A shape (aspect) crops but keeps the image's width, so it can be capped
+  // too; a fixed height or a fill-the-cell cover can't.
+  const sized = custom || MEDIA_HEIGHTS[height] || (cover && !MEDIA_ASPECTS[aspect]);
+  const cap = !sized && MEDIA_MAX_WIDTHS[maxWidth];
   const capAlign = cap
     ? { right: "mx-auto lg:mr-0", left: "mx-auto lg:ml-0" }[textAlign] ||
       "mx-auto"
@@ -402,8 +433,9 @@ export const MediaBlock = ({
       {caption && (
         <figcaption
           className={cn(
-            // .cap
-            "mt-2.5 text-[13px] leading-normal",
+            // .cap (a photo at the foot of a column also keeps 1em under its
+            // caption, set on the Subgrid in index.jsx).
+            "mt-2.5 text-[13px] leading-[1.6]",
             onDark ? "text-white/80" : "text-brand-grey",
           )}
         >

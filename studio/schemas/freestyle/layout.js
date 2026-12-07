@@ -59,6 +59,14 @@ export default {
       initialValue: false,
       hidden: ({parent}) => ['1', '2'].includes(parent?.preset),
     },
+    {
+      name: 'phoneTwoUp',
+      title: 'Keep two columns on phones',
+      description: 'Advanced. For two short items side by side, like the office and postal addresses.',
+      type: 'boolean',
+      initialValue: false,
+      hidden: ({parent}) => parent?.preset !== '2',
+    },
   ],
   options: {collapsible: false},
 }

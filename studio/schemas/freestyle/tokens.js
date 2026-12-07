@@ -31,6 +31,7 @@ export const GAP_OPTIONS = [
   {title: 'Normal', value: 'normal'},
   {title: 'Tight', value: 'tight'},
   {title: 'Roomy', value: 'roomy'},
+  {title: 'Loose (64px)', value: 'loose'},
   {title: 'Wide (text beside a table, timeline or photo)', value: 'wide'},
   {title: 'Apart (heading beside intro; tight when stacked)', value: 'apart'},
   {title: 'None', value: 'none'},
@@ -40,6 +41,8 @@ export const GAP_OPTIONS = [
   // ECT: a boxed grid of cells with rules between them (the partner row).
   // Put it on a Row with a border, soft corners and no padding.
   {title: 'Cells (padded, rule between)', value: 'cells'},
+  // ECT: a numbered row of steps (Working with ECT).
+  {title: 'Steps (rule above and between)', value: 'steps'},
   // ECT: a list of people or items, a rule above the row and under each item
   // (the board and advisory lists).
   {title: 'Ruled list (rule under each item)', value: 'ruled'},
@@ -89,6 +92,7 @@ export const PADDING_OPTIONS = [
   {title: 'Normal', value: 'md'},
   {title: 'Compact', value: 'sm'},
   {title: 'Spacious', value: 'lg'},
+  {title: 'Panel (24–40px)', value: 'panel'},
 ]
 
 export const MEDIA_HEIGHT_OPTIONS = [
@@ -133,6 +137,7 @@ export const HEADING_SIZE_OPTIONS = [
   {title: 'Normal (22px, card heading)', value: 'base'},
   {title: 'Medium (21px, partner or step title)', value: 'medium'},
   {title: 'Person (21px, board member name)', value: 'person'},
+  {title: 'Key (20px, platform line step)', value: 'key'},
   {title: 'Panel (26–34px, feature panel)', value: 'panel'},
   {title: 'Section (30–48px)', value: 'large'},
   {title: 'Page title (38–72px)', value: 'display'},

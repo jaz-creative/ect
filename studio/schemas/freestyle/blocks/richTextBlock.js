@@ -47,6 +47,39 @@ export default {
       group: 'content',
     },
     {
+      name: 'buttonNoteSpacing',
+      title: 'Space above the small print',
+      type: 'string',
+      group: 'layout',
+      options: {
+        list: [
+          {title: 'Close (12px)', value: 'close'},
+          {title: 'Normal (16px)', value: 'normal'},
+          {title: 'Apart (32px)', value: 'apart'},
+        ],
+        layout: 'radio',
+        direction: 'horizontal',
+      },
+      initialValue: 'close',
+      hidden: ({parent}) => !parent?.buttonNote?.length,
+    },
+    {
+      name: 'buttonNoteSize',
+      title: 'Small print style',
+      type: 'string',
+      group: 'style',
+      options: {
+        list: [
+          {title: 'Small and grey (14px)', value: 'small'},
+          {title: 'Body (16px, like the copy above)', value: 'body'},
+        ],
+        layout: 'radio',
+        direction: 'horizontal',
+      },
+      initialValue: 'small',
+      hidden: ({parent}) => !parent?.buttonNote?.length,
+    },
+    {
       name: 'textSize',
       title: 'Body text size',
       type: 'string',

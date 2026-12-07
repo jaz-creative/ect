@@ -44,7 +44,7 @@ const cell = (heading, body, extra = {}) =>
   text({heading, headingSize: 'small', body: [para(body)], textSize: 'smallPlus', textColor: 'muted', ...extra})
 
 const step = (n, heading, body) =>
-  cell(heading, body, {eyebrow: String(n), eyebrowSize: 'number', eyebrowColor: 'primary', topRule: 'grey'})
+  cell(heading, body, {eyebrow: String(n), eyebrowSize: 'number', eyebrowColor: 'primary'})
 
 // .route: a bordered card with a coloured top edge and its action pinned to
 // the foot.
@@ -57,6 +57,7 @@ const route = (heading, body, buttons, extra = {}) =>
     textColor: 'soft',
     buttons,
     pinButtons: true,
+    buttonNoteSize: 'body',
     borderColor: 'grey',
     corners: 'soft',
     padding: 'md',
@@ -375,7 +376,7 @@ export async function innerPages(upload) {
             ),
             {layout: {gap: 'divided'}},
           ),
-        ]),
+        ], {layout: layout('1', {gap: 'loose'})}),
         split(
           'Applications under the defence sublicence',
           intro('Applications under the defence sublicence.', null, {
@@ -429,10 +430,11 @@ export async function innerPages(upload) {
                 [4, 'Supply agreement', 'Volumes, form and delivery agreed.'],
                 [5, 'Repeat orders', 'Ongoing supply from US production.'],
               ].map(([n, h, b]) => step(n, h, b)),
-              {layout: {gap: 'divided'}},
+              {layout: {gap: 'steps'}},
             ),
             text({
               buttons: [btn('Request samples and data', SAMPLES, 'primary')],
+              buttonNoteSpacing: 'apart',
               buttonNote: [
                 para(
                   'The MXene Inc sublicence is not a customer contract, and ECT has no contracted defence sales. Defence enquiries may be subject to US export controls.',
@@ -487,7 +489,7 @@ export async function innerPages(upload) {
                 background: 'sand',
                 borderColor: 'grey',
                 corners: 'soft',
-                padding: 'lg',
+                padding: 'panel',
               }),
               text({
                 heading: "ECT's process",
@@ -504,7 +506,7 @@ export async function innerPages(upload) {
                 listStyle: 'flow',
                 background: 'accentAlt',
                 corners: 'soft',
-                padding: 'lg',
+                padding: 'panel',
               }),
             ],
             {layout: {gap: 'tight'}},
@@ -552,6 +554,7 @@ export async function innerPages(upload) {
               ),
             ],
             buttons: [btn('Talk to us about a PFAS site', PFAS_ENQUIRY, 'accentAlt'), btn('The platform', '/platform', 'outlinePrimary')],
+            buttonNoteSpacing: 'apart',
             buttonNote: [
               para(
                 "Field demonstration timing is indicative and subject to validation, as set out in ECT's investor presentation of October 2026. Refer also to ECT's ASX announcements of 7 April, 15 June and 29 June 2026.",
@@ -587,7 +590,7 @@ export async function innerPages(upload) {
                 [2, 'Heat in seconds', 'The material heats in seconds, under controlled gas.'],
                 [3, 'A different result', 'For MXenes, a layer of atoms is stripped out without liquid acid. For PFAS, the heat breaks the carbon-fluorine bond.'],
               ].map(([n, h, b]) => step(n, h, b)),
-              {layout: {gap: 'divided'}},
+              {layout: {gap: 'steps'}},
             ),
           ],
           {layout: layout('1', {gap: 'none'})},
@@ -604,7 +607,7 @@ export async function innerPages(upload) {
               ],
               {layout: {gap: 'tight'}},
             ),
-            note('Flash Joule heating already runs at industrial scale: Universal Matter, a Rice University spin-out, uses it to make graphene.'),
+            {...note('Flash Joule heating already runs at industrial scale: Universal Matter, a Rice University spin-out, uses it to make graphene.'), closeAboveSpace: 'more'},
           ],
           {background: 'sand'},
         ),
@@ -673,7 +676,7 @@ export async function innerPages(upload) {
             ],
             {layout: {gap: 'cells'}, borderColor: 'grey', corners: 'soft', padding: 'none'},
           ),
-          note(["ECT's earlier technologies are listed on the ", ['legacy technologies', '/legacy'], ' page.']),
+          {...note(["ECT's earlier technologies are listed on the ", ['legacy technologies', '/legacy'], ' page.']), closeAboveSpace: 'more'},
         ]),
       ],
     },
@@ -814,6 +817,7 @@ export async function innerPages(upload) {
                 headingSize: 'base',
                 body: [para("ECT's share registry is Xcend. Update your details, payment instructions and communication preferences online.")],
                 buttons: [btn('View all your holdings at Xcend', XCEND, 'primary')],
+                buttonNoteSpacing: 'normal',
                 buttonNote: [
                   para(
                     'Xcend Pty Ltd\nPO Box R1905, Royal Exchange NSW 1225\nPhone: +61 2 8591 8509\nEmail: ',
@@ -880,7 +884,7 @@ export async function innerPages(upload) {
             ],
             {layout: {gap: 'tight'}},
           ),
-          note('Defence enquiries may be subject to US export controls. Supply for military end use is made under ECT\'s sublicence arrangements.'),
+          {...note('Defence enquiries may be subject to US export controls. Supply for military end use is made under ECT\'s sublicence arrangements.'), closeAboveSpace: 'more'},
         ]),
         section(
           'Addresses',
@@ -891,7 +895,7 @@ export async function innerPages(upload) {
                 text({heading: 'Registered office', headingSize: 'small', body: [para('C/- JM Corporate Services\nLevel 21, 459 Collins Street\nMelbourne VIC 3000\nAustralia')], textSize: 'smallPlus', textColor: 'muted', topRule: 'primary'}),
                 text({heading: 'Postal address', headingSize: 'small', body: [para('Same as the registered office')], textSize: 'smallPlus', textColor: 'muted', topRule: 'primary'}),
               ],
-              {layout: {gap: 'divided'}},
+              {layout: {gap: 'divided', phoneTwoUp: true}},
             ),
           ],
           {background: 'sand'},
@@ -973,7 +977,7 @@ export async function innerPages(upload) {
             ],
             {valueSize: 'wordLarge'},
           ),
-          note(["ECT's current focus is the ", ['flash Joule heating platform', '/platform'], '.']),
+          {...note(["ECT's current focus is the ", ['flash Joule heating platform', '/platform'], '.']), closeAboveSpace: 'more'},
         ]),
       ],
     },
