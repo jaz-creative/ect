@@ -132,6 +132,7 @@ export const HEADING_SIZE_OPTIONS = [
   {title: 'Small (19px, list and timeline items)', value: 'small'},
   {title: 'Normal (22px, card heading)', value: 'base'},
   {title: 'Medium (21px, partner or step title)', value: 'medium'},
+  {title: 'Person (21px, board member name)', value: 'person'},
   {title: 'Panel (26–34px, feature panel)', value: 'panel'},
   {title: 'Section (30–48px)', value: 'large'},
   {title: 'Page title (38–72px)', value: 'display'},

@@ -154,7 +154,10 @@ const blockShell = (block, columnCount, sectionDark, gap = "normal") => {
     block.hideOnDesktop && "lg:hidden",
     TEXT_ALIGNS[block.textAlign],
     HEADING_COLORS[block.headingColor],
-    TEXT_COLORS[block.textColor],
+    // The design sets intro copy (.lede) a shade darker than other soft copy.
+    block.textColor === "soft" && block.textSize === "lead"
+      ? "[&_p]:text-[#2b4252]"
+      : TEXT_COLORS[block.textColor],
     // A watermark is absolutely placed against this wrapper and clipped by
     // the card's own corners.
     block.watermark?.asset && "relative overflow-hidden",

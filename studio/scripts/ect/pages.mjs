@@ -65,7 +65,7 @@ const route = (heading, body, buttons, extra = {}) =>
 
 // .person in a ruled list.
 const person = (name, role, bio) =>
-  text({heading: name, headingSize: 'medium', tagline: role, taglineColor: 'primary', body: [para(bio)], textSize: 'small', textColor: 'muted'})
+  text({heading: name, headingSize: 'person', tagline: role, taglineColor: 'primary', body: [para(bio)], textSize: 'small', textColor: 'muted'})
 
 // .chain cell (licences and partners).
 const partner = (heading, tagline, body) =>

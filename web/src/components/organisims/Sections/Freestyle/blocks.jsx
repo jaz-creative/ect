@@ -117,7 +117,7 @@ const proseClass = (onDark, size, textColor) =>
       // items and inline links, so each has to be overridden here or it stays
       // dark blue on a dark band.
       (onDark
-        ? "text-white [&_p]:text-white [&_li]:text-white [&_p_a]:text-white [&_li_a]:text-white [&_p_a]:underline [&_li_a]:underline"
+        ? "text-[#e3eef4] [&_p]:text-[#e3eef4] [&_li]:text-[#e3eef4] [&_p_a]:text-white [&_li_a]:text-white [&_p_a]:underline [&_li_a]:underline"
         : "text-brand-text [&_p]:text-brand-text [&_li]:text-brand-text"),
   );
 
@@ -160,15 +160,21 @@ const Buttons = ({
     </div>
   ) : null;
 
-// A short coloured line straight under a heading (.app .tag).
-// Under a panel heading it has room to breathe (.app .tag); under a small
-// name or partner heading it sits close (.person .role, .chain .what).
-const Tagline = ({ text, color, onDark, tight }) =>
+// A short coloured line straight under a heading. Under a panel heading it
+// has room to breathe (.app .tag); under a board member's name (.person .role)
+// or a partner (.chain .what, 14px) it sits close.
+const TAGLINE_FITS = {
+  person: "text-[15px] mb-2.5",
+  medium: "text-[14px] mb-3.5",
+  small: "text-[15px] mb-3.5",
+  base: "text-[15px] mb-3.5",
+};
+const Tagline = ({ text, color, onDark, headingSize }) =>
   text ? (
     <span
       className={cn(
-        "block text-[15px] font-medium leading-snug",
-        tight ? "mb-3" : "mb-[22px]",
+        "block font-medium leading-[1.6]",
+        TAGLINE_FITS[headingSize] || "text-[15px] mb-[22px]",
         TAGLINE_COLORS[color] ||
           (onDark ? "text-[#9ed6f0]" : "text-brand-primary"),
       )}
@@ -293,7 +299,7 @@ export const RichTextBlock = ({
         text={tagline}
         color={taglineColor}
         onDark={onDark}
-        tight={["small", "base", "medium"].includes(headingSize)}
+        headingSize={headingSize}
       />
       {sideBy !== "intro" && bodyEl}
       {sideBy !== "buttons" && buttonsEl}

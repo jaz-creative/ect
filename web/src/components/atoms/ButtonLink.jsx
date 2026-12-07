@@ -13,7 +13,7 @@ const VARIANTS = {
   primary:
     "bg-brand-primary text-white border border-brand-primary hover:bg-brand-text hover:border-brand-text",
   outlinePrimary:
-    "bg-transparent text-brand-primary border border-brand-primary hover:bg-brand-primary hover:text-white",
+    "bg-transparent text-brand-primary border border-brand-primary hover:bg-brand-primary hover:border-brand-text hover:text-white",
   solidWhite:
     "bg-white text-brand-primary border border-white hover:bg-brand-primary-light hover:border-brand-primary-light hover:text-brand-text",
   white:

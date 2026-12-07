@@ -40,7 +40,7 @@ const shortDate = (iso) =>
 // field became rich text.
 const Note = ({ note, className = "mt-3" }) =>
   !note || (Array.isArray(note) && !note.length) ? null : (
-    <div className={cn("small", className, "[&_p]:m-0 [&_p]:!text-[14px] [&_p]:!text-brand-grey")}>
+    <div className={cn("small mb-[14px]", className, "[&_p]:m-0 [&_p]:!text-[14px] [&_p]:!text-brand-grey")}>
       {typeof note === "string" ? <p>{note}</p> : <PortableContent value={note} />}
     </div>
   );
@@ -197,7 +197,7 @@ const TickerHead = ({ heading, subheading, onDark }) => (
     {heading && (
       <p
         className={cn(
-          "m-0 font-heading text-[30px] font-bold leading-tight [font-stretch:118%]",
+          "m-0 font-heading text-[30px] font-bold leading-[1.6] [font-stretch:118%]",
           onDark ? "text-white" : "text-brand-primary",
         )}
       >

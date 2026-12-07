@@ -66,6 +66,9 @@ h3{font-size:22px;line-height:1.25;font-stretch:105%}
   .menu-panel a{padding:12px 14px;text-decoration:none;color:var(--ink);font-weight:500;border-radius:4px}
   .menu-panel a:hover,.menu-panel a[aria-current="page"]{background:var(--paper)}
   .menu-panel .btn{margin-top:8px;text-align:center}
+  /* The design's ".menu-panel a:hover" grey also hit the button, leaving white
+     text on pale grey. The button keeps the usual .btn hover instead. */
+  .menu-panel a.btn:hover{background:var(--ink);border-color:var(--ink);color:#fff}
 }
 .btn{display:inline-block;font:500 16px/1 var(--body);padding:16px 22px;border-radius:4px;text-decoration:none;background:var(--navy);color:#fff;border:1px solid var(--navy)}
 .btn:hover{background:var(--ink);border-color:var(--ink);color:#fff}
@@ -277,3 +280,10 @@ h3{font-size:22px;line-height:1.25;font-stretch:105%}
 .ect-flow ol>li{padding:12px 0 12px 22px;margin:0 0 0 6px;position:relative;border-left:2px solid var(--flow);color:var(--ink)}
 .ect-flow.on-dark ol>li{color:#fff}
 .ect-flow ol>li::before{content:"";position:absolute;left:-7px;top:18px;width:12px;height:12px;border-radius:50%;background:var(--flow);box-sizing:content-box}
+
+/* Design match fixes (Dec 2026 comparison) */
+/* Footnotes (.small) keep their 1.5 leading; PortableContent's .text-body set
+   1.6. In the utilities layer, where .text-body lives, so it can win. */
+@layer utilities {
+.small .text-body{line-height:1.5}
+}

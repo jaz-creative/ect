@@ -84,7 +84,8 @@ export const HEADING_SIZES = {
   small: "text-[19px] leading-[1.25] [font-stretch:105%] tracking-[-0.015em]", // timeline, grid4 h3
   base: "text-[22px] leading-[1.25] [font-stretch:105%] tracking-[-0.015em]", // h3
   medium: "text-[21px] leading-[1.2] [font-stretch:112%] tracking-[-0.015em]", // .chain .who, .platform-line .k
-  panel: "text-[clamp(26px,2.6vw,34px)] leading-[1.15] [font-stretch:112%] tracking-[-0.015em]", // .app h3
+  person: "text-[21px] leading-[1.25] [font-stretch:105%] tracking-[-0.015em]", // .person h3
+  panel: "text-[clamp(26px,2.6vw,34px)] leading-[1.25] [font-stretch:112%] tracking-[-0.015em]", // .app h3
   large: "text-[clamp(30px,3.6vw,48px)] leading-[1.08] [font-stretch:112%] tracking-[-0.015em]", // h2
   larger: "text-[clamp(30px,3.6vw,48px)] leading-[1.08] [font-stretch:112%] tracking-[-0.015em]",
   xlarge: "text-[clamp(30px,3.6vw,48px)] leading-[1.08] [font-stretch:112%] tracking-[-0.015em]",
@@ -109,6 +110,7 @@ export const HEADING_MARGINS = {
   small: "mb-1",
   base: "mb-2",
   medium: "mb-2",
+  person: "mb-0.5",
   panel: "mb-1.5",
   large: "mb-5",
   larger: "mb-5",
@@ -120,8 +122,8 @@ export const HEADING_MARGINS = {
 // Body copy scale. Base is the Figma 18px/25px body style. `lead` carries its
 // own tighter leading — large intro copy needs it or the lines drift apart.
 export const TEXT_SIZES = {
-  small: "text-[15px] leading-[1.5]",
-  smallPlus: "text-[16px] leading-[1.55]",
+  small: "text-[15px] leading-[1.6]", // .person p
+  smallPlus: "text-[16px] leading-[1.6]", // .chain p, .route p
   intro: "text-[17px] leading-[1.6]",
   base: "text-[18px] leading-[1.6]",
   large: "text-[19px] leading-normal lg:text-[21px]",

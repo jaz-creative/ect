@@ -134,7 +134,7 @@ const buildComponents = (footnoteIndex) => ({
   block: {
     normal: ({ children }) => {
       return (
-        <div className={"[&:not(:first-child)]:mt-4 text-brand-primary-dark"}>
+        <div className={"[&:not(:first-child)]:mt-4 [.portable-h2-wrap+&]:mt-3 text-brand-primary-dark"}>
           <P className={"portable-p "}>{children}</P>
         </div>
       );
@@ -148,7 +148,8 @@ const buildComponents = (footnoteIndex) => ({
     },
     h2: ({ children }) => {
       return (
-        <div className="[&:not(:first-child)]:mt-10">
+        // .prose h2: 48px above, 12px to the paragraph under it.
+        <div className="portable-h2-wrap [&:not(:first-child)]:mt-12">
           <H2 className="portable-h2">{children}</H2>
         </div>
       );
@@ -162,7 +163,7 @@ const buildComponents = (footnoteIndex) => ({
     },
     // A closing line in the heading face (.compare .verdict).
     statement: ({ children }) => (
-      <p className="mt-6 font-heading text-[clamp(24px,2.4vw,30px)] font-semibold leading-[1.15] tracking-[-0.015em] [font-stretch:112%]">
+      <p className="mt-6 font-heading text-[clamp(24px,2.4vw,30px)] font-semibold leading-[1.6] [font-stretch:112%]">
         {children}
       </p>
     ),
