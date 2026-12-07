@@ -50,6 +50,7 @@ export default {
         {type: 'fsDocuments'},
         {type: 'fsSharePrice'},
         {type: 'fsSubscribe'},
+        {type: 'fsDocumentArchive'},
         {type: 'fsForm'},
         {type: 'fsEmbed'}, // escape hatch — deliberately last
       ],

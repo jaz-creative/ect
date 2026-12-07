@@ -46,8 +46,9 @@ const PAGES = [
   ['esg', 'ESG'],
   ['legacy', 'Legacy technologies'],
   ['privacy', 'Privacy policy'],
+  ['investors/reports', 'Reports and documents'],
 ]
-const pageId = (slug) => `page-${slug}`
+const pageId = (slug) => `page-${slug.replace(/\//g, '-')}`
 
 const built = await innerPages(upload)
 const pages = PAGES.map(([slug, title]) => ({
@@ -130,6 +131,14 @@ const settings = {
   listings: ['ASX: ECT', 'OTCQB: ECTHF'],
   copyrightText: 'Environmental Clean Technologies Limited. ACN 009 120 405',
   legalLinks: [btn('Privacy policy', '/privacy', 'link')],
+  footerSignup: {
+    enabled: true,
+    heading: 'Get ASX announcements by email.',
+    text: "ECT's announcements and news, sent when they're released.",
+    fieldLabel: 'Email address',
+    buttonLabel: 'Subscribe',
+    note: [para('Every email has an unsubscribe link. See our ', ['privacy policy', '/privacy'], '.')],
+  },
   notFoundHeading: 'Page not found',
   notFoundText:
     "Sorry, we can't find that page. It may have moved when we updated the site. Try the home page, or look for ASX announcements on the Investors page.",

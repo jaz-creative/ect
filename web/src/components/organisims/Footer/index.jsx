@@ -2,10 +2,12 @@ import { Fragment } from "react";
 import SiteLogo from "@/components/atoms/Brand/SiteLogo";
 import { Href } from "@/components/ect/EctLink";
 import { toItem } from "@/components/ect/navItems";
+import SubscribeBlock from "@/components/organisims/Sections/Freestyle/SubscribeBlock";
 
-// ECT footer, from design/approved-build: brand blurb and listings, then one
-// column per Footer Navigation section, then the copyright line with the
-// legal and social links.
+// ECT footer, from design/approved-build: an optional email sign-up band
+// (Site Settings → Footer), the brand blurb and listings, then one column per
+// Footer Navigation section, then the copyright line with the legal and
+// social links.
 const SOCIAL_LABEL = {
   linkedin: "LinkedIn",
   x: "X",
@@ -17,6 +19,7 @@ const SOCIAL_LABEL = {
 
 const Footer = ({ data = {}, menu }) => {
   const columns = menu?.parent || [];
+  const signup = data.footerSignup;
   const baseLinks = [
     ...(data.legalLinks || [])
       .filter((l) => l.text)
@@ -32,6 +35,26 @@ const Footer = ({ data = {}, menu }) => {
   return (
     <footer className="site-foot">
       <div className="wrap">
+        {signup?.enabled && (
+          <div className="mb-14 grid items-end gap-6 border-b border-[#23394A] pb-12 md:grid-cols-[5fr_7fr] md:gap-12">
+            <div>
+              {signup.heading && (
+                <h2 className="m-0 font-heading text-[26px] leading-tight font-semibold text-white">
+                  {signup.heading}
+                </h2>
+              )}
+              {signup.text && <p className="mt-3 mb-0 max-w-[48ch]">{signup.text}</p>}
+            </div>
+            <SubscribeBlock
+              fieldLabel={signup.fieldLabel}
+              buttonLabel={signup.buttonLabel}
+              successMessage={signup.successMessage}
+              note={signup.note}
+              formId="footer-signup"
+              onDark
+            />
+          </div>
+        )}
         <div className="foot-grid">
           <div className="foot-brand">
             <SiteLogo className="foot-logo text-white" />

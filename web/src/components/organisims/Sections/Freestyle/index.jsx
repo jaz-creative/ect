@@ -39,6 +39,7 @@ import {
 } from "./blocks";
 import FormBlock from "./FormBlock";
 import SubscribeBlock from "./SubscribeBlock";
+import DocumentArchiveBlock from "./DocumentArchiveBlock";
 import {
   AnnouncementsBlock,
   DocumentsBlock,
@@ -74,6 +75,7 @@ const BLOCK_COMPONENTS = {
   fsDocuments: DocumentsBlock,
   fsSharePrice: SharePriceBlock,
   fsSubscribe: SubscribeBlock,
+  fsDocumentArchive: DocumentArchiveBlock,
 };
 
 // The accent rule over a block (.platform-line li). `!` because a divided

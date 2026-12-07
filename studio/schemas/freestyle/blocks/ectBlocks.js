@@ -1,5 +1,6 @@
 import {BiCalendarEvent, BiEnvelope, BiFile, BiGridAlt, BiLineChart, BiListUl, BiNews, BiPulse, BiTable} from 'react-icons/bi'
 import {blockBase, blockFieldsets, blockGroups} from '../blockBase'
+import {DOCUMENT_CATEGORIES} from '../../documents/investorDocument'
 
 // Freestyle blocks added for the ECT design (design/approved-build). Same
 // shape as the core blocks: Content tab first, then the shared Layout and
@@ -520,5 +521,49 @@ export const subscribeBlock = {
   preview: {
     select: {title: 'heading', button: 'buttonLabel'},
     prepare: ({title, button}) => ({title: title || button || 'Email sign-up', subtitle: 'Email sign-up'}),
+  },
+}
+
+// The reports archive: every Investor document in the chosen categories,
+// grouped by category and then year, newest first. The documents themselves
+// are added under Investor documents in the Studio menu, not here.
+export const documentArchiveBlock = {
+  name: 'fsDocumentArchive',
+  title: 'Document archive',
+  type: 'object',
+  icon: BiFile,
+  description: 'Lists Investor documents by category and year.',
+  groups: blockGroups,
+  fieldsets: blockFieldsets,
+  fields: [
+    {
+      name: 'categories',
+      title: 'Categories',
+      description: 'Which categories to show, in this order. Each gets its own heading and a link target (e.g. /investors/reports#annual).',
+      type: 'array',
+      group: 'content',
+      of: [{type: 'string'}],
+      options: {list: DOCUMENT_CATEGORIES},
+      validation: (Rule) => Rule.required().min(1).unique(),
+    },
+    {
+      name: 'openYears',
+      title: 'Years open by default',
+      description: 'The most recent years show their documents straight away; older years are folded up until clicked.',
+      type: 'number',
+      group: 'content',
+      initialValue: 2,
+      validation: (Rule) => Rule.min(0).max(10).integer(),
+    },
+    ...blockBase(),
+  ],
+  preview: {
+    select: {categories: 'categories'},
+    prepare: ({categories}) => ({
+      title: 'Document archive',
+      subtitle: (categories || [])
+        .map((v) => DOCUMENT_CATEGORIES.find((c) => c.value === v)?.title || v)
+        .join(', '),
+    }),
   },
 }

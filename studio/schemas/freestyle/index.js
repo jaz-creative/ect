@@ -20,6 +20,7 @@ import {
   documentsBlock,
   sharePriceBlock,
   subscribeBlock,
+  documentArchiveBlock,
 } from './blocks/ectBlocks'
 import freestyleSection from './freestyleSection'
 import freestylePattern from './freestylePattern'
@@ -52,6 +53,7 @@ export const freestyleTypes = [
   documentsBlock,
   sharePriceBlock,
   subscribeBlock,
+  documentArchiveBlock,
   freestyleSection,
   freestylePattern,
   freestylePatternRef,

@@ -12,6 +12,12 @@ const posts = JSON.parse(
   readFileSync(new URL("./wp-posts.json", import.meta.url), "utf8"),
 );
 
+// Old PDF addresses → the same document's new home (its WebLink copy or the
+// file now in Sanity). Written by studio/scripts/seedDocuments.mjs.
+const uploads = JSON.parse(
+  readFileSync(new URL("./wp-uploads.json", import.meta.url), "utf8"),
+);
+
 const ANNOUNCEMENTS = "/investors#announcements";
 
 // [old path, new path]. Next matches with and without the trailing slash.
@@ -34,8 +40,7 @@ const pages = [
   // Investors
   ["/investors/asx-announcements", ANNOUNCEMENTS],
   ["/investors/newswire", ANNOUNCEMENTS],
-  ["/investors/reports", "/investors"],
-  ["/investors/presentations", "/investors"],
+  ["/investors/presentations", "/investors/reports#presentation"],
   ["/investors/research", "/investors"],
   ["/investors/registry", "/investors"],
   ["/investors/shareholders", "/investors"],
@@ -83,5 +88,6 @@ const pages = [
 
 export const wordpressRedirects = [
   ...pages,
+  ...Object.entries(uploads),
   ...posts.map((slug) => [`/${slug}`, ANNOUNCEMENTS]),
 ].map(([source, destination]) => ({ source, destination, permanent: true }));

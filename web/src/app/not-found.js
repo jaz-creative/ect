@@ -17,11 +17,9 @@ export default async function NotFound() {
     : [{ _key: "home", text: "Go to the home page", slug: "/" }];
 
   return (
-    // The site header is fixed and transparent over each page's opening
-    // photograph. This page has no photograph, so it clears the header's own
-    // height instead, or the heading would sit under the navigation.
-    <div className="flex min-h-[70vh] items-center px-4 pt-32 pb-16 lg:pt-[245px]">
-      <div className="mx-auto w-full max-w-[1200px]">
+    // Same content width and side padding as a Freestyle section.
+    <div className="flex min-h-[60vh] items-center px-[var(--pad)] pt-24 pb-20">
+      <div className="mx-auto w-full max-w-site">
         <p className="mb-3 font-heading text-[14px] font-semibold tracking-[0.12em] text-brand-accent uppercase">
           Error 404
         </p>

@@ -62,7 +62,7 @@ const hook = {
     // pattern->, assets via asset->altText/metadata). The site only refetches
     // on this webhook, so a type missing here never updates on the site.
     filter:
-      '_type in ["home","settings","navigation","page","team","freestylePattern","sanity.imageAsset","sanity.fileAsset"]',
+      '_type in ["home","settings","navigation","page","investorDocument","freestylePattern","sanity.imageAsset","sanity.fileAsset"]',
     // Load-bearing. The route reads these fields, and Sanity sends the WHOLE
     // document without a projection. `oldSlug` lets a renamed page's previous
     // URL drop out of the cache; `_id` finds who references a pattern/asset.

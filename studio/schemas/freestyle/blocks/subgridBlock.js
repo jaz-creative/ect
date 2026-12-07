@@ -24,6 +24,7 @@ export const SUBGRID_BLOCK_TYPES = [
   {type: 'fsDocuments'},
   {type: 'fsSharePrice'},
   {type: 'fsSubscribe'},
+  {type: 'fsDocumentArchive'},
   {type: 'fsEmbed'},
 ]
 

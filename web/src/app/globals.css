@@ -475,3 +475,11 @@ html:has(.fs-reveal) {
     scroll-behavior: auto;
   }
 }
+
+/* FadeInUpInView: no movement for visitors who ask for reduced motion. */
+@media (prefers-reduced-motion: reduce) {
+  .fade-in-up {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

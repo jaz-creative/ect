@@ -36,8 +36,12 @@ const SubscribeBlock = ({
   successMessage,
   note,
   onDark,
+  formId,
 }) => {
-  const id = useId();
+  // The footer passes a fixed id: a generated one came out different on the
+  // server and in the browser there (a hydration mismatch).
+  const generated = useId();
+  const id = formId || generated;
   const [email, setEmail] = useState("");
   const [state, setState] = useState({ status: "idle", message: "" });
   const Tag = headingLevel === "h2" ? "h2" : "h3";
@@ -151,7 +155,7 @@ const SubscribeBlock = ({
       )}
 
       {Array.isArray(note) && note.length > 0 && (
-        <div className={cn("small mt-3 [&_p]:m-0 [&_p]:!text-[14px]", onDark ? "[&_p]:!text-white/70" : "[&_p]:!text-brand-grey")}>
+        <div className={cn("small mt-3 [&_p]:m-0 [&_p]:!text-[14px]", onDark ? "[&_a]:!text-white [&_p]:!text-white/70" : "[&_p]:!text-brand-grey")}>
           <PortableContent value={note} />
         </div>
       )}

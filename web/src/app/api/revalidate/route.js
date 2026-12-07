@@ -6,7 +6,7 @@ import { client } from "@/lib/sanity";
 export const runtime = "edge";
 
 // Types whose fetches are tagged with the type name itself.
-const TYPE_TAGS = ["home", "settings", "navigation"];
+const TYPE_TAGS = ["home", "settings", "navigation", "investorDocument"];
 
 // Tags of the cached documents that reference `id`. Patterns are followed one
 // more level, since an asset can sit inside a pattern that sits inside a page.

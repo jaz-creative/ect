@@ -86,6 +86,29 @@ export default {
       description: 'Small links on the copyright line, e.g. Privacy policy. Social links are added after these.',
     },
 
+    {
+      name: 'footerSignup',
+      title: 'Email sign-up band',
+      description: 'A band across the top of the footer that adds people to the Mailchimp list for ASX announcements.',
+      type: 'object',
+      group: 'footer',
+      options: {collapsible: true, collapsed: false},
+      fields: [
+        {name: 'enabled', title: 'Show it', type: 'boolean', initialValue: true},
+        {name: 'heading', title: 'Heading', type: 'string'},
+        {name: 'text', title: 'Text', type: 'text', rows: 2},
+        {name: 'fieldLabel', title: 'Field label', type: 'string', initialValue: 'Email address'},
+        {name: 'buttonLabel', title: 'Button', type: 'string', initialValue: 'Subscribe'},
+        {
+          name: 'successMessage',
+          title: 'Message after signing up',
+          type: 'string',
+          description: 'Leave empty for the default: "Thanks, you\'re on the list."',
+        },
+        {name: 'note', title: 'Small print', type: 'content'},
+      ],
+    },
+
     // Social Media
     {
       name: 'socialMedia',

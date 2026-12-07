@@ -1,6 +1,7 @@
 // The ECT inner pages, built from Freestyle sections to match
 // design/approved-build/<page>.html band for band. Copy is the design's,
 // word for word.
+import {readFileSync} from 'node:fs'
 import {
   DESIGN,
   GOVERNANCE,
@@ -14,6 +15,7 @@ import {
   imageRef,
   intro,
   keyed,
+  ref,
   layout,
   note,
   noteBody,
@@ -135,6 +137,11 @@ export async function innerPages(upload) {
       ['Disciplinary Action Procedure', '220919-policy-disciplinary-action-procedure.pdf'],
     ].map(async ([title, name]) => ({_type: 'fsDocument', title, file: fileRef(await gov(name))})),
   )
+  // Uploaded by scripts/seedDocuments.mjs (it also redirects the old address).
+  const govAssets = JSON.parse(readFileSync(new URL('./governance-assets.json', import.meta.url), 'utf8'))
+  for (const [title, assetId] of Object.entries(govAssets)) {
+    governance.push({_type: 'fsDocument', title, file: {_type: 'file', asset: ref(assetId)}})
+  }
 
   const media16x9 = (asset, alt, caption, extra = {}) => ({
     _type: 'fsMedia',
@@ -771,10 +778,11 @@ export async function innerPages(upload) {
                 heading: 'Reports',
                 items: keyed(
                   [
-                    ['Annual report 2026', `${WEBLINK}61341368`],
-                    ['Half-year report, December 2025', `${WEBLINK}61314205`],
-                    ['Quarterly report, September 2026', `${WEBLINK}61352626`],
-                    ['Investor presentation, October 2026', `${WEBLINK}61348247`],
+                    ['Annual reports', '/investors/reports#annual'],
+                    ['Half-year reports', '/investors/reports#halfYear'],
+                    ['Quarterly reports', '/investors/reports#quarterly'],
+                    ['Presentations', '/investors/reports#presentation'],
+                    ['ESG and climate reports', '/investors/reports#esg'],
                   ].map(([title, href]) => ({_type: 'fsDocument', title, href})),
                 ),
               },
@@ -787,6 +795,7 @@ export async function innerPages(upload) {
                   [
                     ['2026 Annual General Meeting: Notice of Meeting', `${WEBLINK}61352723`],
                     ['2026 Annual General Meeting: results', `${WEBLINK}61358014`],
+                    ['Past meetings and results', '/investors/reports#meeting'],
                   ].map(([title, href]) => ({_type: 'fsDocument', title, href})),
                 ),
               },
@@ -933,7 +942,7 @@ export async function innerPages(upload) {
             [
               ['Board', 'An Executive Chair and three non-executive directors, supported by an advisory board.', {link: btn('Board and advisory board', '/about', 'link')}],
               ['Policies', "ECT's Corporate Governance Statement, board and committee charters, and policies including continuous disclosure, securities trading, code of conduct and whistleblower protection.", {link: btn('Corporate governance', '/investors#governance', 'link')}],
-              ['Reporting', 'ECT reports to shareholders through its ASX announcements, quarterly activities reports and annual report. Earlier ESG and climate reports from FY22 remain available in the reports archive.'],
+              ['Reporting', 'ECT reports to shareholders through its ASX announcements, quarterly activities reports and annual report. Earlier ESG and climate reports from FY22 remain available in the reports archive.', {link: btn('Reports archive', '/investors/reports#esg', 'link')}],
             ],
             {valueSize: 'word'},
           ),
@@ -966,6 +975,24 @@ export async function innerPages(upload) {
           ),
           note(["ECT's current focus is the ", ['flash Joule heating platform', '/platform'], '.']),
         ]),
+      ],
+    },
+
+    // ---------------------------------------------------------------- Reports
+    'investors/reports': {
+      seo: {
+        title: 'Reports and documents',
+        description:
+          "Environmental Clean Technologies' annual, half-year and quarterly reports, presentations, meeting papers and ESG reports, back to 2006.",
+      },
+      sections: [
+        pageHead({
+          crumb: 'Investors',
+          title: 'Reports and documents.',
+          lede: "ECT's annual, half-year and quarterly reports, presentations, meeting papers and ESG reports. Every ASX announcement is on the Investors page.",
+          buttons: [btn('All ASX announcements', '/investors#announcements', 'outlinePrimary')],
+        }),
+        section('Archive', [{_type: 'fsDocumentArchive', categories: ['annual', 'halfYear', 'quarterly', 'presentation', 'meeting', 'esg'], openYears: 2}]),
       ],
     },
 

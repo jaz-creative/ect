@@ -3,6 +3,7 @@ import home from '../schemas/documents/home'
 import navigation from '../schemas/documents/navigation'
 import page from '../schemas/documents/page'
 import settings from '../schemas/documents/settings'
+import investorDocument from '../schemas/documents/investorDocument'
 
 // Objects
 import appImage from '../schemas/objects/appImage'
@@ -22,6 +23,7 @@ export const schemaTypes = [
   page,
   settings,
   navigation,
+  investorDocument,
 
   // Objects
   navigationSection,
