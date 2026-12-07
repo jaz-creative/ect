@@ -1,8 +1,11 @@
 import { wordpressRedirects } from "./redirects/wordpress.mjs";
 
-// Same rule as src/lib/site.js: only the production deploy may be indexed.
+// Same rule as src/lib/site.js: only production on the real domain may be
+// indexed, so the pre-launch *.vercel.app deploy (staging) is noindex.
+const SITE_HOST = new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://ectltd.com.au").host;
 const INDEXABLE = process.env.VERCEL_ENV
-  ? process.env.VERCEL_ENV === "production"
+  ? process.env.VERCEL_ENV === "production" &&
+    process.env.VERCEL_PROJECT_PRODUCTION_URL === SITE_HOST
   : process.env.SITE_INDEXABLE === "true";
 
 const securityHeaders = [
