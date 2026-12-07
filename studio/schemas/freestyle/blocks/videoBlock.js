@@ -33,7 +33,7 @@ export default {
       name: 'poster',
       title: 'Poster image',
       description:
-        'Shown in place of the video until it is played. With no Video URL yet, the poster still renders — so the section can be laid out before the video is ready.',
+        'Shown in place of the video until it is played. With no Video URL yet, the poster still shows, so the section can be laid out before the video is ready.',
       type: 'appImage',
       group: 'content',
     },

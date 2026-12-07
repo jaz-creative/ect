@@ -23,7 +23,7 @@ export default {
       name: 'cardLayout',
       title: 'Card style',
       description:
-        '"Inline badge" is the capability-list card: a small tick or icon at the left with the heading beside it. "Ruled" is the icon-feature treatment — icon above an accent rule, copy beneath. "Pill" is a compact tinted row; it takes its colour from the Badge colour and ignores the block background.',
+        '"Inline badge" is the capability-list card: a small tick or icon at the left with the heading beside it. "Ruled" is the icon-feature treatment: icon above an accent rule, copy beneath. "Pill" is a compact tinted row; it takes its colour from the Badge colour and ignores the block background.',
       type: 'string',
       group: 'content',
       options: {list: CARD_LAYOUT_OPTIONS, layout: 'radio', direction: 'horizontal'},
@@ -77,7 +77,7 @@ export default {
       title: 'Heading',
       type: 'string',
       group: 'content',
-      description: 'Wrap words in *asterisks* to colour just those words — accent colour is in the Style tab.',
+      description: 'Wrap words in *asterisks* to colour just those words. The accent colour is in the Style tab.',
     },
     {name: 'body', title: 'Body', type: 'content', group: 'content'},
     {name: 'button', title: 'Link button', type: 'button', group: 'content'},

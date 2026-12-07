@@ -28,7 +28,7 @@ export default {
       title: 'Heading',
       type: 'string',
       group: 'content',
-      description: 'Wrap words in *asterisks* to colour just those words — accent colour is in the Style tab.',
+      description: 'Wrap words in *asterisks* to colour just those words. The accent colour is in the Style tab.',
     },
     taglineField,
     {name: 'body', title: 'Body', type: 'content', group: 'content'},

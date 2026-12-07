@@ -25,7 +25,10 @@ const longDate = (iso) =>
       })
     : "";
 
+// WebLink can send a date toIso can't parse (null): show nothing rather than
+// "1 Jan 1970".
 const shortDate = (iso) =>
+  iso &&
   new Date(iso).toLocaleDateString("en-AU", {
     day: "numeric",
     month: "short",
@@ -359,9 +362,9 @@ export const AnnouncementsBlock = async ({
       )}
       {items.length > 0 ? (
         <ul className="ann">
-          {items.map((a) => (
-            <li key={a.sendGuid}>
-              <time dateTime={a.date}>{shortDate(a.date)}</time>
+          {items.map((a, i) => (
+            <li key={`${a.sendGuid}-${i}`}>
+              <time dateTime={a.date || undefined}>{shortDate(a.date)}</time>
               <span className="t">{a.headline}</span>
               {a.localPath && (
                 <a href={a.localPath} target="_blank" rel="noopener noreferrer">

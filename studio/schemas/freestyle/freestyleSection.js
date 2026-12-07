@@ -22,7 +22,7 @@ export default {
     {
       name: 'label',
       title: 'Section name',
-      description: 'Internal only — keeps the page list readable. Not shown on the site.',
+      description: 'Internal only: keeps the page list readable. Not shown on the site.',
       type: 'string',
       group: 'content',
     },

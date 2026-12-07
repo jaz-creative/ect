@@ -130,6 +130,13 @@ const settings = {
   listings: ['ASX: ECT', 'OTCQB: ECTHF'],
   copyrightText: 'Environmental Clean Technologies Limited. ACN 009 120 405',
   legalLinks: [btn('Privacy policy', '/privacy', 'link')],
+  notFoundHeading: 'Page not found',
+  notFoundText:
+    "Sorry, we can't find that page. It may have moved when we updated the site. Try the home page, or look for ASX announcements on the Investors page.",
+  notFoundButtons: keyed([
+    btn('Go to the home page', '/', 'primary'),
+    btn('Investors', '/investors', 'outlinePrimary'),
+  ]),
   socialMedia: keyed([
     {platform: 'linkedin', url: 'https://www.linkedin.com/company/environmental-clean-technologies-limited'},
     {platform: 'x', url: 'https://x.com/ectltd'},

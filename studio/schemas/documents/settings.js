@@ -10,6 +10,7 @@ export default {
     {name: 'navigation', title: 'Navigation'},
     {name: 'footer', title: 'Footer'},
     {name: 'social', title: 'Social Media'},
+    {name: 'notFound', title: 'Page not found'},
   ],
   fields: [
     {
@@ -123,6 +124,31 @@ export default {
           },
         },
       ],
+    },
+
+    // Page not found (404)
+    {
+      name: 'notFoundHeading',
+      title: 'Heading',
+      type: 'string',
+      group: 'notFound',
+      description: 'Shown when someone follows a broken or out-of-date link.',
+      initialValue: 'Page not found',
+    },
+    {
+      name: 'notFoundText',
+      title: 'Text',
+      type: 'text',
+      rows: 3,
+      group: 'notFound',
+    },
+    {
+      name: 'notFoundButtons',
+      title: 'Buttons',
+      type: 'array',
+      of: [{type: 'button'}],
+      group: 'notFound',
+      validation: (Rule) => Rule.max(3),
     },
   ],
   preview: {

@@ -183,24 +183,31 @@ const buildComponents = (footnoteIndex) => ({
   },
   types: {
     image: ({ value }) => {
+      // "Dimensions" is optional in the Studio: with a height the image fills
+      // a box of that height, without one it shows at its natural ratio.
+      const height = value?.dimensions?.height;
       return (
-        <div className="my-8">
-          <div
-            className={`relative`}
-            style={{
-              height: value.dimensions.height,
-            }}
-          >
+        <figure className="my-8">
+          {height ? (
+            <div className="relative" style={{ height }}>
+              <SanityImage
+                image={value}
+                fill
+                sizes="(min-width: 1024px) 800px, 100vw"
+                className="object-cover"
+              />
+            </div>
+          ) : (
             <SanityImage
               image={value}
-              options={{ layout: "fill" }}
-              style={{ className: "object-cover" }}
+              sizes="(min-width: 1024px) 800px, 100vw"
+              className="h-auto w-full"
             />
-          </div>
-          <p className="block text-center" as="caption">
-            {value.caption}
-          </p>
-        </div>
+          )}
+          {value?.caption && (
+            <figcaption className="mt-2 block text-center">{value.caption}</figcaption>
+          )}
+        </figure>
       );
     },
 

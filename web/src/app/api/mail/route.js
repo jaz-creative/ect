@@ -1,145 +1,106 @@
 import { Resend } from "resend";
 import { NextResponse } from "next/server";
 
-export const runtime = "edge";
+// Enquiry form (the Freestyle form block) → an email to ECT via Resend.
+// submitForm.js treats any non-2xx as a failure, so every reply carries a real
+// HTTP status. Specifics go to the server log, never to the browser.
+const reply = (status, message) =>
+  NextResponse.json({ status, message }, { status });
 
-// eslint-disable-next-line import/no-anonymous-default-export
+const LIMITS = { name: 200, email: 254, phone: 50, message: 5000 };
+
+// Everything a visitor types goes into the email's HTML, so it is escaped.
+const escapeHtml = (value) =>
+  String(value)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+
+const field = (form, name) =>
+  typeof form?.[name] === "string" ? form[name].trim().slice(0, LIMITS[name]) : "";
+
 export async function POST(request) {
-  const req = await request.json();
-  const { recaptcha_response } = req;
-
-  if (request.method !== "POST") {
-    console.error("Must be a POST request");
-    return NextResponse.json({
-      message: "Must be a POST request",
-      status: 401,
-    });
-  }
-
-  if (!req.form)
-    return NextResponse.json({ message: "No form data", status: 401 });
-
-  if (!recaptcha_response)
-    return NextResponse.json({ message: "No recaptcha response", status: 401 });
-  // Verify reCAPTCHA
-  const secretKey = process.env.RECAPTCHA_SECRETKEY;
+  let body;
   try {
-    const recaptchaResponse = await fetch(
-      "https://www.google.com/recaptcha/api/siteverify",
-      {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/x-www-form-urlencoded",
-        },
-        body: new URLSearchParams({
-          secret: secretKey,
-          response: recaptcha_response,
-        }),
-      },
-    );
-
-    const recaptchaData = await recaptchaResponse.json();
-
-    if (!recaptchaData.success || recaptchaData.score <= 0.5) {
-      return NextResponse.json({
-        error: "reCAPTCHA validation failed",
-        status: 400,
-      });
-    }
-  } catch (error) {
-    return NextResponse.json({
-      error: "Error validating reCAPTCHA",
-      status: 500,
-    });
+    body = await request.json();
+  } catch {
+    return reply(400, "Invalid request");
   }
 
-  // RESEND_API_KEY, not RESEND_API: the shorter name was never set anywhere,
-  // so Resend was being constructed with undefined and every enquiry would
-  // have failed once reCAPTCHA was configured and submissions got this far.
+  const form = body?.form;
+  const name = field(form, "name");
+  const email = field(form, "email");
+  const phone = field(form, "phone");
+  const message = field(form, "message");
+  if (!name || !message || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    return reply(400, "Missing or invalid fields");
+  }
+
+  // Fails closed: a deploy without the secret turns enquiries away rather
+  // than letting bots through.
+  const secret = process.env.RECAPTCHA_SECRETKEY;
+  const token = body?.recaptcha_response;
+  if (!secret) {
+    console.error("[mail] missing RECAPTCHA_SECRETKEY");
+    return reply(500, "Unavailable");
+  }
+  if (typeof token !== "string" || !token) return reply(400, "Invalid request");
+  try {
+    const verify = await fetch("https://www.google.com/recaptcha/api/siteverify", {
+      method: "POST",
+      body: new URLSearchParams({ secret, response: token }),
+    }).then((r) => r.json());
+    // submitForm.js requests the token with action "submit".
+    if (!verify.success || verify.action !== "submit" || verify.score <= 0.5) {
+      console.warn("[mail] reCAPTCHA rejected:", verify);
+      return reply(400, "Invalid request");
+    }
+  } catch (err) {
+    console.error("[mail] reCAPTCHA check failed", err);
+    return reply(502, "Unavailable");
+  }
+
+  if (!process.env.RESEND_API_KEY) {
+    console.error("[mail] missing RESEND_API_KEY");
+    return reply(500, "Unavailable");
+  }
   const resend = new Resend(process.env.RESEND_API_KEY);
 
-  const fileData = req.form.file_485
-    ? req.form.file_485.split(";base64,").pop()
-    : null;
+  const colour = "#295569";
+  const row = (label, value) => `
+          <div style="font-weight: bold; color: ${colour};">${label}</div>
+          <div style="margin-bottom: 10px; color: #000;">${value}</div>`;
 
-  let attachments = [];
-  if (fileData) {
-    // Assuming req.form.file_485 is your base64-encoded file data
-    attachments.push({
-      filename: "attachment.pdf", // Make sure to adjust this based on actual file name if possible
-      content: fileData, // Directly use the base64 string
-    });
-  }
-
-  const emailDetails = {
-    to: [process.env.CONTACT_EMAIL || "info@ectltd.com.au"],
-    from: "ECT Website <relay@jaz.com.au>",
-    mainColor: "#007fb3",
-  };
-
-  let subject = `${req.form.name} has sent a message from your website.`;
-  let htmlContent = `
-      <div style="max-width: 600px; margin: 20px auto; background-color: #ffffff; padding: 20px; border-radius: 5px; box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);">
-        <div style="background-color: ${
-          emailDetails.mainColor
-        }; color: #ffffff; padding: 10px; text-align: center; border-radius: 5px 5px 0 0;">
-          <h2>New Contact Submission</h2>
+  const html = `
+      <div style="max-width: 600px; margin: 20px auto; background-color: #ffffff; padding: 20px; border-radius: 5px;">
+        <div style="background-color: ${colour}; color: #ffffff; padding: 10px; text-align: center; border-radius: 5px 5px 0 0;">
+          <h2>New website enquiry</h2>
         </div>
-        <div style="margin-top: 20px;">
-          <div style="font-weight: bold; color: ${
-            emailDetails.mainColor
-          };">Name:</div>
-          <div style="margin-bottom: 10px; color: #000;">${req.form.name}</div>
-
-          <div style="font-weight: bold; color: ${
-            emailDetails.mainColor
-          };">Email:</div>
-          <div style="margin-bottom: 10px; color: #000;">${req.form.email}</div>
-
-          <div style="font-weight: bold; color: ${
-            emailDetails.mainColor
-          };">Phone:</div>
-          <div style="margin-bottom: 10px; color: #000;">${
-            req.form.phone || "Not provided"
-          }</div>
-
-          <div style="background-color: #E5EDEE; padding: 10px; border-radius: 5px; margin-top: 20px;">
-            <h3 style="color: ${
-              emailDetails.mainColor
-            }; margin-top: 0;">Message</h3>
-            <div style="margin-bottom: 10px; color: #000;">${
-              req.form.message
-            }</div>
+        <div style="margin-top: 20px;">${row("Name", escapeHtml(name))}${row("Email", escapeHtml(email))}${row("Phone", phone ? escapeHtml(phone) : "Not provided")}
+          <div style="background-color: #f6f8f9; padding: 10px; border-radius: 5px; margin-top: 20px;">
+            <h3 style="color: ${colour}; margin-top: 0;">Message</h3>
+            <div style="margin-bottom: 10px; color: #000; white-space: pre-wrap;">${escapeHtml(message)}</div>
           </div>
         </div>
-      </div>
-    `;
+      </div>`;
 
-  const msg = {
-    to: emailDetails.to,
-    from: emailDetails.from,
-    subject: subject,
-    html: htmlContent,
-    attachments: attachments,
-  };
-
-  // send email via Resend
   try {
     // Resend reports failures (bad key, unverified sender) in `error` rather
     // than throwing, so without this check a lost enquiry looked like a sent one.
-    const { data, error } = await resend.emails.send(msg);
+    const { error } = await resend.emails.send({
+      to: [process.env.CONTACT_EMAIL || "info@ectltd.com.au"],
+      from: "ECT Website <relay@jaz.com.au>",
+      replyTo: email,
+      // No line breaks in a header value.
+      subject: `${name.replace(/[\r\n]+/g, " ")} sent an enquiry from the website`,
+      html,
+    });
     if (error) throw error;
-    console.log("Email sent successfully", data);
-    return NextResponse.json({
-      message: "Message sent successfully",
-      status: 200,
-    });
+    return reply(200, "Message sent");
   } catch (err) {
-    console.error("Error sending email", err);
-    return NextResponse.json({
-      error: "Error sending email",
-      errorData: err,
-      status: 500,
-    });
+    console.error("[mail] Resend error", err);
+    return reply(502, "Unavailable");
   }
 }

@@ -18,7 +18,7 @@ export default {
     {
       name: 'note',
       title: 'Where is this used?',
-      description: 'Optional note for editors, e.g. "Email alerts band — used on all investor pages".',
+      description: 'Optional note for editors, e.g. "Email alerts band, used on all investor pages".',
       type: 'string',
     },
     {
@@ -31,7 +31,7 @@ export default {
     select: {title: 'title', subtitle: 'note'},
     prepare: ({title, subtitle}) => ({
       title,
-      subtitle: subtitle || 'Shared pattern — edits apply everywhere it is used',
+      subtitle: subtitle || 'Shared pattern: edits apply everywhere it is used',
     }),
   },
 }

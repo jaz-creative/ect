@@ -67,7 +67,7 @@ export const blockLayoutFields = [
     name: 'bleed',
     title: 'Bleed (escape the container)',
     description:
-      'Stretch this block past the section content width to the browser edge. "Both edges" suits single-column banners; "Left/Right edge only" lets an image bleed out one side while the other column stays aligned — use it on the block that touches that edge.',
+      'Stretch this block past the section content width to the browser edge. "Both edges" suits single-column banners; "Left/Right edge only" lets an image bleed out one side while the other column stays aligned. Use it on the block that touches that edge.',
     type: 'string',
     group: 'layout',
     fieldset: 'advanced',
@@ -78,7 +78,7 @@ export const blockLayoutFields = [
     name: 'alignSelf',
     title: 'Vertical position in the row',
     description:
-      'Override the section’s vertical alignment for just this block — e.g. centre a boxed stat against taller neighbours.',
+      'Override the section’s vertical alignment for just this block, e.g. centre a boxed stat against taller neighbours.',
     type: 'string',
     group: 'layout',
     options: {list: SELF_ALIGN_OPTIONS, layout: 'radio', direction: 'horizontal'},
@@ -164,7 +164,7 @@ export const blockStyleFields = [
   {
     name: 'borderColor',
     title: 'Border',
-    description: 'A border also turns the block into a card — with or without a background.',
+    description: 'A border also turns the block into a card, with or without a background.',
     type: 'string',
     group: 'style',
     options: {list: BORDER_COLOR_OPTIONS},
@@ -324,7 +324,7 @@ export const headingScaleFields = [
     name: 'headingLevel',
     title: 'Heading level',
     description:
-      'Use "Section heading" for the main heading of a section — it keeps the page readable for screen readers and search engines. Size is set separately above.',
+      'Use "Section heading" for the main heading of a section: it keeps the page readable for screen readers and search engines. Size is set separately above.',
     type: 'string',
     group: 'style',
     fieldset: 'advanced',

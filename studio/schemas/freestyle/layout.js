@@ -20,7 +20,7 @@ export default {
       name: 'customTracks',
       title: 'Custom column widths',
       description:
-        'Width of each column in twelfths of the row — they must add up to 12. e.g. 8 + 4 = a wide left column, 3 + 6 + 3 = a wide centre.',
+        'Width of each column in twelfths of the row; they must add up to 12. e.g. 8 + 4 = a wide left column, 3 + 6 + 3 = a wide centre.',
       type: 'array',
       of: [{type: 'number'}],
       hidden: ({parent}) => parent?.preset !== 'custom',

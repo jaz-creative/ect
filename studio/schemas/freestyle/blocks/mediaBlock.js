@@ -30,7 +30,7 @@ export default {
       name: 'overlayImage',
       title: 'Logo over the image',
       description:
-        'Centred over the image — use a reversed (white) logo with a dark tint below, or a full-colour one with a light tint.',
+        'Centred over the image. Use a reversed (white) logo with a dark tint below, or a full-colour one with a light tint.',
       type: 'appImage',
       group: 'content',
     },
@@ -56,7 +56,7 @@ export default {
       name: 'aspect',
       title: 'Shape',
       description:
-        'Crops the image to a fixed shape that scales with the column — use it to keep a row of images even. A fixed Height below overrides this.',
+        'Crops the image to a fixed shape that scales with the column. Use it to keep a row of images even. A fixed Height below overrides this.',
       type: 'string',
       group: 'layout',
       options: {list: MEDIA_ASPECT_OPTIONS, layout: 'radio', direction: 'horizontal'},

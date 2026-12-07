@@ -50,7 +50,7 @@ export default {
       name: 'watermark',
       title: 'Watermark image',
       description:
-        'Optional decoration, blended into the bottom-left of the row’s card. Needs a card background to sit on. Keep it low-contrast — text sits over it.',
+        'Optional decoration, blended into the bottom-left of the row’s card. Needs a card background to sit on. Keep it low-contrast: text sits over it.',
       type: 'appImage',
       group: 'style',
       fieldset: 'advanced',

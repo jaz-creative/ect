@@ -21,7 +21,7 @@ export default {
       name: 'code',
       title: 'HTML',
       description:
-        'For third-party embeds and one-offs. Rendered as-is on the page — check it on a preview before publishing.',
+        'For third-party embeds and one-offs. Rendered as-is on the page, so check it on a preview before publishing.',
       type: 'text',
       rows: 10,
       group: 'content',

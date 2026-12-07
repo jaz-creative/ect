@@ -19,7 +19,7 @@ export default {
     select: {title: 'pattern.title'},
     prepare: ({title}) => ({
       title: `↻ ${title || 'Choose a pattern'}`,
-      subtitle: 'Shared pattern — editing it changes every page that uses it',
+      subtitle: 'Shared pattern: editing it changes every page that uses it',
     }),
   },
 }

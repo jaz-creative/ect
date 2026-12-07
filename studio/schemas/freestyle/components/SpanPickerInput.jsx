@@ -36,7 +36,7 @@ const SpanPickerInput = (props) => {
   if (columns <= 1) {
     return (
       <span style={{fontSize: 12, opacity: 0.7}}>
-        This row is single-column, so the block always fills it — width doesn’t apply. Change the
+        This row is single-column, so the block always fills it, so width doesn’t apply. Change the
         columns in the section’s Layout tab to use spanning.
       </span>
     )

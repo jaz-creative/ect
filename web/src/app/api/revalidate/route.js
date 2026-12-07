@@ -1,17 +1,17 @@
 import { revalidateTag } from "next/cache";
 import { NextResponse } from "next/server";
 import { parseBody } from "next-sanity/webhook";
-import { previewClient } from "@/lib/sanity";
+import { client } from "@/lib/sanity";
 
 export const runtime = "edge";
 
 // Types whose fetches are tagged with the type name itself.
-const TYPE_TAGS = ["home", "settings", "navigation", "team"];
+const TYPE_TAGS = ["home", "settings", "navigation"];
 
 // Tags of the cached documents that reference `id`. Patterns are followed one
 // more level, since an asset can sit inside a pattern that sits inside a page.
 async function referrerTags(id, depth = 0) {
-  const referrers = await previewClient.fetch(
+  const referrers = await client.fetch(
     `*[references($id)]{_id, _type, "slug": slug.current}`,
     { id },
     { cache: "no-store" },
@@ -33,17 +33,13 @@ export async function POST(req) {
       req,
       process.env.SANITY_WEBHOOK_SECRET,
     );
-    console.log("body", body);
 
     if (!isValidSignature) {
-      const message = "Invalid signature";
-      return new Response(JSON.stringify({ message, isValidSignature, body }), {
-        status: 401,
-      });
+      return NextResponse.json({ message: "Invalid signature" }, { status: 401 });
     }
 
     if (!body?._type) {
-      return new Response(JSON.stringify(body), { status: 400 });
+      return NextResponse.json({ message: "Missing _type" }, { status: 400 });
     }
 
     const tags = new Set();
@@ -66,17 +62,9 @@ export async function POST(req) {
     for (const tag of tags) revalidateTag(tag, { expire: 0 });
     console.log(`Revalidated ${[...tags].join(", ")} after ${body._type} change`);
 
-    return NextResponse.json({
-      status: 200,
-      revalidated: true,
-      now: Date.now(),
-      body,
-    });
+    return NextResponse.json({ revalidated: [...tags], now: Date.now() });
   } catch (err) {
     console.error(err);
-    return new Response("Error", {
-      status: 500,
-      statusText: err instanceof Error ? err.message : "Unknown error",
-    });
+    return NextResponse.json({ message: "Error" }, { status: 500 });
   }
 }

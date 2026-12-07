@@ -1,66 +1,39 @@
 import InnerPage from "@/components/templates/InnerPage";
 import { getQueryFromSlug } from "@/lib/getQueryFromSlug";
-import { sanityFetch, urlFor } from "@/lib/sanity";
+import { sanityFetch } from "@/lib/sanity";
+import { pageMetadata } from "@/lib/seo";
 import { notFound } from "next/navigation";
 
-export const dynamic = "auto";
+// Page slugs are plain words. Anything else (wp-login.php, .env, xmlrpc.php
+// and the rest of what bots probe for) is a 404 without a Sanity query, so a
+// scan can't run up API usage or fill the Data Cache.
+const VALID = /^[a-z0-9][a-z0-9-]*$/;
 
-const Page = async ({ params }) => {
-  const resolvedParams = await params;
-  const slug = resolvedParams?.slug?.length ? resolvedParams.slug : [];
-
+const getPage = async (params) => {
+  const { slug = [] } = await params;
+  if (!slug.length || slug.length > 4 || !slug.every((s) => VALID.test(s))) {
+    return { path: null, data: null };
+  }
+  const path = `/${slug.join("/")}`;
   const { query, queryParams } = getQueryFromSlug(slug);
-
-  const pageData = await sanityFetch({
+  const data = await sanityFetch({
     query,
     qParams: queryParams,
-    tags: [`page-/${slug.join("/")}`],
+    tags: [`page-${path}`],
   });
+  return { path, data };
+};
 
-  if (!pageData) return notFound();
-
-  return <InnerPage data={pageData} />;
+const Page = async ({ params }) => {
+  const { data } = await getPage(params);
+  if (!data) notFound();
+  return <InnerPage data={data} />;
 };
 
 export default Page;
 
 export async function generateMetadata({ params }) {
-  const resolvedParams = await params;
-  const slug = resolvedParams?.slug?.length ? resolvedParams.slug : [];
-
-  const settings = await sanityFetch({
-    query: `*[_type == "settings"]{title, description}[0]`,
-    tags: ["settings"],
-  });
-  const { query, queryParams, docType } = getQueryFromSlug(slug);
-  const data = await sanityFetch({
-    query,
-    qParams: queryParams,
-    tags: [`page-/${slug.join("/")}`],
-  });
-
-  if (docType === "home") return {};
-
-  // Same base as the home page: NEXT_PUBLIC_SITE_URL.
-  const site = settings?.title || "Environmental Clean Technologies";
-  const title = data?.seo?.title || data?.title;
-  const description = data?.seo?.description || settings?.description;
-  const images = (data?.seo?.openGraph?.images || [])
-    .filter((image) => image?.asset)
-    .map((image) => ({ url: urlFor(image).width(1200).url() }));
-
-  return {
-    metadataBase: new URL(
-      process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000",
-    ),
-    alternates: { canonical: data?.slug?.current || `/${slug.join("/")}` },
-    title: title ? `${title} | ${site}` : site,
-    description,
-    openGraph: {
-      title: data?.seo?.openGraph?.title || title || site,
-      description: data?.seo?.openGraph?.description || description,
-      ...(images.length ? { images } : {}),
-      siteName: site,
-    },
-  };
+  const { path, data } = await getPage(params);
+  if (!data) return {};
+  return pageMetadata(data, data.slug?.current || path);
 }

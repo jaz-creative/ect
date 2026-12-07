@@ -23,7 +23,7 @@ export default {
       title: 'Heading',
       type: 'string',
       group: 'content',
-      description: 'Wrap words in *asterisks* to colour just those words — accent colour is in the Style tab.',
+      description: 'Wrap words in *asterisks* to colour just those words. The accent colour is in the Style tab.',
     },
     {name: 'text', title: 'Supporting line', type: 'text', rows: 2, group: 'content'},
     {

@@ -1,5 +1,4 @@
 import imageUrlBuilder from "@sanity/image-url";
-import client from "./sanity";
 
 // Builds next/image props from a Sanity image.
 //
@@ -13,7 +12,13 @@ import client from "./sanity";
 // hook actually gave us on top of @sanity/image-url, which is Sanity's own
 // builder, framework-agnostic, and already a direct dependency here.
 
-const builder = imageUrlBuilder(client);
+// Built from the project and dataset alone, not the Sanity client: this file
+// runs in the browser (SanityImage is a client component), and importing the
+// client would ship all of @sanity/client with it.
+const builder = imageUrlBuilder({
+  projectId: process.env.NEXT_PUBLIC_SANITY_PROJECT_ID || "",
+  dataset: process.env.NEXT_PUBLIC_SANITY_DATASET || "production",
+});
 
 const DEFAULT_QUALITY = 75;
 
@@ -47,6 +52,10 @@ const loader = ({ src, width, quality }) => {
   url.searchParams.set("w", String(width));
   url.searchParams.set("q", String(quality ?? DEFAULT_QUALITY));
   url.searchParams.set("auto", "format");
+  // Never wider than the original: without fit=max the CDN upscales a 500px
+  // photo to whatever width next/image asks for (up to 3840), sending a much
+  // larger file that looks no sharper.
+  url.searchParams.set("fit", "max");
   return url.toString();
 };
 
