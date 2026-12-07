@@ -9,7 +9,12 @@ const archivo = localFont({
   weight: "100 900",
   style: "normal",
   variable: "--font-archivo",
-  display: "swap",
+  // "optional", not "swap": headings are set wide (font-stretch up to 125%),
+  // which no fallback font can match, so swapping Archivo in late re-wrapped
+  // every heading and pushed the page down (layout shift). It is preloaded, so
+  // it is normally in time; on a slow first visit that page keeps the
+  // fallback instead of jumping, and the next page has it from cache.
+  display: "optional",
   declarations: [{ prop: "font-stretch", value: "62% 125%" }],
 });
 
