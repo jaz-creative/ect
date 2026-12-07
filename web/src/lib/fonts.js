@@ -25,7 +25,9 @@ const plex = localFont({
     { path: "../app/fonts/plex-600.woff2", weight: "600", style: "normal" },
   ],
   variable: "--font-plex",
-  display: "swap",
+  // "optional" for the same reason as Archivo: a late swap re-wrapped the
+  // large intro paragraphs and nudged the page down.
+  display: "optional",
 });
 
 export { archivo, plex };
