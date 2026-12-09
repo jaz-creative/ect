@@ -894,6 +894,8 @@ export async function innerPages(upload) {
               [
                 text({heading: 'Registered office', headingSize: 'small', body: [para('C/- JM Corporate Services\nLevel 21, 459 Collins Street\nMelbourne VIC 3000\nAustralia')], textSize: 'smallPlus', textColor: 'muted', topRule: 'primary'}),
                 text({heading: 'Postal address', headingSize: 'small', body: [para('Same as the registered office')], textSize: 'smallPlus', textColor: 'muted', topRule: 'primary'}),
+                // Third cell: wraps onto a second line, under the registered office.
+                text({heading: 'Principal place of business', headingSize: 'small', body: [para('25 Rowsley Station Road\nBacchus Marsh VIC 3340\nAustralia')], textSize: 'smallPlus', textColor: 'muted', topRule: 'primary'}),
               ],
               {layout: {gap: 'divided', phoneTwoUp: true}},
             ),

@@ -256,10 +256,21 @@ const Subgrid = ({ block, sectionDark }) => {
         // Text above a photo, video or table (fsFigures is the .sheet table) drops its last paragraph's
         // bottom margin (ect.css, .fs-before-media).
         const beforeMedia = MEDIA_TYPES.has(block.blocks[ci + 1]?._type);
+        // A "divided" row that wraps: the first cell of each new line has no
+        // rule or padding on its left (the design's .grid4 nth-child(3)).
+        const wrapStart =
+          block.layout?.gap === "divided" &&
+          ci > 0 &&
+          grid.count > 1 &&
+          ci % grid.count === 0;
         return (
           <div
             key={child._key}
-            className={cn(shell.classes, beforeMedia && "fs-before-media")}
+            className={cn(
+              shell.classes,
+              beforeMedia && "fs-before-media",
+              wrapStart && "lg:!border-l-0 lg:!pl-0",
+            )}
             style={shell.style}
           >
             <Component
