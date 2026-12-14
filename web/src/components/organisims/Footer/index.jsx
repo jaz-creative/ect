@@ -17,6 +17,20 @@ const SOCIAL_LABEL = {
   youtube: "YouTube",
 };
 
+// Plain-text notice (Site Settings → Footer Notice) with any email address
+// turned into a mailto link.
+const EMAIL = /([^\s@]+@[^\s@]+\.[^\s@.,;:]+)/;
+const linkEmails = (text) =>
+  text.split(EMAIL).map((part, i) =>
+    i % 2 ? (
+      <a key={i} href={`mailto:${part}`} className="break-words">
+        {part}
+      </a>
+    ) : (
+      part
+    ),
+  );
+
 const Footer = ({ data = {}, menu }) => {
   const columns = menu?.parent || [];
   const signup = data.footerSignup;
@@ -84,6 +98,11 @@ const Footer = ({ data = {}, menu }) => {
           ))}
         </div>
         <div className="foot-base">
+          {data.footerNotice && (
+            <p className="m-0 max-w-[110ch] basis-full">
+              {linkEmails(data.footerNotice)}
+            </p>
+          )}
           <span>
             &copy; {new Date().getFullYear()}{" "}
             {data.copyrightText || "Environmental Clean Technologies Limited"}

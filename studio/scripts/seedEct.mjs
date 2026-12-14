@@ -129,6 +129,8 @@ const settings = {
   footerText:
     'Environmental Clean Technologies Limited commercialises flash Joule heating, making MXenes in the United States and destroying PFAS.',
   listings: ['ASX: ECT', 'OTCQB: ECTHF'],
+  footerNotice:
+    'Licensed Products may be subject to the Patent Rights of Drexel. Certain use of the Licensed Products may be subject to other patent rights of, and may require a licence from, Drexel, which can be contacted at applied_innovation@drexel.edu',
   copyrightText: 'Environmental Clean Technologies Limited. ACN 009 120 405',
   legalLinks: [btn('Privacy policy', '/privacy', 'link')],
   footerSignup: {

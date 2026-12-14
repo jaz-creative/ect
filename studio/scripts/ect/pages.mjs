@@ -70,7 +70,7 @@ const person = (name, role, bio) =>
 
 // .chain cell (licences and partners).
 const partner = (heading, tagline, body) =>
-  text({heading, headingSize: 'medium', tagline, body: [para(body)], textSize: 'smallPlus', textColor: 'soft'})
+  text({heading, headingSize: 'medium', ...(tagline ? {tagline} : {}), body: [para(body)], textSize: 'smallPlus', textColor: 'soft'})
 
 const ctaBand = (heading, buttons) =>
   section(
@@ -671,7 +671,7 @@ export async function innerPages(upload) {
             [
               partner('Rice University', 'Licences', 'An exclusive licence for flash Joule heating MXene synthesis, and a licence for PFAS destruction.'),
               partner('Drexel University', 'Commercial licence', 'Where MXenes were discovered. Worldwide licence for specified commercial uses.'),
-              partner('MXene Inc', 'Defence sublicence', 'To produce, use and sell MXenes for military end use.'),
+              partner('Defence sublicence', null, 'To produce, use and sell MXenes for military end use.'),
               partner('Metallium', 'Production partner', 'Flash Joule heating reactors and engineering support in Texas.'),
             ],
             {layout: {gap: 'cells'}, borderColor: 'grey', corners: 'soft', padding: 'none'},

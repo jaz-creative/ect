@@ -5,7 +5,7 @@ const FooterWrapper = async () => {
   const data =
     (await sanityFetch({
       query:
-        '*[_type == "settings"][0]{footerText, listings, copyrightText, legalLinks, socialMedia, footerNavigation, footerSignup}',
+        '*[_type == "settings"][0]{footerText, listings, footerNotice, copyrightText, legalLinks, socialMedia, footerNavigation, footerSignup}',
       tags: ["settings"],
     })) || {};
 

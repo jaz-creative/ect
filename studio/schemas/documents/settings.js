@@ -71,6 +71,15 @@ export default {
       description: 'One per line under the footer text, e.g. "ASX: ECT".',
     },
     {
+      name: 'footerNotice',
+      title: 'Footer Notice',
+      type: 'text',
+      group: 'footer',
+      rows: 3,
+      description:
+        'Small print above the copyright line, such as a licence or patent notice. Email addresses become links.',
+    },
+    {
       name: 'copyrightText',
       title: 'Copyright Text',
       type: 'string',
