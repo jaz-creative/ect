@@ -1,33 +1,29 @@
-import localFont from "next/font/local";
+import { Archivo, IBM_Plex_Sans } from "next/font/google";
 
 // ECT pairs Archivo (display, variable weight and width) with IBM Plex Sans
-// (body). Both are self-hosted from the approved design export, so there is no
-// Google Fonts request. Archivo's width axis matters: the design sets headings
-// at font-stretch 105–125%, which only works with the variable file.
-const archivo = localFont({
-  src: "../app/fonts/archivo-var.woff2",
-  weight: "100 900",
-  style: "normal",
+// (body). next/font/google downloads both from Google Fonts at build time and
+// serves them from this site, trimmed to Latin, so visitors make no request to
+// Google. Each is preloaded and gets a size-matched fallback.
+//
+// display "swap": the page draws straight away in the fallback and switches
+// to the brand font the moment it arrives, so every visit ends up in the
+// right font. Don't use "optional": it only uses the font if it lands within
+// about 100ms, so first visits (nothing cached yet) stayed in the fallback.
+
+// Archivo's width axis matters: headings are set at font-stretch 105–125%,
+// which only works with the variable font and its wdth axis.
+const archivo = Archivo({
+  subsets: ["latin"],
+  axes: ["wdth"],
+  display: "swap",
   variable: "--font-archivo",
-  // "optional", not "swap": headings are set wide (font-stretch up to 125%),
-  // which no fallback font can match, so swapping Archivo in late re-wrapped
-  // every heading and pushed the page down (layout shift). It is preloaded, so
-  // it is normally in time; on a slow first visit that page keeps the
-  // fallback instead of jumping, and the next page has it from cache.
-  display: "optional",
-  declarations: [{ prop: "font-stretch", value: "62% 125%" }],
 });
 
-const plex = localFont({
-  src: [
-    { path: "../app/fonts/plex-400.woff2", weight: "400", style: "normal" },
-    { path: "../app/fonts/plex-500.woff2", weight: "500", style: "normal" },
-    { path: "../app/fonts/plex-600.woff2", weight: "600", style: "normal" },
-  ],
+const plex = IBM_Plex_Sans({
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  display: "swap",
   variable: "--font-plex",
-  // "optional" for the same reason as Archivo: a late swap re-wrapped the
-  // large intro paragraphs and nudged the page down.
-  display: "optional",
 });
 
 export { archivo, plex };
