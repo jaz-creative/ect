@@ -214,7 +214,7 @@ export async function innerPages(upload) {
           ),
           figures(
             [
-              ['Defence', 'Electromagnetic and radar shielding, infrared signature, thermal management.', {source: 'MXene Inc sublicence, military end use', link: btn('MXenes for defence', '/defence', 'link')}],
+              ['Defence', 'Electromagnetic and radar shielding, infrared signature, thermal management.', {source: 'Defence sublicence, military end use', link: btn('MXenes for defence', '/defence', 'link')}],
               ['Energy', 'Electrodes for supercapacitors and fast-charging batteries', {source: 'Drexel licence'}],
               ['Coatings', 'Industrial coatings and composites', {source: 'Drexel licence'}],
               ['Water', 'Filtration media that capture PFAS', {source: 'Drexel licence'}],
@@ -383,7 +383,7 @@ export async function innerPages(upload) {
             headingSpacing: 'auto',
             body: [
               para(
-                'Through its subsidiary Xenica, ECT holds a sublicence from MXene Inc to produce, use and sell MXenes for military end use. MXene Inc holds the exclusive licence from Drexel University for that field. The sublicence has a five-year initial term with automatic one-year renewals.',
+                'Through its subsidiary Xenica, ECT holds a defence sublicence to produce, use and sell MXenes for military end use. The sublicence has a five-year initial term with automatic one-year renewals.',
               ),
             ],
           }),
@@ -433,11 +433,11 @@ export async function innerPages(upload) {
               {layout: {gap: 'steps'}},
             ),
             text({
-              buttons: [btn('Request samples and data', SAMPLES, 'primary')],
+              buttons: [btn('Defence enquiries', SAMPLES, 'primary')],
               buttonNoteSpacing: 'apart',
               buttonNote: [
                 para(
-                  'The MXene Inc sublicence is not a customer contract, and ECT has no contracted defence sales. Defence enquiries may be subject to US export controls.',
+                  'The defence sublicence is not a customer contract, and ECT has no contracted defence sales. Defence enquiries may be subject to US export controls.',
                 ),
               ],
             }),

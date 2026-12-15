@@ -396,10 +396,10 @@ async function homeDoc() {
         [
           ['Rice University', 'Exclusive licence', "Flash Joule heating for MXene synthesis, developed in Prof. James Tour's laboratory. Separate licence for PFAS destruction."],
           ['Drexel University', 'Commercial licence', 'Where MXenes were discovered in 2011. Worldwide licence for specified commercial uses.'],
-          ['MXene Inc', 'Defence sublicence', 'To produce, use and sell MXenes for military end use.'],
+          ['Defence sublicence', null, 'To produce, use and sell MXenes for military end use.'],
           ['Metallium', 'Production partner', 'Flash Joule heating reactors and engineering support in Texas.'],
         ].map(([heading, tagline, body]) =>
-          text({heading, headingSize: 'medium', tagline, body: [para(body)], textSize: 'smallPlus', textColor: 'soft'}),
+          text({heading, headingSize: 'medium', ...(tagline ? {tagline} : {}), body: [para(body)], textSize: 'smallPlus', textColor: 'soft'}),
         ),
         {layout: {gap: 'cells'}, borderColor: 'grey', corners: 'soft', padding: 'none'},
       ),
