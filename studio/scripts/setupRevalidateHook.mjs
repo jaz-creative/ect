@@ -90,7 +90,9 @@ console.log(`existing ${existing.length} hook(s) named "${hook.name}"`)
 if (!APPLY) {
   console.log('\nDRY RUN — pass --apply to write.')
 } else if (existing.length) {
-  await call('PUT', `/${existing[0].id}`, hook)
+  // PATCH updates in place but refuses `type`, which can't change anyway.
+  const {type, ...update} = hook
+  await call('PATCH', `/${existing[0].id}`, update)
   console.log(`\nUpdated hook ${existing[0].id}.`)
 } else {
   const created = await call('POST', '', hook)
