@@ -21,7 +21,7 @@ const DATASET = 'production'
 const TARGET = process.argv.find((a) => a.startsWith('https://'))
 
 if (!TARGET) {
-  console.error('Pass the frontend origin, e.g. https://ectltd.com.au')
+  console.error('Pass the frontend origin, e.g. https://www.ectltd.com.au')
   process.exit(1)
 }
 

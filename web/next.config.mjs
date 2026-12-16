@@ -2,10 +2,13 @@ import { wordpressRedirects } from "./redirects/wordpress.mjs";
 
 // Same rule as src/lib/site.js: only production on the real domain may be
 // indexed, so the pre-launch *.vercel.app deploy (staging) is noindex.
-const SITE_HOST = new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://ectltd.com.au").host;
+// The www and bare forms of the site's domain both count, because Vercel's
+// VERCEL_PROJECT_PRODUCTION_URL may report either one.
+const SITE_HOST = new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://www.ectltd.com.au").host;
+const BARE_HOST = SITE_HOST.replace(/^www\./, "");
 const INDEXABLE = process.env.VERCEL_ENV
   ? process.env.VERCEL_ENV === "production" &&
-    process.env.VERCEL_PROJECT_PRODUCTION_URL === SITE_HOST
+    [BARE_HOST, `www.${BARE_HOST}`].includes(process.env.VERCEL_PROJECT_PRODUCTION_URL)
   : process.env.SITE_INDEXABLE === "true";
 
 const securityHeaders = [
